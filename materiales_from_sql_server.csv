@@ -1,0 +1,1066 @@
+Material,SKU-Local Name,Product Category-Global,Category Group,Brand-Local,Package Size,Capacity Size,Pack Unit,Size,Capacity,Pack Group,Brand Core,Uds x Cja,Conversión Cjas,Inventario,Franquicia,Flavor,Excise,Macro,Serve,Cognos_dimension,Cognos_Brand_Code,Cognos_Brand,Cognos_Package
+101010,AGUA BRISA 1.5LT X 6,Water,NABs,Brisa (PA),NRBPet,Large,,1000,Pet 1500cc,PET,Agua,6,0.06,0,,,0,NABs,MS,,,,928210
+11135,MODELO ESPECIAL BOTELLA 355ML SW6X24 IMP,Beer,Beer Premium,Modelo Especial,NRGB,Small,24 Pack,355,Bot. 355 cc,BOT,Premium,24,0.0852,,,,29.25,Beer,SS,SPA0,1TB1,Modelo Especial,928206
+11150,MODELO ESPECIAL LATA 355ML SW6X24 IMP,Beer,Beer Premium,Modelo Especial,Can,Small,6 Pack,355,Lata 12 oz355cc,LAT,Premium,24,0.0852,,,,29.25,Beer,SS,SPA0,1TB1,Modelo Especial,928208
+11631,12 PACK CORONA NRB 355ML,Beer,Beer Premium,Corona Extra,NRGB,Small,,355,Bot. 355 cc,BOT,Premium,24,0.0852,,,,20.25,Beer,SS,SPA0,02B1,Corona Extra,928206
+11876,MICHELOB ULTRA NRB 355ML SW6X4,Beer,Beer Premium,Michelob,NRGB,Small,24 Pack,355,Bot. 355 cc,BOT,Premium,24,0.0852,,,,22.75,Beer,SS,SPA0,1HB1,Michelob Ultra,928206
+11880,MICHELOB ULTRA LATA 355ML SW6X4,Beer,Beer Premium,Michelob,Can,Small,6 Pack,355,Lata 12 oz355cc,LAT,Premium,24,0.0852,,,,22.75,Beer,SS,SPA0,1HB1,Michelob Ultra,928208
+11970,MODELO NEGRA NRB 355ML SW6X24 IMP,Beer,Beer Premium,Modelo Negra,NRGB,Small,24 Pack,355,Bot. 355 cc,BOT,Premium,24,0.0852,,,,35.1,Beer,SS,SPA0,1TB3,Modelo Negra,928206
+12015,BALBOA ICE LATA 355ML I SW6 X24,Beer,Beer Core,Balboa Ice,Can,Small,,355,Lata 12 oz355cc,LAT,ETD,24,0.0852,,,,18,Beer,SS,SPA0,5EB2,Balboa Ice,928208
+12021,BALBOA CASCO KEG 50L X 1,Beer,Beer Core,Balboa CASCO,Keg,Large,,50000,Barril 50 L.,KEG,Classic,1,0.5,,,,24.75,Beer,MS,SPA0,,,928202
+12022,BALBOA CASCO RB 330ML X 24,Beer,Beer Core,Balboa CASCO,RGB S,Small,,330,Bot. 330cc,BOT,Classic,24,0.0792,,,,24.75,Beer,SS,SPA0,,,928204
+12058,BALBOA CASCO RB 330ML SW6 X 24,Beer,Beer Core,Balboa CASCO,RGB S,Small,,330,Bot. 330cc,BOT,Classic,24,0.0792,,,,24.75,Beer,SS,SPA0,,,928204
+12315,911 PET 500ML SW12,Energizante,NABs,911,NRBPet,Small,,500,Pet 500cc,PET,Cola,12,0.06,,911,,3.86670370133333,NABs,SS,"SPA6 ",,,928210
+12317,MIKES HARD LEMONADE LATA 350ML SW12,Licores,NABs,"Mike's Hard",Can,Small,,350,Lata 350 cc,LAT,Marketplace,12,0.042,,,,22.5,NABs,SS,,,,928208
+12400,CORONA LIGERA NRB 355ML SW6 X24 IMPORT,Beer,Beer Premium,Corona Ligera,NRGB,Small,24 Pack,355,Bot. 355 cc,BOT,Premium,24,0.0852,,,,14.4,Beer,SS,SPA0,,,928206
+12431,BALBOA ICE LATA 473ML SW6 X 24 IMPORT,Beer,Beer Core,Balboa Ice,Can,Small,,473,Lata 473 cc,LAT,ETD,24,0.11352,Balboa ICE LATA,,,26,Beer,SS,SPA0,5EB2,Balboa Ice,928208
+13143,CORONITA NRB 207 ML 7 PACK CUBETA,Beer,Beer Premium,Coronita,NRGB,Small,,207,Bot. 207 cc,BOT,Premium,7,0.01449,,,,20.25,Beer,SS,SPA0,02B1,Corona Extra,928206
+13150,PEPSI PET 2.5LTS X 6 IMPORT,CSD,NABs,Pepsi,NRBPet,Large,,2500,Pet 2500 cc,PET,Cola,6,0.15,0,Pepsi,Regular,0,NABs,MS,SPA1,Z0S1,"Pepsi Regular ",928210
+13460,ATLAS GOLDEN LIGHT BOTELLA RB 590MLX24,Beer,Beer Core,Atlas Golden Light,RGB L,Large,24 Pack,590,Env 590 cc ret,BOT,Classic,24,0.1416,,,,22.099999999999998,Beer,SS,SPA0,5DL2,Atlas Golden Light,928204
+13469,ORANGE CRUSH PET 355ML X 12 PE,CSD,NABs,Orange Crush,NRBPet,Small,,355,Pet 355 cc,PET,Sabores,12,0.0426,,Schweppes,,2.9651,NABs,SS,SPA1,ZZS1,Orange Crush,928210
+13475,CANADA DRY GINGER ALE PET 1LT X 12 PE,CSD,NABs,Canada Dry,NRBPet,Large,,1000,Pet 1000cc,PET,Claras,12,0.12,,Schweppes,,2.13323193908403,NABs,MS,SPA1,ZZS1,Canada Dry,928210
+13478,CLUB SODA PET 355ML X 12 PE,CSD,NABs,Canada Dry,NRBPet,Small,,355,Pet 355 cc,PET,Claras,12,0.0426,0,Schweppes,,0,NABs,SS,SPA1,ZZS1,Canada Dry,928210
+13481,QUINAC PET 355ML X 12 PE,CSD,NABs,Canada Dry,NRBPet,Small,,355,Pet 355 cc,PET,Claras,12,0.0426,,Schweppes,,0,NABs,SS,SPA1,ZZS1,Canada Dry,928210
+13485,AGUA BRISA 500ML NR X 12 C,Water,NABs,Brisa (PA),NRBPet,Small,,500,Pet 500cc,PET,Agua,12,0.06,0,,,0,NABs,SS,,,,928210
+13547,SQUIRT PET 2LTS X 6 PE,CSD,NABs,Squirt,NRBPet,Large,,2000,Pet 2000 cc,PET,Claras,6,0.12,0,Schweppes,,3.943587083333334,NABs,MS,SPA1,ZZS1,Squirt,928210
+13548,ORANGE CRUSH PET 2LTS X 6 PE,CSD,NABs,Orange Crush,NRBPet,Large,,2000,Pet 2000 cc,PET,Sabores,6,0.12,,Schweppes,,0,NABs,MS,SPA1,ZZS1,Orange Crush,928210
+13549,CANADA DRY GINGER ALE PET 2LTS X 6 PE,CSD,NABs,Canada Dry,NRBPet,Large,,2000,Pet 2000cc,PET,Claras,6,0.12,,Schweppes,,0,NABs,MS,SPA1,ZZS1,Canada Dry,928210
+13775,MIKES HARD LEMONADE LATA 355 ML SW24 MX,Licores,NABs,"Mike's Hard",Can,Small,,355,Lata 12 oz355cc,LAT,Marketplace,24,0.0852,,,,22.5,NABs,SS,,,,928208
+14617,ATLAS GOLDEN LIGHT RB 285mL SW24 CANASTI,Beer,Beer Core,Atlas Golden Light,RGB S,Small,,285,Bot 285cc,BOT,ETD,24,0.0684,Atlas Golden Light 245 ml,,,15.3,Beer,SS,SPA0,5DL2,Atlas Golden Light,928204
+14618,BALBOA CERO LATA 355ML SW6X24IMPORT,Beer,Beer Core,Balboa Cero,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,,,,0,Beer,SS,SPA0,,,928208
+14624,BALBOA ICE LATA 473ML SW24 PC,Beer,Beer Core,Balboa Ice,Can,Small,6 Pack,473,Lata 473 cc,LAT,ETD,24,0.11352,Balboa ICE LATA,,,26,Beer,SS,SPA0,5EB2,Balboa Ice,928208
+14771,RED BULL REGULAR LATA 355 ML SW24,Energizante,Market Place,Red Bull,Can,Small,24 Pack,355,Lata 12 oz355cc,LAT,Marketplace,24,0.0852,,Red Bull,,37.24,Market Place,SS,"SPA6 ",47S1,Red Bull,928208
+14774,RED BULL SUGAR FREE LATA 250ML SW24,Energizante,Market Place,Red Bull,Can,Small,24 Pack,250,Lata 250 cc,LAT,Marketplace,24,0.06,,Red Bull,,0,Market Place,SS,"SPA6 ",47S1,Red Bull,928208
+14777,RED BULL REGULAR LATA 250ML SW24,Energizante,Market Place,Red Bull,Can,Small,24 Pack,250,Lata 250 cc,LAT,Marketplace,24,0.06,,Red Bull,,41.29,Market Place,SS,"SPA6 ",47S1,Red Bull,928208
+14975,ATLAS GOLDEN EXTRA 285ML RB X24,Beer,Beer Core,Atlas Golden Extra,RGB S,Small,,285,Bot 285cc,BOT,ETD,24,0.0684,Atlas Golden Light 245 ml,,,20.7,Beer,SS,SPA0,,,928204
+14976,ATLAS GOLDEN EXTRA 355ML LATA SW6 X24,Beer,Beer Core,Atlas Golden,Can,Small,6 Pack,355,Lata 12 oz355cc,LAT,ETD,24,0.0852,,,,20.7,Beer,SS,SPA0,5DL2,Atlas Golden Light,928208
+15502,ATLAS GOLDEN LIGHT RB 285 ML X24COOLER,Beer,Beer Core,Atlas Golden Light,RGB S,Small,,285,Bot 285cc,BOT,ETD,24,0.0684,Atlas Golden Light 245 ml,,,15.3,Beer,SS,SPA0,5DL2,Atlas Golden Light,928204
+15503,BALBOA ICE RB 330ML X24CRATE COOLER,Beer,Beer Core,Balboa Ice,RGB S,Small,,330,Bot. 330cc,BOT,ETD,24,0.0792,,,,18,Beer,SS,SPA0,5EB2,Balboa Ice,928204
+15866,CORONA NRB 207 ML SW 24 PACK,Beer,Beer Premium,Coronita,NRGB,Small,,207,Bot. 207 cc,BOT,Premium,24,0.04968,,,,20.25,Beer,SS,SPA0,02B1,Corona Extra,928206
+15872,"RED BULL REGULAR LATA 250ML SW4X24 ",Energizante,Market Place,Red Bull,Can,Small,4 Pack,250,Lata 250 cc,LAT,Marketplace,24,0.06,,Red Bull,,41.29,Market Place,SS,"SPA6 ",47S1,Red Bull,928208
+15878,"RED BULL YELLOW LATA 250ML SW24 ",Energizante,Market Place,Red Bull,Can,Small,24 Pack,250,Lata 250 cc,LAT,Marketplace,24,0.06,,Red Bull,,41.29,Market Place,SS,"SPA6 ",47S1,Red Bull,928208
+15893,BUDWEISER LATA 355ML SWX24,Beer,Beer Premium,Budweiser,Can,Small,24 Pack,355,Lata 12 oz355cc,LAT,Premium,24,0.0852,,,,22.5,Beer,SS,SPA0,03B1,Budweiser - Mother,928208
+15996,12 PACK LATA 355 ML ATLAS,Beer,Beer Core,Atlas,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,12,0.0426,,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928208
+16042,RED BULL REGULAR LATA 250ML SW6X24,Energizante,Market Place,Red Bull,Can,Small,,250,Lata 250 cc,LAT,Marketplace,24,0.06,,Red Bull,,41.29,Market Place,SS,"SPA6 ",47S1,Red Bull,928208
+16141,AGUA NIAGARA PET 500ML SWX24,Water,NABs,Niagara,NRBPet,Small,12 Pack,500,Pet 500cc,PET,Agua,24,0.12,0,,,0,NABs,SS,,,,928210
+16293,RED BULL REGULAR LATA 250ML SW12PACK,Energizante,Market Place,Red Bull,Can,Small,12 Pack,250,Lata 250 cc,LAT,Marketplace,12,0.03,,Red Bull,,41.29,Market Place,SS,"SPA6 ",47S1,Red Bull,928208
+16295,"RED BULL REGULAR LATA 250ML SW8PACK ",Energizante,Market Place,Red Bull,Can,Small,,250,Lata 250 cc,LAT,Marketplace,8,0.02,,Red Bull,,41.29,Market Place,SS,"SPA6 ",47S1,Red Bull,928208
+16328,MODELO ESPECIAL LATA 237ML SW6X24 IMP,Beer,Beer Premium,Modelo Especial,Can,Small,,237,Lata 237cc,LAT,Premium,24,0.05688,,,,20.25,Beer,SS,SPA0,1TB1,Modelo Especial,928208
+16579,RED BULL RED LATA 250ML SW24,Energizante,Market Place,Red Bull,Can,Small,24 Pack,250,Lata 250 cc,LAT,Marketplace,24,0.06,,Red Bull,,41.29,Market Place,SS,"SPA6 ",47S1,Red Bull,928208
+16604,FRUTA FRESCA NARANJA PET 300ML X 12,Jugos,Market Place,Petit,NRBPet,Small,12 Pack,300,Pet 300cc,PET,Market Place,12,0.036,,Market Place,,0,Market Place,SS,,,,928210
+16605,NECTAR PETIT TETRA 200ML 6 PACK X 4,Jugos,Market Place,Petit,Tetra,Small,4 Pack,200,Tetra 200 cc,TET,Market Place,4,0.008,,Market Place,,0,Market Place,SS,,,,
+16606,FRUTA FRESCA NARANJA PET 2000ML X 8,Jugos,Market Place,Petit,NRBPet,Small,8 Pack,2000,Pet 2000 cc,PET,Market Place,8,0.16,,Market Place,,0,Market Place,MS,,,,928210
+16669,FRUTA FRESCA NARANJA PET 3000ML X 6,Jugos,Market Place,Petit,NRBPet,Small,,3000,Pet 3000 cc,PET,Market Place,6,0.18,,Market Place,,0,Market Place,MS,,,,928210
+16728,VINO BLANCO TETRA 1000ML X 12,Licores,Market Place,Gran Andes del Sur,Tetra,Large,,1000,Tetra1000cc,TET,Market Place,12,0.12,,Market Place,,0,Market Place,MS,,,,
+16729,VINO TINTO TETRA 1000ML X 12,Licores,Market Place,Gran Andes del Sur,Tetra,Large,,1000,Tetra1000cc,TET,Market Place,12,0.12,,Market Place,,0,Market Place,MS,,,,
+16730,BEB ALCOH FOUR LOKO LATA 473ML X 24,Licores,Market Place,Four Loko,Can,Small,,473,Lata 473 cc,LAT,Market Place,24,0.11352,,Market Place,,0,Market Place,SS,,,,928208
+16755,BUDWEISER NRB 355ML 12 PACK,Beer,Beer Premium,Budweiser,NRGB,Small,,355,Bot. 355 cc,BOT,Premium,12,0.0426,,,,22.5,Beer,SS,SPA0,03B1,Budweiser - Mother,928206
+16756,BUDWEISER NRB 355ML 12 PACK VASO,Beer,Beer Premium,Budweiser,NRGB,Small,,355,Bot. 355 cc,BOT,Premium,12,0.0426,,,,22.5,Beer,SS,SPA0,03B1,Budweiser - Mother,928206
+16757,BUDWEISER LATA 355ML 12 PACK VASO MESSI,Beer,Beer Premium,Budweiser,Can,Small,,355,Lata 12 oz355cc,LAT,Premium,12,0.0426,,,,22.5,Beer,SS,SPA0,03B1,Budweiser - Mother,928208
+16772,CORONA NRB 355ML X 24L,Beer,Beer Premium,Corona Extra,NRGB,Small,24 Pack,355,Bot. 355 cc,BOT,Premium,24,0.0852,,,,20.25,Beer,SS,SPA0,02B1,Corona Extra,928206
+16776,BUDWEISER LATA 355ML 12 PACK,Beer,Beer Premium,Budweiser,Can,Small,,355,Lata 12 oz355cc,LAT,Premium,12,0.0426,,,,22.5,Beer,SS,SPA0,03B1,Budweiser - Mother,928208
+16777,BUDWEISER NRB 355ML SW12 x 24,Beer,Beer Premium,Budweiser,NRGB,Small,,355,Bot. 355 cc,BOT,Premium,24,0.0852,,,,22.5,Beer,SS,SPA0,03B1,Budweiser - Mother,928206
+16781,BUDWEISER LATA 355ML SW12X24,Beer,Beer Premium,Budweiser,Can,Small,12 Pack,355,Lata 12 oz355cc,LAT,Premium,24,0.0852,,,,26,Beer,SS,SPA0,03B1,Budweiser - Mother,928208
+16858,VINO BLANCO TETRA 1000ML X 6,Licores,Market Place,Gran Andes del Sur,Tetra,Large,,1000,Tetra1000cc,TET,Market Place,6,0.06,,Market Place,,0,Market Place,MS,,,,
+16859,VINO TINTO TETRA 1000ML X 6,Licores,Market Place,Gran Andes del Sur,Tetra,Large,,1000,Tetra1000cc,TET,Market Place,6,0.06,,Market Place,,0,Market Place,MS,,,,
+16860,BEB ALCOH FOUR LOKO LATA 473ML X 6,Licores,Market Place,Four Loko,Can,Small,,473,Lata 473 cc,LAT,Market Place,6,0.02838,,Market Place,,0,Market Place,SS,,,,928208
+16861,BEB ALCOH FOUR LOKO GOLD LATA 473ML X 6,Licores,Market Place,Four Loko,Can,Small,,473,Lata 473 cc,LAT,Market Place,6,0.02838,,Market Place,,0,Market Place,SS,,,,928208
+16862,BEB ALCOH FOUR LOKO UVA LATA 473ML X 6,Licores,Market Place,Four Loko,Can,Small,,473,Lata 473 cc,LAT,Market Place,6,0.02838,,Market Place,,0,Market Place,SS,,,,928208
+16863,BEB ALCOH FOUR LOKO PONCH LATA 473ML X 6,Licores,Market Place,Four Loko,Can,Small,,473,Lata 473 cc,LAT,Market Place,6,0.02838,,Market Place,,0,Market Place,SS,,,,928208
+16873,AGUARDIENTE ANTIOQUENO BOT 750ML X1,Licores,Market Place,Antioqueño,NRGB,Large,,750,Bot. 750 cc,BOT,Market Place,12,0.09,,Market Place,,0,Market Place,MS,,,,928206
+16904,BALBOA ICE LATA SW 6 355ML X 24 IMP,Beer,Beer Core,Balboa Ice,Can,Small,6 Pack,355,Lata 12 oz355cc,LAT,ETD,24,0.0852,,,,18,Beer,SS,SPA0,5EB2,Balboa Ice,928208
+16916,SANGRÍA CLOS TETRA 1000ML X 12,Licores,Market Place,CLOS,Tetra,Large,,1000,Tetra1000cc,TET,Market Place,12,0.12,,Market Place,,0,Market Place,MS,,,,
+16917,VINO TINTO FRONTERA BOT 750ML X 12,Licores,Market Place,Frontera,Tetra,Large,,750,Tetra750cc,TET,Market Place,12,0.09,,Market Place,,0,Market Place,MS,,,,
+16924,VINO TINTO CLOS TETRA 1000ML X 12,Licores,Market Place,CLOS,Tetra,Large,,1000,Tetra1000cc,TET,Market Place,12,0.12,,Market Place,,0,Market Place,MS,,,,
+16925,VINO BLANCO CLOS TETRA 1000ML X 12,Licores,Market Place,CLOS,Tetra,Large,,1000,Tetra1000cc,TET,Market Place,12,0.12,,Market Place,,0,Market Place,MS,,,,
+16960,CANADA DRY GINGER ALE PET 2LTS X 6 NPE,CSD,NABs,Canada Dry,NRBPet,Large,,2000,Pet 2000cc,PET,Claras,6,0.12,,Schweppes,,3.77166825,NABs,MS,SPA1,ZZS1,Canada Dry,928210
+16961,ORANGE CRUSH PET 2LTS X6 NPE,CSD,NABs,Orange Crush,NRBPet,Large,,2000,Pet 2000 cc,PET,Sabores,6,0.12,0,Schweppes,,4.2955552500000005,NABs,MS,SPA1,ZZS1,Orange Crush,928210
+16979,RON BACARDI BOTELLA 750ML X 1,Licores,Market Place,Bacardi,NRGB,Large,,750,Bot. 750 cc,BOT,Market Place,12,0.09,,Market Place,,0,Market Place,SS,,,,928206
+16980,RON BACARDI BOTELLA 750ML X 12,Licores,Market Place,Bacardi,NRGB,Large,,750,Bot. 750 cc,BOT,Market Place,1,0.0075,,Market Place,,0,Market Place,MS,,,,928206
+16981,JUGO DEL MONTE ALOE PET 500ML X 20,Jugos,Market Place,Del Monte,NRBPet,Small,,500,Pet 500cc,PET,Market Place,20,0.1,,Market Place,,0,Market Place,SS,,,,928210
+16982,NECTAR DMONTE MELO TETRA 946ML X 12,Jugos,Market Place,Del Monte,Tetra,Small,,946,Tetra 946 cc,TET,Market Place,12,0.11352,,Market Place,,0,Market Place,SS,,,,
+16983,NECTAR DMONTE PERA TETRA 946ML X 12,Jugos,Market Place,Del Monte,Tetra,Small,,946,Tetra 946 cc,TET,Market Place,12,0.11352,,Market Place,,0,Market Place,SS,,,,
+16984,NECTAR DMONTE MELO LATA 330ML X 24,Jugos,Market Place,Del Monte,Can,Small,,330,Lata 330cc,LAT,Market Place,24,0.0792,,Market Place,,0,Market Place,SS,,,,928208
+16985,NECTAR DMONTE PERA LATA 330ML X 24,Jugos,Market Place,Del Monte,Can,Small,,330,Lata 330cc,LAT,Market Place,24,0.0792,,Market Place,,0,Market Place,SS,,,,928208
+17076,CORONA TROPICAL LIMA LIMON LATA 355ML 6X,RTD,RTD,Corona Tropical,Can,Small,6 Pack,355,Lata 12 oz355cc,LAT,Premium,24,0.0852,,,,18.9,RTD,SS,,,,928208
+17078,CORONA TROPICAL LIMON FRUTOS ROJOS LATA,RTD,RTD,Corona Tropical,Can,Small,6 Pack,355,Lata 12 oz355cc,LAT,Premium,24,0.0852,,,,18.9,RTD,SS,,,,928208
+17080,CORONA TROPICAL LIMON FRUTOS AMARILLOS,RTD,RTD,Corona Tropical,Can,Small,6 Pack,355,Lata 12 oz355cc,LAT,Premium,24,0.0852,,,,18.9,RTD,SS,,,,928208
+17082,CORONA TROPICAL LIMON TORONJA LATA 355ML,RTD,RTD,Corona Tropical,Can,Small,6 Pack,355,Lata 12 oz355cc,LAT,Premium,24,0.0852,,,,18.9,RTD,SS,,,,928208
+17122,LECHE ENTERA TETRA 946ML X 12,Lácteos,Market Place,Estrella Azul,Tetra,Large,,946,Tetra 946 cc,TET,Market Place,12,0.11352,,Market Place,,0,Market Place,MS,,,,
+17123,LECHE DESCREMADA TETRA 946ML X 12,Lácteos,Market Place,Estrella Azul,Tetra,Large,,946,Tetra 946 cc,TET,Market Place,12,0.11352,,Market Place,,0,Market Place,MS,,,,
+17124,LECHE SEMIDESCRE TETRA 946ML X 12,Lácteos,Market Place,Estrella Azul,Tetra,Large,,946,Tetra 946 cc,TET,Market Place,12,0.11352,,Market Place,,0,Market Place,MS,,,,
+17125,LECHE ENTERA TETRA 200ML X 24,Lácteos,Market Place,Estrella Azul,Tetra,Small,,200,Tetra 200 cc,TET,Market Place,24,0.048,,Market Place,,0,Market Place,SS,,,,
+17126,LECHE DESLACTO TETRA 946ML X 12,Lácteos,Market Place,Estrella Azul,Tetra,Large,,946,Tetra 946 cc,TET,Market Place,12,0.11352,,Market Place,,0,Market Place,MS,,,,
+17127,AVENA FIBRA TETRA 946ML X 12,Lácteos,Market Place,Estrella Azul,Tetra,Large,,946,Tetra 946 cc,TET,Market Place,12,0.11352,,Market Place,,0,Market Place,MS,,,,
+17128,NECTAR DPRADO MELO TETRA 946ML X 12,Jugos,Market Place,Del Prado,Tetra,Large,,946,Tetra 946 cc,TET,Market Place,12,0.11352,,Market Place,,0,Market Place,MS,,,,
+17129,NECTAR DPRADO PERA TETRA 946ML X 12,Jugos,Market Place,Del Prado,Tetra,Large,,946,Tetra 946 cc,TET,Market Place,12,0.11352,,Market Place,,0,Market Place,MS,,,,
+17130,NECTAR DPRADO PONCHE TETRA 946ML X 12,Jugos,Market Place,Del Prado,Tetra,Large,,946,Tetra 946 cc,TET,Market Place,12,0.11352,,Market Place,,0,Market Place,MS,,,,
+17148,VINO ESPUMANTE BRUT BOT 750ML X 12,Licores,Market Place,Sperone,NRGB,Large,,750,Bot. 750 cc,BOT,Market Place,12,0.09,,Market Place,,0,Market Place,MS,,,,928206
+17149,WHISKY CHIVAS 12A BOT 750ML X 1,Licores,Market Place,Chivas Regal,NRGB,Large,1 Pack,750,Bot. 750 cc,BOT,Market Place,1,0.0075,,Market Place,,0,Market Place,MS,,,,928206
+17150,WHISKY CHIVAS 12A BOT 500ML X 1,Licores,Market Place,Chivas Regal,NRGB,Large,1 Pack,500,Bot. 500 cc,BOT,Market Place,1,0.005,,Market Place,,0,Market Place,MS,,,,928206
+17151,VODKA ABSOLUT BOT 750ML X 1,Licores,Market Place,Absolut,NRGB,Large,1 Pack,750,Bot. 750 cc,BOT,Market Place,1,0.0075,,Market Place,,0,Market Place,MS,,,,928206
+17152,WHISKY CHIVAS 12A BOT 375ML X 1,Licores,Market Place,Chivas Regal,NRGB,Large,1 Pack,375,Bot. 375 cc,BOT,Market Place,1,0.00375,,Market Place,,0,Market Place,MS,,,,928206
+17153,WHISKY KING OF QUEEN BOT 1000ML X 1,Licores,Market Place,King of Queen,NRGB,Large,1 Pack,1000,Bot. 1000 cc,BOT,Market Place,1,0.01,,Market Place,,0,Market Place,MS,,,,928206
+17183,ATLAS GOLDEN LIGHT LATA 355ML SW12X2,Beer,Beer Core,Atlas Golden Light,Can,Small,2 Pack,355,Lata 12 oz355cc,LAT,ETD,24,0.0852,,,,22.099999999999998,Beer,SS,SPA0,5DL2,Atlas Golden Light,928208
+17185,BALBOA ICE LATA 355ML SW12X2,Beer,Beer Core,Balboa Ice,Can,Small,12 Pack,355,Lata 12 oz355cc,LAT,ETD,24,0.0852,,,,26,Beer,SS,SPA0,5EB2,Balboa Ice,928208
+17186,BALBOA LATA 355ML SW12X2,Beer,Beer Core,Balboa,Can,Small,12 Pack,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,,,,28.6,Beer,SS,SPA0,5EB1,Balboa,928208
+17187,BEBIDA  NUTRIMAX TETRA 946ML X 12,Lácteos,Market Place,Estrella Azul,Tetra,Large,,946,Tetra 946 cc,TET,Market Place,12,0.11352,,Market Place,,0,Market Place,MS,,,,
+17188,BEBIDA DE NARANJA TETRA 1000ML X 12,Jugos,Market Place,Estrella Azul,Tetra,Large,,1000,Tetra 1000 cc,TET,Market Place,12,0.12,,Market Place,,0,Market Place,MS,,,,
+17189,FRESCURA DE PINA TETRA 1000ML X 12,Jugos,Market Place,Estrella Azul,Tetra,Large,,946,Tetra 1000 cc,TET,Market Place,12,0.11352,,Market Place,,0,Market Place,MS,,,,
+17190,NECTAR DPRADO SURTIDO TETRA 200ML X 24,Jugos,Market Place,Del Prado,Tetra,Large,,200,Tetra 200 cc,TET,Market Place,24,0.048,,Market Place,,0,Market Place,SS,,,,
+17191,FRESCURA DE MANZ TETRA 1000ML X 12,Jugos,Market Place,Estrella Azul,Tetra,Large,,1000,Tetra 1000 cc,TET,Market Place,12,0.12,,Market Place,,0,Market Place,MS,,,,
+17192,BEBIDA DE NARANJA TETRA 200ML X 24,Jugos,Market Place,Estrella Azul,Tetra,Large,,200,Tetra 200 cc,TET,Market Place,24,0.048,,Market Place,,0,Market Place,SS,,,,
+17193,BEBIDA DE PERANEC TETRA 200ML X 24,Jugos,Market Place,Estrella Azul,Tetra,Large,,200,Tetra 200 cc,TET,Market Place,24,0.048,,Market Place,,0,Market Place,SS,,,,
+17194,FRESCURA DE MANZ TETRA 200ML X 24,Jugos,Market Place,Estrella Azul,Tetra,Large,,200,Tetra 200 cc,TET,Market Place,24,0.048,,Market Place,,0,Market Place,SS,,,,
+17195,BEBIDA DE MELONEC TETRA 200ML X 24,Jugos,Market Place,Estrella Azul,Tetra,Large,,200,Tetra 200 cc,TET,Market Place,24,0.048,,Market Place,,0,Market Place,SS,,,,
+17204,FRUTA F FRUIT PUNCH PET 355ML X 12,Jugos,Market Place,Petit,NRBPet,Small,12 Pack,355,Pet 355 cc,PET,Market Place,12,0.0426,,Market Place,,0,Market Place,SS,,,,928210
+17205,AGUA SALUT NARANJA LATA 355ML X 24,Water - MP,Market Place,Salut,Can,Small,,355,Lata 12 oz355cc,LAT,Market Place,24,0.0852,,Market Place,,0,Market Place,SS,,,,928208
+17206,AGUA SALUT LIMON LATA 355ML X 24,Water - MP,Market Place,Salut,Can,Small,,355,Lata 12 oz355cc,LAT,Market Place,24,0.0852,,Market Place,,0,Market Place,SS,,,,928208
+17207,AGUA SALUT TORONJA LATA 355ML X 24,Water - MP,Market Place,Salut,Can,Small,,355,Lata 12 oz355cc,LAT,Market Place,24,0.0852,,Market Place,,0,Market Place,SS,,,,928208
+17208,AGUA SALUT LATA 355ML X 24,Water - MP,Market Place,Salut,Can,Small,,355,Lata 12 oz355cc,LAT,Market Place,24,0.0852,,Market Place,,0,Market Place,SS,,,,928208
+17211,ATLAS LATA 355ML SW2X12,Beer,Beer Core,Atlas,Can,Small,6 Pack,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,,,,24.05,Beer,SS,SPA0,5DB1,Atlas,928208
+17213,CORONA NRB 210 SW6X24,Beer,Beer Premium,Coronita,NRGB,Small,24 Pack,210,Bot. 210 cc,BOT,Premium,24,0.0504,,,,29.25,Beer,SS,SPA0,02B1,Corona Extra,928206
+17238,ATLAS GOLDEN LIGHT LATA 355ML SW24,Beer,Beer Core,Atlas Golden Light,Can,Small,24 Pack,355,Lata 12 oz355cc,LAT,ETD,24,0.0852,,,,22.099999999999998,Beer,SS,SPA0,5DL2,Atlas Golden Light,928208
+17243,BALBOA LATA 355ML SWX24,Beer,Beer Core,Balboa,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,,,,28.6,Beer,SS,SPA0,5EB1,Balboa,928208
+17244,BALBOA ICE LATA 355ML SWX24,Beer,Beer Core,Balboa Ice,Can,Small,,355,Lata 12 oz355cc,LAT,ETD,24,0.0852,,,,26,Beer,SS,SPA0,5EB2,Balboa Ice,928208
+17283,VODKA ABSOLUT BOT 375ML X 1,Licores,Market Place,ABSOLUT,NRGB,Medium,1 Pack,375,Bot. 375 cc,BOT,Market Place,1,0.00375,,Market Place,,0,Market Place,MS,,,,928206
+17304,RON CASTILLERO 7.6A BOT 750ML X 1,Licores,Market Place,RON CASTILLERO,NRGB,Large,1 Pack,750,Bot. 750 cc,BOT,Market Place,1,0.0075,,Market Place,,0,Market Place,MS,,,,928206
+17305,AGUA GENESIS PET 500ML X 12,Water - MP,Market Place,Genesis,NRBPet,Small,12 Pack,500,Pet 500cc,PET,Market Place,12,0.06,,Market Place,,0,Market Place,SS,,,,928210
+17306,AGUA GENESIS PET 1.5LT X 6,Water - MP,Market Place,Genesis,PET,Large,6 Pack,1500,Pet 1500cc,PET,Market Place,6,0.09,,Market Place,,0,Market Place,MS,,,,928210
+17307,AGUA CRISTALINA PET 240ML X 24,Water - MP,Market Place,Cristalina,PET,Small,0 Pack,240,Pet 240cc,PET,Market Place,24,0.0576,,Market Place,,0,Market Place,SS,,,,928210
+17308,AGUA CRISTALINA PET 375ML X 24,Water - MP,Market Place,Cristalina,PET,Small,24 Pack,375,Pet 375cc,PET,Market Place,24,0.09,,Market Place,,0,Market Place,SS,,,,928210
+17309,NECTAR DMONTE NARA TETRA 946ML X 12,Jugos,Market Place,Del Monte,Tetra,Large,,946,Tetra 946 cc,TET,Market Place,12,0.11352,,Market Place,,0,Market Place,MS,,,,
+17310,NECTAR DMONTE PINA TETRA 946ML X 12,Jugos,Market Place,Del Monte,Tetra,Large,,946,Tetra 946 cc,TET,Market Place,12,0.11352,,Market Place,,0,Market Place,MS,,,,
+17336,JUGO DMONTE CRAN TETRA 1000ML X 12,Jugos,Market Place,Del Monte,Tetra,Large,,1000,Tetra 1000 cc,TET,Market Place,12,0.12,,Market Place,,0,Market Place,MS,,,,
+17337,TE DMONTE MELO LATA 460ML X 24,Jugos,Market Place,Del Monte,Can,Large,,460,Lata 460 cc,LAT,Market Place,24,0.1104,,Market Place,,0,Market Place,SS,,,,928208
+17338,TE DMONTE LIMON LATA 460ML X 24,Jugos,Market Place,Del Monte,Can,Large,,460,Lata 460 cc,LAT,Market Place,24,0.1104,,Market Place,,0,Market Place,SS,,,,928208
+17339,BARRA CHOCO CRISPIS CAJA 114g X 6,Cereales,Market Place,Kellogg´s,Caja,Large,,120,Caja 120 cc,BOX,Market Place,6,0.0072,,Market Place,,0,Market Place,MS,,,,
+17340,BARRA FROOT LOOPS CAJA 120g  X 48,Cereales,Market Place,Kellogg´s,Caja,Large,,320,Caja 320 cc,BOX,Market Place,48,0.1536,,Market Place,,0,Market Place,MS,,,,
+17341,BARRA ZUCARITAS CAJA 136g x 48,Cereales,Market Place,Kellogg´s,Caja,Large,,320,Caja 320 cc,BOX,Market Place,48,0.1536,,Market Place,,0,Market Place,MS,,,,
+17342,PRINGLES ORIGINAL CAJA 194g X 14,Snack,Market Place,Kellogg´s,Caja,Large,,1264,Caja 1264 cc,BOX,Market Place,14,0.17696,,Market Place,,0,Market Place,MS,,,,
+17343,PRINGLES SOUR CAJA 203g X 14,Snack,Market Place,Kellogg´s,Caja,Large,,1264,Caja 1264 cc,BOX,Market Place,14,0.17696,,Market Place,,0,Market Place,MS,,,,
+17344,PRINGLES CHEDDAR CAJA 203g X 14,Snack,Market Place,Kellogg´s,Caja,Large,,1264,Caja 1264 cc,BOX,Market Place,14,0.17696,,Market Place,,0,Market Place,MS,,,,
+17345,PRINGLES BBQ CAJA 203g X 14,Snack,Market Place,Kellogg´s,Caja,Large,,1264,Caja 1264 cc,BOX,Market Place,14,0.17696,,Market Place,,0,Market Place,MS,,,,
+17346,CEREAL CHOCO CRISPIS CAJA 300g X 15,Cereales,Market Place,Kellogg´s,Caja,Large,,1704,Caja 1704 cc,BOX,Market Place,15,0.2556,,Market Place,,0,Market Place,MS,,,,
+17347,CEREAL ZUCARITAS CAJA 390g X 15,Cereales,Market Place,Kellogg´s,Caja,Large,,1704,Caja 1704 cc,BOX,Market Place,15,0.2556,,Market Place,,0,Market Place,MS,,,,
+17348,CEREAL FROOT LOOPS CAJA 290g X 15,Cereales,Market Place,Kellogg´s,Caja,Large,,1704,Caja 1704 cc,BOX,Market Place,15,0.2556,,Market Place,,0,Market Place,MS,,,,
+17369,SALSA CHINA PACK 163ML X 6,Salsas,Market Place,Sansae,NRBPet,Small,6 Pack,163,Pet 163 cc,PET,Market Place,6,0.00978,,Market Place,,0,Market Place,SS,,,,928210
+17370,SALSA CONDIMENTADA PACK 163ML X 6,Salsas,Market Place,Sansae,NRBPet,Small,6 Pack,163,Pet 163 cc,PET,Market Place,6,0.00978,,Market Place,,0,Market Place,SS,,,,928210
+17371,SALSA INGLESA PACK 163ML X 6,Salsas,Market Place,Sansae,NRBPet,Small,6 Pack,163,Pet 163 cc,PET,Market Place,6,0.00978,,Market Place,,0,Market Place,SS,,,,928210
+17372,VAINILLA PACK 163ML X 6,Salsas,Market Place,Sansae,NRBPet,Small,6 Pack,163,Pet 163 cc,PET,Market Place,6,0.00978,,Market Place,,0,Market Place,SS,,,,928210
+17373,VINAGRE BLANCO PACK 237ML X 6,Salsas,Market Place,Sansae,NRBPet,Small,6 Pack,237,Pet 237 cc,PET,Market Place,6,0.01422,,Market Place,,0,Market Place,SS,,,,928210
+17374,PICANTE CARIBENO PACK 59ML X 12,Salsas,Market Place,Sansae,NRBPet,Small,12 Pack,59,Pet 59 cc,PET,Market Place,12,0.00708,,Market Place,,0,Market Place,SS,,,,928210
+17381,NECTAR DPRADO PERA TETRA 200ML X 24,Jugos,Market Place,Del Prado,Tetra,Large,,200,Tetra 200 cc,TET,Market Place,24,0.048,,Market Place,,0,Market Place,SS,,,,
+17382,NECTAR DPRADO MELO TETRA 200ML X 24,Jugos,Market Place,Del Prado,Tetra,Large,,200,Tetra 200 cc,TET,Market Place,24,0.048,,Market Place,,0,Market Place,SS,,,,
+17383,NECTAR DPRADO PONCH TETRA 200ML X 24,Jugos,Market Place,Del Prado,Tetra,Large,,200,Lata 200 cc,TET,Market Place,24,0.048,,Market Place,,0,Market Place,SS,,,,
+17384,NECTAR PETIT PINA LATA 330ML X 24,Jugos,Market Place,Petit,Can,Small,,330,Lata 330cc,LAT,Market Place,24,0.0792,,Market Place,,0,Market Place,SS,,,,928208
+17385,NECTAR PETIT NARANJA TETRA 1LT X 12,Jugos,Market Place,Petit,Tetra,Large,,1000,Tetra 1000 cc,TET,Market Place,12,0.12,,Market Place,,0,Market Place,MS,,,,
+17386,NECTAR PETIT PINA TETRA 1LT X 12,Jugos,Market Place,Petit,Tetra,Large,,1000,Tetra 1000 cc,TET,Market Place,12,0.12,,Market Place,,0,Market Place,MS,,,,
+17448,BEST GALLETA MANI 22g X 12,Galletas,Market Place,"BEST ",Caja,Large,,66,Caja 66 cc,BOX,Market Place,12,0.00792,,Market Place,,0,Market Place,MS,,,,
+17449,BEST GALLETA FRESA 22g X 12,Galletas,Market Place,"BEST ",Caja,Large,,66,Caja 66 cc,BOX,Market Place,12,0.00792,,Market Place,,0,Market Place,MS,,,,
+17450,BEST CHOCOPANDA RISTRA 14g X 12,Galletas,Market Place,"BEST ",Caja,Large,,30,Caja 66 cc,BOX,Market Place,12,0.0036,,Market Place,,0,Market Place,MS,,,,
+17451,BEST CONITO BOTE 8.5g X 70,Galletas,Market Place,"BEST ",Caja,Large,,26,Caja 66 cc,BOX,Market Place,70,0.0182,,Market Place,,0,Market Place,MS,,,,
+17454,LAVAPLATOS AXION LIMON 235g X 48,Limpieza del Hogar,Market Place,Axion,NRBPet,Small,,599,Pet 599 cc,PET,Market Place,48,0.28752,,Market Place,,0,Market Place,MS,,,,928210
+17455,LAVAPLATOS AXION LIMON 425g X 24,Limpieza del Hogar,Market Place,Axion,NRBPet,Small,,958,Pet 958 cc,PET,Market Place,24,0.22992,,Market Place,,0,Market Place,MS,,,,928210
+17456,LAVAPLATOS VEL 296ML X 24,Limpieza del Hogar,Market Place,Vel,NRBPet,Small,,296,Pet 296 cc,PET,Market Place,24,0.07104,,Market Place,,0,Market Place,MS,,,,928210
+17457,SUAVITEL 80ML X 72,Suavizante,Market Place,Suavitel,NRBPet,Small,,80,Pet 80 cc,PET,Market Place,72,0.0576,,Market Place,,0,Market Place,MS,,,,928210
+17458,FABULOSO 450ML X 24,Limpieza del Hogar,Market Place,Fabuloso,NRBPet,Small,,450,Pet 450 cc,PET,Market Place,24,0.108,,Market Place,,0,Market Place,MS,,,,928210
+17459,LECHE D ORO TETRA 200ML X 24,Lácteos,Market Place,Estrella Azul,Tetra,Small,,200,Lata 200 cc,TET,Market Place,24,0.048,,Market Place,,0,Market Place,SS,,,,
+17460,CHOCOLECHE TETRA 200ML X 24,Lácteos,Market Place,Estrella Azul,Tetra,Small,,200,Lata 200 cc,TET,Market Place,24,0.048,,Market Place,,0,Market Place,SS,,,,
+17461,AVENA CON FIBRA TETRA 200ML X 24,Lácteos,Market Place,Estrella Azul,Tetra,Small,,200,Lata 200 cc,TET,Market Place,24,0.048,,Market Place,,0,Market Place,SS,,,,
+17462,AVENA TETRA 200ML X 24,Lácteos,Market Place,Estrella Azul,Tetra,Small,,200,Lata 200 cc,TET,Market Place,24,0.048,,Market Place,,0,Market Place,SS,,,,
+17463,JUGO DPRADO TETRA 200ML X 24,Jugos,Market Place,Del Prado,Tetra,Small,,200,Lata 200 cc,TET,Market Place,24,0.048,,Market Place,,0,Market Place,SS,,,,
+17473,AGUARDIEN ANTIOQUENO BOT 750ML X1,Licores,Market Place,Antioqueño,NRGB,Large,1 Pack,750,Bot. 750 cc,BOT,Market Place,1,0.0075,,Market Place,,0,Market Place,MS,,,,928206
+17474,AGUARDIEN ANTIOQUENO SA BOT 750ML X1,Licores,Market Place,Antioqueño,NRGB,Large,,750,Bot. 750 cc,BOT,Market Place,1,0.0075,,Market Place,,0,Market Place,MS,,,,928206
+17475,AGUARDIENTE ANTIOQUENO SA BOT 1000ML X1,Licores,Market Place,Antioqueño,NRGB,Large,1 Pack,1000,Bot. 1000 cc,BOT,Market Place,1,0.01,,Market Place,,0,Market Place,MS,,,,928206
+17476,AGUARDIENTE ANTIOQUENO BOT 375ML X 1,Licores,Market Place,Antioqueño,NRGB,Small,1 Pack,375,Bot. 375 cc,BOT,Market Place,1,0.00375,,Market Place,,0,Market Place,SS,,,,928206
+17477,AGUARDIEN ANTIOQUENO SA BOT 375ML X1,Licores,Market Place,Antioqueño,NRGB,Small,1 Pack,375,Bot. 375 cc,BOT,Market Place,1,0.00375,,Market Place,,0,Market Place,SS,,,,928206
+17519,RON CORTEZ BLANCO BOT 750ML X 12,Licores,Market Place,Ron Cortez,NRGB,Large,,750,Bot. 750 cc,BOT,Market Place,12,0.09,,Market Place,,0,Market Place,MS,,,,928206
+17520,RON CORTEZ BLANCO BOT 375ML X 24,Licores,Market Place,Ron Cortez,NRGB,Small,,375,Bot. 375 cc,BOT,Market Place,24,0.09,,Market Place,,0,Market Place,SS,,,,928206
+17521,RON CORTEZ ORO BOT 750ML X 12,Licores,Market Place,Ron Cortez,NRGB,Large,,750,Bot. 750 cc,BOT,Market Place,12,0.09,,Market Place,,0,Market Place,MS,,,,928206
+17522,RON CORTEZ ORO BOT 375ML X 24,Licores,Market Place,Ron Cortez,NRGB,Small,,375,Bot. 375 cc,BOT,Market Place,24,0.09,,Market Place,,0,Market Place,SS,,,,928206
+17523,RON CORTEZ ANEJO BOT 3A 700ML X 6,Licores,Market Place,Ron Cortez,NRGB,Large,6 Pack,700,Bot. 700 cc,BOT,Market Place,6,0.042,,Market Place,,0,Market Place,MS,,,,928206
+17524,VODKA STANISLAV BOT 750ML X 12,Licores,Market Place,VODKA STANISLAV,NRGB,Large,,750,Bot. 750 cc,BOT,Market Place,12,0.09,,Market Place,,0,Market Place,MS,,,,928206
+17525,VODKA STANISLAV BOT 375ML X 24,Licores,Market Place,VODKA STANISLAV,NRGB,Large,,375,Bot. 750 cc,BOT,Market Place,24,0.09,,Market Place,,0,Market Place,MS,,,,928206
+17526,GIN CABALLITO BOT 1750ML X 6,Licores,Market Place,Gin Caballito,NRGB,Large,,1750,Bot. 1750 cc,BOT,Market Place,6,0.105,,Market Place,,0,Market Place,MS,,,,928206
+17527,GIN CABALLITO BOT 750ML X 12,Licores,Market Place,Gin Caballito,NRGB,Large,,750,Bot. 750 cc,BOT,Market Place,12,0.09,,Market Place,,0,Market Place,MS,,,,928206
+17528,GIN CABALLITO BOT 375ML X 24,Licores,Market Place,Gin Caballito,NRGB,Small,,375,Bot. 375 cc,BOT,Market Place,24,0.09,,Market Place,,0,Market Place,SS,,,,928206
+17529,GIN CABALLITO BOT 250ML X 48,Licores,Market Place,Gin Caballito,NRGB,Small,,250,Bot. 250 cc,BOT,Market Place,48,0.12,,Market Place,,0,Market Place,SS,,,,928206
+17628,RON CORTEZ BLANCO BOT 750ML X 1,Licores,Market Place,Ron Cortez,NRGB,Large,1 Pack,750,Bot. 750 cc,BOT,Market Place,1,0.0075,,Market Place,,0,Market Place,MS,,,,928206
+17630,RON CORTEZ ORO BOT 750ML X 1,Licores,Market Place,Ron Cortez,NRGB,Large,1 Pack,750,Bot. 750 cc,BOT,Market Place,1,0.0075,,Market Place,,0,Market Place,MS,,,,928206
+17631,RON CORTEZ ORO BOT 375ML X 1,Licores,Market Place,Ron Cortez,NRGB,Small,,375,Bot. 375 cc,BOT,Market Place,1,0.00375,,Market Place,,0,Market Place,SS,,,,928206
+17632,RON CORTEZ ANEJO BOT 3A 700ML X 1,Licores,Market Place,Ron Cortez,NRGB,Large,,700,Bot. 700 cc,BOT,Market Place,1,0.007,,Market Place,,0,Market Place,MS,,,,928206
+17633,VODKA STANISLAV BOT 750ML X 1,Licores,Market Place,VODKA STANISLAV,NRGB,Large,1 Pack,750,Bot. 750 cc,BOT,Market Place,1,0.0075,,Market Place,,0,Market Place,MS,,,,928206
+17635,GIN CABALLITO BOT 750ML X 1,Licores,Market Place,Gin Caballito,NRGB,Large,1 Pack,750,Bot. 750 cc,BOT,Market Place,1,0.0075,,Market Place,,0,Market Place,MS,,,,928206
+17636,GIN CABALLITO BOT 250ML X 1,Licores,Market Place,Gin Caballito,NRGB,Small,1 Pack,250,Bot. 250 cc,BOT,Market Place,1,0.0025,,Market Place,,0,Market Place,MS,,,,928206
+17705,VINO STA RITA CAB SAUV BOT 750ML X 12,Licores,Market Place,Santa Rita,NRGB,Large,,750,Bot. 750 cc,BOT,Market Place,12,0.09,,Market Place,,0,Market Place,MS,,,,928206
+17706,VINO STA RITA CAB MERLOT BOT 750ML X 12,Licores,Market Place,Santa Rita,NRGB,Large,,750,Bot. 750 cc,BOT,Market Place,12,0.09,,Market Place,,0,Market Place,MS,,,,928206
+17707,VINO STA RITA CAB BLANC BOT 750ML X 12,Licores,Market Place,Santa Rita,NRGB,Large,,750,Bot. 750 cc,BOT,Market Place,12,0.09,,Market Place,,0,Market Place,MS,,,,928206
+17708,RON BOTRAN ORO 5A BOT 750ML X 1,Licores,Market Place,Ron Botran,NRGB,Large,1 Pack,750,Bot. 750 cc,BOT,Market Place,1,0.0075,,Market Place,,0,Market Place,MS,,,,928206
+17709,VINO TINTO M. DE LEON BOT 750ML X 12,Licores,Market Place,Marques de Leon,NRGB,Large,,750,Bot. 750 cc,BOT,Market Place,12,0.09,,Market Place,,0,Market Place,SS,,,,928206
+17720,GIN CHAMPION BOT 250ML X 48,Licores,Market Place,CHAMPION,NRGB,Small,,250,Bot. 250 cc,BOT,Market Place,48,0.12,,Market Place,,0,Market Place,SS,,,,928206
+17721,BRANDY LAFAYETTE BOT 250ML X 1,Licores,Market Place,Lafayette,NRGB,Small,,250,Bot. 250 cc,BOT,Market Place,1,0.0025,,Market Place,,0,Market Place,SS,,,,928206
+17722,CREMA KENTUCKY BOT 250ML X 1,Licores,Market Place,Kentucky,NRGB,Large,0 Pack,250,Bot. 250 cc,BOT,Market Place,1,0.0025,,Market Place,,0,Market Place,SS,,,,928206
+17723,VINO RIUNITE RASP. BOT 750ML X 12,Licores,Market Place,RIUNITE,NRGB,Large,,750,Bot. 750 cc,BOT,Market Place,12,0.09,,Market Place,,0,Market Place,MS,,,,928206
+17724,VINO RIUNITE SANG BOT 750ML X 12,Licores,Market Place,RIUNITE,NRGB,Large,,750,Bot. 750 cc,BOT,Market Place,12,0.09,,Market Place,,0,Market Place,MS,,,,928206
+17725,VINO RIUNITE LONC BOT 750ML X 12,Licores,Market Place,RIUNITE,NRGB,Large,,750,Bot. 750 cc,BOT,Market Place,12,0.09,,Market Place,,0,Market Place,MS,,,,928206
+17726,VINO RIUNITE BLANCO BOT 750ML X 12,Licores,Market Place,RIUNITE,NRGB,Large,,750,Bot. 750 cc,BOT,Market Place,12,0.09,,Market Place,,0,Market Place,MS,,,,928206
+17727,RON COLA CORTEZ LATA 355ML X 24,Licores,Market Place,Ron Cortez,NRGB,Large,,355,Lata 12 oz355cc,LAT,Market Place,24,0.0852,,Market Place,,0,Market Place,SS,,,,928206
+17728,RED BULL REGULAR LATA 250ML SW6,Energizante,Market Place,Red Bull,Can,Small,6 Pack,250,Lata 250 cc,LAT,Marketplace,6,0.015,,Red Bull,,41.29,Market Place,SS,"SPA6 ",47S1,Red Bull,928208
+17804,CEPILLO DE DIENTES TRI ACCION X 12,Cuidado Personal,Market Place,Colgate,Caja,Large,12 Pack,835,Caja 835 cc,BOX,Market Place,12,0.1002,,Market Place,,0,Market Place,MS,,,,
+17805,CEPILLO DE DIENTES CAJA PREMIER X 48,Cuidado Personal,Market Place,Colgate,Caja,Large,48 Pack,211.4,Caja 835 cc,BOX,Market Place,48,0.101472,,Market Place,,0,Market Place,MS,,,,
+17879,ELECTROLIT FRESA PET 625ML X 12,Bebidas sin Alcohol,Market Place,ELECTROLIT,PET,Large,,625,Bot. 625 cc,PET,Market Place,12,0.075,,Market Place,,0,Market Place,MS,,,,928210
+17880,ELECTROLIT UVA PET 625ML X 12,Bebidas sin Alcohol,Market Place,ELECTROLIT,PET,Large,,625,Bot. 625 cc,PET,Market Place,12,0.075,,Market Place,,0,Market Place,MS,,,,928210
+17881,ELECTROLIT COCO PET 625ML X 12,Bebidas sin Alcohol,Market Place,ELECTROLIT,PET,Large,,625,Bot. 625 cc,PET,Market Place,12,0.075,,Market Place,,0,Market Place,MS,,,,928210
+17882,ELECTROLIT KIWI FRESA PET 625ML X 12,Bebidas sin Alcohol,Market Place,ELECTROLIT,PET,Large,,625,Bot. 625 cc,PET,Market Place,12,0.075,,Market Place,,0,Market Place,MS,,,,928210
+17885,HEROI COMIDA DE PERRO CACH. 2KG X 8,Misceláneos,Market Place,HEROI,Pack,Large,,1859,Pack. 1859 cc,Pack,Market Place,8,0.14872,,Market Place,,0,Market Place,MS,,,,
+17886,HEROI COMIDA DE PERRO ADULTO 2KG X 8,Misceláneos,Market Place,HEROI,Pack,Large,,1859,Pack. 2000 cc,Pack,Market Place,8,0.14872,,Market Place,,0,Market Place,MS,,,,
+18046,CALDO EN POLVO CARNE 1kg X 15,Despensa,Market Place,Calnort,Pack,Large,15 Pack,355.45865832704976,Pack. 1000gr,Pack,Market Place,15,0.05331879875,,Market Place,,0,Market Place,SS,,,,
+18047,CALDO EN POLVO POLLO 1Kg X 15,Despensa,Market Place,Calnort,Pack,Large,15 Pack,355.45865832704976,Pack. 1000gr,Pack,Market Place,15,0.05331879875,,Market Place,,0,Market Place,SS,,,,
+18048,CALDO EN POLVO CARNE 250g X 12,Despensa,Market Place,Calnort,Pack,Medium,12 Pack,44.720542013849098,Pack. 250gr,Pack,Market Place,12,0.00536646504,,Market Place,,0,Market Place,SS,,,,
+18049,CALDO EN POLVO POLLO 250g X 12,Despensa,Market Place,Calnort,Pack,Medium,12 Pack,44.720542013849098,Pack. 250gr,Pack,Market Place,12,0.00536646504,,Market Place,,0,Market Place,SS,,,,
+18050,STICK DE CALDO CARNE 10g X 250,Despensa,Market Place,Calnort,Pack,Small,,31.603766496918372,Pack. 10gr,Pack,Market Place,250,0.07900941624,,Market Place,,0,Market Place,SS,,,,
+18051,STICK DE CALDO POLLO 10g X 250,Despensa,Market Place,Calnort,Pack,Small,,31.603766496918372,Pack. 10gr,Pack,Market Place,250,0.07900941624,,Market Place,,0,Market Place,SS,,,,
+18052,SOPA DE POLLO CON FIDEOS 66g X 24,Sopa e Instantaneos,Market Place,Calnort,Pack,Small,,33.128949208518215,Pack. 66gr,Pack,Market Place,24,0.00795094781,,Market Place,,0,Market Place,SS,,,,
+18053,SOPA DE VERDURAS 66g X 24,Sopa e Instantaneos,Market Place,Calnort,Pack,Small,0 Pack,33.128949208518215,Pack. 66gr,Pack,Market Place,24,0.00795094781,,Market Place,,0,Market Place,SS,,,,
+18055,SOPA JARDINERA 66g X 24,Sopa e Instantaneos,Market Place,Calnort,Pack,Small,0 Pack,33.128949208518215,Pack. 66gr,Pack,Market Place,24,0.00795094781,,Market Place,,0,Market Place,SS,,,,
+18056,SOPA MARAVILLA 66gr X 24,Sopa e Instantaneos,Market Place,Calnort,Pack,Small,0 Pack,33.128949208518215,Pack. 66gr,Pack,Market Place,24,0.00795094781,,Market Place,,0,Market Place,SS,,,,
+18057,CREMA DE CHAMPIÑON 66g X 24,Sopa e Instantaneos,Market Place,Calnort,Pack,Small,0 Pack,33.128949208518215,Pack. 66gr,Pack,Market Place,24,0.00795094781,,Market Place,,0,Market Place,SS,,,,
+18058,CAJA SURTIDA DELIKA 110g X 40,Condimentos,Market Place,Calnort,Pack,Small,,196.90488273165434,Pack. 110gr,Pack,Market Place,40,0.07876195309,,Market Place,,0,Market Place,SS,,,,
+18079,CREMA DE ESPARRAGOS 66g X 24,Sopa e Instantaneos,Market Place,Calnort,Pack,Small,,33.128949208518215,Pack. 66gr,Pack,Market Place,24,0.00795094781,,Market Place,,0,Market Place,SS,,,,
+18086,PASTILLA DE CALDO CARNE 10g X 24,Sopa e Instantaneos,Market Place,Calnort,Pack,Small,,37.92364728447405,Pack. 10gr,Pack,Market Place,24,0.00910167535,,Market Place,,0,Market Place,SS,,,,
+18087,PASTILLA DE CALDO POLLO 10g X 24,Sopa e Instantaneos,Market Place,Calnort,Pack,Small,,37.92364728447405,Pack. 10gr,Pack,Market Place,24,0.00910167535,,Market Place,,0,Market Place,SS,,,,
+18229,AZÚCAR DORADITA 400gx24,Azucar y Endulzantes,Market Place,DORADITA,Pack,Small,,67.091364775575329,Pack. 400gr,Pack,Market Place,24,0.01610192755,,Market Place,,0,Market Place,SS,,,,
+18230,AZÚCAR DORADITA 800gx12,Azucar y Endulzantes,Market Place,DORADITA,Pack,Medium,,67.091364775575329,Pack. 800gr,Pack,Market Place,12,0.00805096377,,Market Place,,0,Market Place,SS,,,,
+18231,AZÚCAR DORADITA 2kgx6,Azucar y Endulzantes,Market Place,DORADITA,Pack,Large,,105.2258433390509,Pack. 2000gr,Pack,Market Place,6,0.0063135506,,Market Place,,0,Market Place,SS,,,,
+18271,CORONA TROPICAL MIX PACK LATA 355ML,RTD,RTD,Corona Tropical,Can,Small,6 Pack,355,Lata 12 oz355cc,LAT,Premium,24,0.0852,,,,18.9,RTD,SS,,,,928208
+18293,HARINA PARA HOJALDRE X 24,Harina,Market Place,La Parmigiana,Pack,Small,,138.42072528096151,Pack. 350gr,Pack,Market Place,24,0.03322097407,,Market Place,,0,Market Place,MS,,,,
+18294,GALLETA MARIA DOCENA X 20,Galletas,Market Place,La Parmigiana,Pack,Small,,895.15057856593296,Pack. 360gr,Pack,Market Place,20,0.17903011571,,Market Place,,0,Market Place,SS,,,,
+18295,GALLETA MARIA TUBULAR 200GR X 36,Galletas,Market Place,La Parmigiana,Pack,Medium,,795.2186606222042,Pack. 200gr,Pack,Market Place,36,0.28627871782,,Market Place,,0,Market Place,MS,,,,
+18296,GALLETA SANDWICH LIMON X 24,Galletas,Market Place,La Parmigiana,Pack,Small,,795.2186606222042,Pack. 312gr,Pack,Market Place,24,0.19085247855,,Market Place,,0,Market Place,SS,,,,
+18297,GALLETA SANDWICH VAINILLA X 24,Galletas,Market Place,La Parmigiana,Pack,Small,,795.2186606222042,Pack. 312gr,Pack,Market Place,24,0.19085247855,,Market Place,,0,Market Place,SS,,,,
+18298,GALLETA SANDWICH FRESA X 24,Galletas,Market Place,La Parmigiana,Pack,Small,,795.2186606222042,Pack. 312gr,Pack,Market Place,24,0.19085247855,,Market Place,,0,Market Place,SS,,,,
+18299,GALLETA SANDWICH CHOCOLATE X 24,Galletas,Market Place,La Parmigiana,Pack,Small,,795.2186606222042,Pack. 312gr,Pack,Market Place,24,0.19085247855,,Market Place,,0,Market Place,SS,,,,
+18300,GALLETA CREAM PUFF X 24,Galletas,Market Place,La Parmigiana,Pack,Small,,795.2186606222042,Pack. 408gr,Pack,Market Place,24,0.19085247855,,Market Place,,0,Market Place,SS,,,,
+18301,PANCAKES COMPLETO 170GR X 12,Panaderia,Market Place,La Parmigiana,Pack,Small,,41.843782001262319,Pack. 170gr,Pack,Market Place,12,0.00502125384,,Market Place,,0,Market Place,MS,,,,
+18302,PANCAKES COMPLETO 454GR ZIPLOC X 12,Panaderia,Market Place,La Parmigiana,Pack,Medium,,88.918036752682411,Pack. 454gr,Pack,Market Place,12,0.01067016441,,Market Place,,0,Market Place,MS,,,,
+18308,SOPA DE LETRAS CON SABOR A POLLO X 144,Sopa e Instantaneos,Market Place,La Parmigiana,Pack,Small,,1000.66415814447,Pack. 60gr,Pack,Market Place,144,1.44095638773,,Market Place,,0,Market Place,SS,,,,
+18309,HARINA PRECOCIDA DOÑA FELA BLANCA X 24,Harina,Market Place,La Parmigiana,Pack,Small,,151.10254611566947,Pack. 400gr,Pack,Market Place,24,0.03626461107,,Market Place,,0,Market Place,MS,,,,
+18310,HARINA PRECOCIDA DOÑA FELA AMARILLA X 24,Harina,Market Place,La Parmigiana,Pack,Small,,154.88010976856125,Pack. 400gr,Pack,Market Place,24,0.03717122634,,Market Place,,0,Market Place,MS,,,,
+18311,MAC AND CHEESE X 30,Pasta,Market Place,La Parmigiana,Pack,Small,,334.35330048888125,Pack. 200gr,Pack,Market Place,30,0.10030599015,,Market Place,,0,Market Place,SS,,,,
+18312,TUNA EN AGUA 170 GRS X 48,Atún,Market Place,La Parmigiana,Can,Small,,173.30396493726076,Can. 170gr,LAT,Market Place,48,0.08318590317,,Market Place,,0,Market Place,SS,,,,928208
+18313,TUNA EN ACEITE 170 GRS X 48,Atún,Market Place,La Parmigiana,Can,Small,,182.42522624974819,Can. 170gr,LAT,Market Place,48,0.0875641086,,Market Place,,0,Market Place,SS,,,,928208
+18314,HONGOS 3KG X 6,Conservas,Market Place,La Parmigiana,Can,Large,,560.41633420711025,Can. 3000gr,LAT,Market Place,6,0.03362498005,,Market Place,,0,Market Place,MS,,,,928208
+18315,PASTA DE TOMATE 100GRS X 12,Conservas,Market Place,La Parmigiana,Pack,Small,,14.712640564018516,Pack. 100gr,Pack,Market Place,12,0.00176551687,,Market Place,,0,Market Place,SS,,,,
+18316,SALSA DE TOMATE ITALIANA 100GRS X 12,Despensa,Market Place,La Parmigiana,Pack,Small,,14.712640564018516,Pack. 100gr,Pack,Market Place,12,0.00176551687,,Market Place,,0,Market Place,SS,,,,
+18317,SALSA DE TOMATE CON HONGOS 100 GR X 12,Despensa,Market Place,La Parmigiana,Pack,Small,,14.712640564018516,Pack. 100gr,Pack,Market Place,12,0.00176551687,,Market Place,,0,Market Place,SS,,,,
+18318,SALSA DE TOMATE SABOR A QUESO  100 GR X 12,Despensa,Market Place,La Parmigiana,Pack,Small,,14.712640564018516,Pack. 100gr,Pack,Market Place,12,0.00176551687,,Market Place,,0,Market Place,SS,,,,
+18319,SALSA DE TOMATE CON VEGETALES    100 GR X 12,Despensa,Market Place,La Parmigiana,Pack,Small,,14.712640564018516,Pack. 100gr,Pack,Market Place,12,0.00176551687,,Market Place,,0,Market Place,SS,,,,
+18321,JAMONILLA DONNA VERONA CERDO 340 GR X 24,Despensa,Market Place,La Parmigiana,Can,Medium,,80.9228855488698,Can. 340gr,LAT,Market Place,24,0.01942149253,,Market Place,,0,Market Place,SS,,,,928208
+18322,JAMONILLA DONNA VERONA CERDO 200 GR X 48,Despensa,Market Place,La Parmigiana,Can,Small,,138.08448060416563,Can. 200gr,LAT,Market Place,48,0.06628055069,,Market Place,,0,Market Place,SS,,,,928208
+18323,JAMONILLA DONNA VERONA POLLO  200 GR X 48,Despensa,Market Place,La Parmigiana,Can,Small,,138.08448060416563,Can. 200gr,LAT,Market Place,48,0.06628055069,,Market Place,,0,Market Place,SS,,,,928208
+18324,HARINA MULTIUSO 360GR X 24,Harina,Market Place,La Parmigiana,Pack,Small,,171.35028729516915,Pack. 360gr,Pack,Market Place,24,0.04112406895,,Market Place,,0,Market Place,MS,,,,
+18325,SPAGUETTI FAMILIAR 850GR X 10,Pasta,Market Place,La Parmigiana,Pack,Large,0 Pack,43.892817059483725,Pack. 850gr,Pack,Market Place,10,0.00438928171,,Market Place,,0,Market Place,MS,,,,
+18326,CODITO FAMILIAR 850 GR X 10,Pasta,Market Place,La Parmigiana,Pack,Large,0 Pack,186.33559172437131,Pack. 850gr,Pack,Market Place,10,0.01863355917,,Market Place,,0,Market Place,MS,,,,
+18327,SALATI CRISPY DOCENA X 30,Galletas,Market Place,La Parmigiana,Pack,Large,,404.31320855471898,Pack. 288gr,Pack,Market Place,30,0.12129396257,,Market Place,,0,Market Place,SS,,,,
+18328,SALATI SODA 9 UNIDADES X 24,Galletas,Market Place,La Parmigiana,Pack,Large,,359.34570501499633,Pack. 234gr,Pack,Market Place,24,0.0862429692,,Market Place,,0,Market Place,SS,,,,
+18329,SALATI CLASICA X 24,Galletas,Market Place,La Parmigiana,Pack,Large,,359.34570501499633,Pack. 284gr,Pack,Market Place,24,0.0862429692,,Market Place,,0,Market Place,SS,,,,
+18330,SOPA COSTILLA DE RES PICANTE X 144,Sopa e Instantaneos,Market Place,La Parmigiana,Pack,Small,,1000.664158144473,Pack. 60gr,Pack,Market Place,144,1.44095638773,,Market Place,,0,Market Place,SS,,,,
+18348,PEPSI BLACK BIB 3 GAL,CSD,NABs,Pepsi Black,NRPouch,Large,1 Pack,18000,Bolsa 11 Litros,BIB,Cola,1,0.6814,0,Pepsi,Light,0,NABs,MS,SPA1,Z0S2,Pepsi Reduced Sugar,928200
+18364,PASTILLA DE CALDO CARNE DISPL X 24,Despensa,Market Place,Calnort,Pack,Medium,0 Pack,4.7404559105592563,Pack. 10gr,Pack,Market Place,24,0.00113770942,,Market Place,,0,Market Place,MS,,,,
+18365,PASTILLA DE CALDO POLLO DISPL X 24,Despensa,Market Place,Calnort,Pack,Medium,0 Pack,4.7404559105592563,Pack. 10gr,Pack,Market Place,24,0.00113770942,,Market Place,,0,Market Place,MS,,,,
+18366,CUBO DE CALDO CARNE DISPL X 36,Despensa,Market Place,Calnort,Pack,Small,36 Pack,1,Pack. 110gr,Pack,Market Place,36,0.00036,,Market Place,,0,Market Place,SS,,,,
+18367,CUBO DE CALDO POLLO DISPL X 36,Despensa,Market Place,Calnort,Pack,Small,36 Pack,1,Pack. 110gr,Pack,Market Place,36,0.00036,,Market Place,,0,Market Place,SS,,,,
+18390,HEROI CACHORRO SABOR CARNE 1Kg X 12,Misceláneos,Market Place,HEROI,Pack,Large,,223.08,Pack. 1000gr,Pack,Market Place,12,0.0267696,,Market Place,,0,Market Place,SS,,,,
+18391,HEROI RAZAP CARNE VEGETALES 1Kg X 12,Misceláneos,Market Place,HEROI,Pack,Large,,223.08,Pack. 1000gr,Pack,Market Place,12,0.0267696,,Market Place,,0,Market Place,SS,,,,
+18392,HEROI P ADULTO  CARNE  CEREALES 1Kg X 12,Misceláneos,Market Place,HEROI,Pack,Large,,223.08,Pack. 1000gr,Pack,Market Place,12,0.0267696,,Market Place,,0,Market Place,SS,,,,
+18556,TUNA EN AGUA 170 GRS X 1,Atún,Market Place,La Parmigiana,Can,Small,1 Pack,270,Can. 170gr,LAT,Market Place,1,0.0027,,Market Place,,0,Market Place,SS,,,,928208
+18557,TUNA EN ACEITE 170 GRS X 1,Atún,Market Place,La Parmigiana,Can,Small,1 Pack,270,Can. 170gr,LAT,Market Place,1,0.0027,,Market Place,,0,Market Place,SS,,,,928208
+18560,JAMONILLA DONNA VERONA CERDO 340 GR X 1,Despensa,Market Place,La Parmigiana,Can,Small,0 Pack,363.13,Can. 340gr,LAT,Market Place,1,0.0036313,,Market Place,,0,Market Place,SS,,,,928208
+18561,JAMONILLA DONNA VERONA CERDO 200 GR X 1,Despensa,Market Place,La Parmigiana,Can,Small,0 Pack,242.1,Can. 200gr,LAT,Market Place,1,0.002421,,Market Place,,0,Market Place,SS,,,,928208
+18562,JAMONILLA DONNA VERONA POLLO  200 GR X 1,Despensa,Market Place,La Parmigiana,Can,Small,1 Pack,242.1,Can. 200gr,LAT,Market Place,1,0.002421,,Market Place,,0,Market Place,SS,,,,928208
+18701,PONY MALTA LATA 330 ML SWX24,Malt,NABs,Pony Malta,Can,Small,12 Pack,330,Lata 12 oz355cc,LAT,Malta,24,0.0792,,,,0,NABs,SS,SPA2,5ES1,Pony Malta,928208
+18729,LECHE EN POLVO ENTERA INSTA 360 GR x 12,Lácteos,Market Place,Superior,Pack,Large,,97.885486791736795,Pack. 360gr,Pack,Market Place,12,0.01174625842,,Market Place,,0,Market Place,MS,,,,
+18745,MARLBORO GOLD TOUCH CAJA X 10,Cigarrillos,Market Place,MARLBORO,Pack,Small,,1,pack 26 gr,Pack,Market Place,10,1e-04,,Market Place,,0,Market Place,MS,,,,
+18746,MARLBORO CORE GOLD ORIGINAL CAJA X 10,Cigarrillos,Market Place,MARLBORO,Pack,Small,10 Pack,1,pack 26 gr,Pack,Market Place,10,1e-04,,Market Place,,0,Market Place,MS,,,,
+18747,MARLBORO CORE RED CAJA X 10,Cigarrillos,Market Place,MARLBORO,Pack,Small,10 Pack,1,pack 26 gr,Pack,Market Place,10,1e-04,,Market Place,,0,Market Place,MS,,,,
+18748,MARLBORO CORE BLUE ICE CAJA X 10,Cigarrillos,Market Place,MARLBORO,Pack,Small,,1,pack 26 gr,Pack,Market Place,10,1e-04,,Market Place,,0,Market Place,MS,,,,
+18749,MARLBORO CAPS BREEZE CAJA X 10,Cigarrillos,Market Place,MARLBORO,Pack,Small,,1,pack 26 gr,Pack,Market Place,10,1e-04,,Market Place,,0,Market Place,MS,,,,
+18750,MARLBORO CAPS PURPLE CAJA X 10,Cigarrillos,Market Place,MARLBORO,Pack,Small,,1,pack 26 gr,Pack,Market Place,10,1e-04,,Market Place,,0,Market Place,MS,,,,
+18751,CHESTERFIELD SUMMER CAJA X 10,Cigarrillos,Market Place,CHESTERFIELD,Pack,Small,,1,pack 26 gr,Pack,Market Place,10,1e-04,,Market Place,,0,Market Place,MS,,,,
+18752,CHESTERFIELD CORE RED CAJA X 10,Cigarrillos,Market Place,CHESTERFIELD,Pack,Small,,1,pack 26 gr,Pack,Market Place,10,1e-04,,Market Place,,0,Market Place,MS,,,,
+18753,CHESTERFIELD CORE BLUE CAJA X 10,Cigarrillos,Market Place,CHESTERFIELD,Pack,Small,,1,pack 26 gr,Pack,Market Place,10,1e-04,,Market Place,,0,Market Place,MS,,,,
+18757,VINO RIUNITE RASP. BOT 750ML X 1,Licores,Market Place,RIUNITE,NRGB,Large,1 Pack,750,Bot. 750 cc,BOT,Market Place,1,0.0075,,Market Place,,0,Market Place,MS,,,,928206
+18758,VINO RIUNITE SANG BOT 750ML X 1,Licores,Market Place,RIUNITE,NRGB,Large,1 Pack,750,Bot. 750 cc,BOT,Market Place,1,0.0075,,Market Place,,0,Market Place,MS,,,,928206
+18759,VINO RIUNITE LONC BOT 750ML X 1,Licores,Market Place,RIUNITE,NRGB,Large,1 Pack,750,Bot. 750 cc,BOT,Market Place,1,0.0075,,Market Place,,0,Market Place,MS,,,,928206
+18760,VINO RIUNITE BLANCO BOT 750ML X 1,Licores,Market Place,RIUNITE,NRGB,Large,,750,Bot. 750 cc,BOT,Market Place,1,0.0075,,Market Place,,0,Market Place,MS,,,,928206
+18761,VINO RIUNITE PEACH BOT 750ML X 1,Licores,Market Place,RIUNITE,NRGB,Large,1 Pack,750,Bot. 750 cc,BOT,Market Place,1,0.0075,,Market Place,,0,Market Place,MS,,,,928206
+18762,VINO RIUNITE BLKBERRY BOT 750ML X 1,Licores,Market Place,RIUNITE,NRGB,Large,1 Pack,750,Bot. 750 cc,BOT,Market Place,1,0.0075,,Market Place,,0,Market Place,MS,,,,928206
+18836,NUGS RECREO x10,Despensa,Market Place,De la Rosa,Pack,Small,,15.31,pack 580 gr,Pack,Market Place,10,0.001531,,Market Place,,0,Market Place,MS,,,,
+18837,BOMBON DRUMS x50,Despensa,Market Place,De la Rosa,Pack,Small,,27.19,pack 299 gr,Pack,Market Place,50,0.013595,,Market Place,,0,Market Place,MS,,,,
+18839,CONFICHOCKY x10,Snack,Market Place,De la Rosa,Pack,Small,,20.66,pack 525 gr,Pack,Market Place,10,0.002066,,Market Place,,0,Market Place,MS,,,,
+18840,GIN CHAMPION BOT 250ML X 1,Licores,Market Place,Gin Champion,NRGB,Large,1 Pack,250,Bot. 250 cc,BOT,Market Place,1,0.0025,,Market Place,,0,Market Place,SS,,,,928206
+19175,GALLETA MARIA  X 12,Galletas,Market Place,La Parmigiana,Pack,Small,,47.27,Pack. 12,Pack,Market Place,12,0.0056724,,Market Place,,0,Market Place,MS,,,,
+19176,GALLETA MARIA TUBULAR 200GR,Galletas,Market Place,La Parmigiana,Pack,Small,,567.24,Pack. 200gr,Pack,Market Place,1,0.0056724,,Market Place,,0,Market Place,MS,,,,
+19177,GALLETA SANDWICH LIMON X 12,Galletas,Market Place,La Parmigiana,Pack,Small,,47.27,Pack. 12,Pack,Market Place,12,0.0056724,,Market Place,,0,Market Place,MS,,,,
+19178,GALLETA SANDWICH VAINILLA X 12,Galletas,Market Place,La Parmigiana,Pack,Small,,47.27,Pack. 12,Pack,Market Place,12,0.0056724,,Market Place,,0,Market Place,MS,,,,
+19179,GALLETA SANDWICH FRESA X 12,Galletas,Market Place,La Parmigiana,Pack,Small,,47.27,Pack. 12,Pack,Market Place,12,0.0056724,,Market Place,,0,Market Place,MS,,,,
+19180,GALLETA SANDWICH CHOCOLATE X 12,Galletas,Market Place,La Parmigiana,Pack,Small,,47.27,Pack. 12,Pack,Market Place,12,0.0056724,,Market Place,,0,Market Place,MS,,,,
+19181,GALLETA CREAM PUFF X 12,Galletas,Market Place,La Parmigiana,Pack,Small,,47.27,Pack. 12,Pack,Market Place,12,0.0056724,,Market Place,,0,Market Place,MS,,,,
+19182,HONGOS 3KG X 1,Despensa,Market Place,La Parmigiana,Can,Large,1 Pack,2788.48,Lata 3KG,LAT,Market Place,1,0.0278848,,Market Place,,0,Market Place,MS,,,,928208
+19225,ATLAS LATA SW24 355ML,Beer,Beer Core,Atlas,Can,Small,24 Pack,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,,,,24.05,Beer,SS,SPA0,5DB1,Atlas,928208
+19358,KETCHUP HEINZ SACHET X 1000,Despensa,Market Place,HEINZ,Pack,Small,,1,Pack 9.7 gr,Pack,Market Place,1000,0.01,,Market Place,,0,Market Place,SS,,,,
+19359,SALSA INGLESA WORCEST BOT 10OZ X 12,Despensa,Market Place,lea and perrins,NRGB,Small,12 Pack,553,Bot. 10Oz,BOT,Market Place,10,0.0553,,Market Place,,0,Market Place,MS,,,,928206
+19360,KETCHUP HEINZ PET BOT 14OZ X 16,Despensa,Market Place,HEINZ,PET,Large,,390.41222411959603,PET 14oz,PET,Market Place,16,0.06246595586,,Market Place,,0,Market Place,MS,,,,928210
+19361,MAYONESA HEINZ SACHET X 200,Despensa,Market Place,HEINZ,Pack,Large,,19.940918135654886,Pack 2.72 gr,Pack,Market Place,200,0.03988183627,,Market Place,,0,Market Place,MS,,,,
+19362,MOSTAZA HEINZ SACHET X 200,Despensa,Market Place,HEINZ,Pack,Large,,19.940918135654886,Pack 2.72 gr,Pack,Market Place,200,0.03988183627,,Market Place,,0,Market Place,MS,,,,
+19363,PASTA DE TOMATE HEINZ LATA 6LB X 6,Conservas,Market Place,HEINZ,Pack,Small,0 Pack,3265.24,Lat 6LB,LAT,Market Place,6,0.1959144,,Market Place,,0,Market Place,MS,,,,
+19364,MOSTAZA HEINZ PET 14OZ X 12,Despensa,Market Place,HEINZ,PET,Large,,434.57602593010091,PET 14oz,PET,Market Place,12,0.05214912311,,Market Place,,0,Market Place,MS,,,,928210
+19424,VINO STA RITA CAB SAUV BOT 750ML X 1,Licores,Market Place,Santa Rita,NRGB,Large,1 Pack,750,Bot. 750 cc,BOT,Market Place,1,0.0075,,Market Place,,0,Market Place,MS,,,,928206
+19425,VINO STA RITA CAB MERLOT BOT 750ML X 1,Licores,Market Place,Santa Rita,NRGB,Large,1 Pack,750,Bot. 750 cc,BOT,Market Place,1,0.0075,,Market Place,,0,Market Place,MS,,,,928206
+19426,VINO STA RITA CAB BLANC BOT 750ML X 1,Licores,Market Place,Santa Rita,NRGB,Large,,750,Bot. 750 cc,BOT,Market Place,1,0.0075,,Market Place,,0,Market Place,MS,,,,928206
+19427,VINO TINTO M. DE LEON BOT 750ML X 1,Licores,Market Place,Santa Rita,NRGB,Large,1 Pack,750,Bot. 750 cc,BOT,Market Place,1,0.0075,,Market Place,,0,Market Place,MS,,,,928206
+19479,LECHE EN POLVO ENTERA INSTA 360 GR X 1,Lácteos,Market Place,Superior,Pack,Large,1 Pack,734.14,Pack. 360gr,Pack,Market Place,1,0.0073414,,Market Place,,0,Market Place,MS,,,,
+19480,VINO ESPUMANTE BRUT BOT 750ML X 1,Licores,Market Place,Santa Rita,NRGB,Large,,750,Bot. 750 cc,BOT,Market Place,1,0.0075,,Market Place,,0,Market Place,MS,,,,928206
+19543,AZUCAR DORADITA 400g X 50,Azucar y Endulzantes,Market Place,DORADITA,Pack,Small,,371.79797979798002,Pack. 400gr,Pack,Market Place,50,0.1858989899,,Market Place,,0,Market Place,MS,,,,
+19544,AZUCAR DORADITA 800g X 25,Azucar y Endulzantes,Market Place,DORADITA,Pack,Medium,,743.59595959595958,Pack. 800gr,Pack,Market Place,25,0.1858989899,,Market Place,,0,Market Place,MS,,,,
+19545,AZUCAR DORADITA 2kg X 10,Azucar y Endulzantes,Market Place,DORADITA,Pack,Large,,1858.9898989898991,Pack. 2kg,Pack,Market Place,10,0.1858989899,,Market Place,,0,Market Place,MS,,,,
+19644,ROLLO DE PAPEL HIGIENICO X 24,Cuidado Personal,Market Place,Aqua,Pack,Large,24 Pack,322,Pack 24,Pack,Market Place,24,0.07728,,Market Place,,0,Market Place,MS,,,,
+19715,Tarjeta de Combustible,Misceláneos,Market Place,Otros,Card,Small,0 Pack,1,Card,Card,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+19716,Olla Arrocera,Misceláneos,Market Place,Otros,TBD,Large,1 Pack,2200.3000000000002,TBD,TBD,Market Place,1,0.022003,,Market Place,,0,Market Place,SS,,,,
+19731,SECO HERRERANO BOT 750ML X 1,Licores,Market Place,Seco Herrerano,NRGB,Large,1 Pack,750,Bot. 750 cc,BOT,Market Place,1,0.0075,,Market Place,,0,Market Place,MS,,,,928206
+19732,RON ABUELO ANEJO BOT 750ML X 1,Licores,Market Place,Ron Abuelo,NRGB,Large,1 Pack,750,Bot. 750 cc,BOT,Market Place,1,0.0075,,Market Place,,0,Market Place,MS,,,,928206
+19741,MARLBORO CAPS PURPLE CAJETILLA,Cigarrillos,Market Place,MARLBORO,Pack,Small,,1,pack 26 gr,Pack,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+19798,CORONA SUNSET NRB SW12 X24,Beer,Beer Premium,Corona Extra,NRGB,Small,12 Pack,355,Bot. 355 cc,BOT,Premium,12,0.0426,,,,20.25,Beer,SS,SPA0,02B1,Corona Extra,928206
+19837,PETIT DEFENSE NAR ZAN TETRA 330ML X 24,Jugos,Market Place,Petit,Tetra,Small,,330,Tetra 330 cc,TET,Market Place,24,0.0792,,Market Place,,0,Market Place,SS,,,,
+19838,PETIT ENERGY PN NR JNG TETRA 330ML X 24,Misceláneos,Market Place,Otros,TBD,TBD,,330,TBD,Box,Market Place,1,0.0033,,Market Place,,0,Market Place,SS,,,,
+19840,FRUTA F SURTIDO SIX P TETRA 200ML X 24,Jugos,Market Place,Petit,Tetra,Small,24 Pack,200,Tetra 200 cc,TET,Market Place,24,0.048,,Market Place,,0,Market Place,SS,,,,
+19903,JUGO MANZANA NATULAC 500ML X 12,Jugos,Market Place,Natulac,NRBPet,Small,12 Pack,500,Pet 500cc,PET,Market Place,12,0.06,,Market Place,,0,Market Place,SS,,,,928210
+19907,JUGO DURAZNO NATULAC 500ML X 12,Jugos,Market Place,Natulac,NRBPet,Small,12 Pack,500,Pet 500cc,PET,Market Place,12,0.06,,Market Place,,0,Market Place,SS,,,,928210
+19908,JUGO DURAZNO NATULAC 1.5L X 6,Jugos,Market Place,Natulac,NRBPet,Large,0 Pack,1500,Pet 1500cc,PET,Market Place,6,0.09,,Market Place,,0,Market Place,MS,,,,928210
+19909,JUGO NARANJA NATULAC 500ML X 12,Jugos,Market Place,Natulac,NRBPet,Small,12 Pack,500,Pet 500cc,PET,Market Place,12,0.06,,Market Place,,0,Market Place,SS,,,,928210
+19910,JUGO NARANJA NATULAC 1.5L X 6,Jugos,Market Place,Natulac,NRBPet,Large,,1500,Pet 1500cc,PET,Market Place,6,0.09,,Market Place,,0,Market Place,MS,,,,928210
+19911,JUGO PERA NATULAC 500ML X 12,Jugos,Market Place,Natulac,NRBPet,Small,12 Pack,500,Pet 500cc,PET,Market Place,12,0.06,,Market Place,,0,Market Place,SS,,,,928210
+19912,JUGO PERA NATULAC 1.5L X 6,Jugos,Market Place,Natulac,NRBPet,Large,,1500,Pet 1500cc,PET,Market Place,6,0.09,,Market Place,,0,Market Place,MS,,,,928210
+19913,JUGO MANZANA NATULAC 1.5L X 6,Jugos,Market Place,Natulac,NRBPet,Small,,1500,Pet 1500cc,PET,Market Place,6,0.09,,Market Place,,0,Market Place,MS,,,,928210
+19948,RED BULL PACK TRICOLOR MIX LATA 250ML SW,Energizante,Market Place,Red Bull,Can,Small,,250,Lata 250 cc,LAT,Marketplace,24,0.06,,Red Bull,,0,Market Place,SS,"SPA6 ",47S1,Red Bull,928208
+19964,BALBOA ICE RB 285MLX24,Beer,Beer Core,Balboa Ice,RGB S,Small,24 Pack,285,Bot 285cc,BOT,Classic,24,0.0684,,,,26,Beer,SS,SPA0,5EB2,Balboa Ice,928204
+20003,CELULAR SAMSUNG A04,Misceláneos,Market Place,Otros,Pack,Small,1 Pack,114.2,TBD,Pack,Market Place,1,0.001142,,Market Place,,0,Market Place,SS,,,,
+20044,TARJETA CELULAR $5 X 1,Misceláneos,Market Place,Otros,Pack,Small,0 Pack,0.26700000000000002,TBD,Pack,Market Place,1,2.67e-06,,Market Place,,0,Market Place,SS,,,,
+20045,TARJETA CELULAR $10 X 1,Misceláneos,Market Place,Otros,Pack,Small,0 Pack,0.26700000000000002,TBD,Pack,Market Place,1,2.67e-06,,Market Place,,0,Market Place,SS,,,,
+20106,MICHELOB ULTRA LATA 355ML SW2X12 IMX,Beer,Beer Premium,Michelob,Can,Small,12 Pack,355,Lata 12 oz355cc,LAT,Premium,24,0.0852,,,,27.3,Beer,SS,SPA0,1HB1,Michelob Ultra,928208
+20108,MICHELOB ULTRA NRB 355ML SW6X4 IMX,Beer,Beer Premium,Michelob,NRGB,Small,24 Pack,355,Bot. 355 cc,BOT,Premium,24,0.0852,,,,27.3,Beer,SS,SPA0,1HB1,Michelob Ultra,928206
+20126,JUGO MORA POSTOBON 200ML X 24,Jugos,Market Place,POSTOBON,Tetra,Small,24 Pack,200,Tetra 200 cc,TET,Market Place,24,0.048,,Market Place,,0,Market Place,SS,,,,
+20234,SPAGUETTI FAMILIAR 850GR X 12,Despensa,Market Place,La Parmigiana,Pack,Large,12 Pack,796.26734006734011,Pack 850gr,Pack,Market Place,12,0.09555208081,,Market Place,,0,Market Place,MS,,,,
+20235,CODITO FAMILIAR 850 GR X 12,Despensa,Market Place,La Parmigiana,Pack,Large,12 Pack,1136.5070075699998,Pack 850gr,Pack,Market Place,12,0.13638084091,,Market Place,,0,Market Place,MS,,,,
+20256,JUGO MANZANA NATULAC 1.5L X 6,Jugos,Market Place,Natulac,NRBPet,Small,,1500,Pet 1500cc,PET,Market Place,6,0.09,,Market Place,,0,Market Place,MS,,,,928210
+20258,ATLAS RB 285ML X 24,Beer,Beer Core,Atlas,RGB S,Small,24 Pack,285,Bot 285cc,BOT,Classic,24,0.0684,,,,24.05,Beer,SS,SPA0,5DB1,Atlas,928204
+20287,AZUCAR MORENA LA ESTRELLA 400g X 50,Azucar y Endulzantes,Market Place,La Estrella,Pack,Small,50 Pack,371.79797979798002,Pack. 400gr,Pack,Market Place,50,0.1858989899,,Market Place,,0,Market Place,MS,,,,
+20288,AZUCAR MORENA LA ESTRELLA 800g X 25,Azucar y Endulzantes,Market Place,La Estrella,Pack,Small,25 Pack,915,Pack. 800gr,Pack,Market Place,25,0.22875,,Market Place,,0,Market Place,MS,,,,
+20289,AZUCAR MORENA LA ESTRELLA 4LB X 10,Azucar y Endulzantes,Market Place,La Estrella,Pack,Small,10 Pack,2134,Pack. 2kg,Pack,Market Place,10,0.2134,,Market Place,,0,Market Place,MS,,,,
+20290,GANADOR COMIDA DE PERRO ADULTO 15KG,Misceláneos,Market Place,Ganador,Pack,Large,0 Pack,18598.989898988999,Pack. 15kg,Pack,Market Place,1,0.18598989899,,Market Place,,0,Market Place,MS,,,,
+20291,AZUCAR BLANCA LA ESTRELLA 5LB X 10,Azucar y Endulzantes,Market Place,La Estrella,Pack,Small,,1858.9898989898991,Pack. 2.2kg,Pack,Market Place,10,0.1858989899,,Market Place,,0,Market Place,MS,,,,
+20292,AZUCAR BLANCA LA ESTRELLA 800g X 25,Azucar y Endulzantes,Market Place,La Estrella,Pack,Small,25 Pack,743.59595959595958,Pack. 800gr,Pack,Market Place,25,0.1858989899,,Market Place,,0,Market Place,MS,,,,
+20293,AZUCAR BLANCA LA ESTRELLA 400g X 50,Azucar y Endulzantes,Market Place,La Estrella,Pack,Small,,371.79797979798002,Pack. 400gr,Pack,Market Place,50,0.1858989899,,Market Place,,0,Market Place,MS,,,,
+20294,GANADOR COMIDA DE PERRO ADULTO 25KG,Misceláneos,Market Place,Ganador,Pack,Large,0 Pack,18598.989898988999,Pack. 25kg,Pack,Market Place,1,0.18598989899,,Market Place,,0,Market Place,MS,,,,
+20328,SAL DOMINO 1LB X 25,Despensa,Market Place,Sal Domino,Pack,Small,25 Pack,398.11369732629578,Pack 1lb,Pack,Market Place,25,0.09952842433,,Market Place,,0,Market Place,MS,,,,
+20329,SAL DOMINO 2LB X 15,Despensa,Market Place,Sal Popular,Pack,Large,15 Pack,645.58977944804724,Pack 2lb,Pack,Market Place,15,0.09683846692,,Market Place,,0,Market Place,MS,,,,
+20330,SAL DOMINO 5LB X 10,Despensa,Market Place,Sal Domino,Pack,Large,10 Pack,1678.5334265649228,Pack 5lb,Pack,Market Place,10,0.16785334266,,Market Place,,0,Market Place,MS,,,,
+20331,SAL CRISTALIN 1LB X 25,Despensa,Market Place,Sal Cristalin,Pack,Small,25 Pack,398.11369732629578,Pack 453gr,Pack,Market Place,25,0.09952842433,,Market Place,,0,Market Place,MS,,,,
+20332,SAL CRISTALIN 2LB X 15,Despensa,Market Place,Sal Cristalin,Pack,Large,15 Pack,645.58977944804724,Pack 2lb,Pack,Market Place,15,0.09683846692,,Market Place,,0,Market Place,MS,,,,
+20333,SAL CRISTALIN 5LB X 10,Despensa,Market Place,Sal Cristalin,Pack,Large,10 Pack,1678.5334265649228,Pack 5lb,Pack,Market Place,10,0.16785334266,,Market Place,,0,Market Place,MS,,,,
+20334,SAL POPULAR 400GR X 25,Despensa,Market Place,Sal Popular,Pack,Small,25 Pack,271.14770736817985,Pack 400gr,Pack,Market Place,25,0.06778692684,,Market Place,,0,Market Place,MS,,,,
+20335,SAL POPULAR 800GR X 15,Despensa,Market Place,Sal Popular,Pack,Large,15 Pack,573.85758173159752,Pack 800gr,Pack,Market Place,15,0.08607863726,,Market Place,,0,Market Place,MS,,,,
+20336,SAL POPULAR 2000GR X 10,Despensa,Market Place,Sal Popular,Pack,Large,10 Pack,1492.0297125021534,Pack 2000gr,Pack,Market Place,10,0.14920297125,,Market Place,,0,Market Place,MS,,,,
+20440,AGUA PIOVANA PET 500ML X 24,Water - MP,Market Place,Piovana,PET,Small,24 Pack,500,Pet 500cc,PET,Market Place,24,0.12,,Market Place,,0,Market Place,SS,,,,928210
+20441,AGUA PIOVANA PET 600ML X 24,Water - MP,Market Place,Piovana,PET,Small,24 Pack,600,Pet 600cc,PET,Market Place,24,0.144,,Market Place,,0,Market Place,SS,,,,928210
+20449,CORONA NRB 330ML SW6 X24,Beer,Beer Premium,Corona Extra,NRGB,Small,24 Pack,330,Bot. 330cc,BOT,Premium,24,0.0792,,,,29.25,Beer,SS,SPA0,02B1,Corona Extra,928206
+20456,CREMA KENTUCKY BOT 200ML X 1,Licores,Market Place,Kentucky,NRGB,Large,1 Pack,200,Bot. 200cc,BOT,Market Place,1,0.002,,Market Place,,0,Market Place,SS,,,,928206
+20457,BRANDY LAFAYETTE BOT 200ML X 1,Licores,Market Place,Lafayette,NRGB,Small,1 Pack,200,Bot. 200cc,BOT,Market Place,1,0.002,,Market Place,,0,Market Place,SS,,,,928206
+20490,BOCINA,Misceláneos,Market Place,Otros,Pack,Small,,1000,TBD,Pack,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+20508,MULTIPLICADOR DE PUERTOS,Misceláneos,Market Place,Otros,Pack,Small,,1000,TBD,Pack,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+20524,AURICULARES REWARDS,Misceláneos,Market Place,Otros,Pack,Small,,1,TBD,Pack,Market Place,1,1e-05,,Market Place,,0,Market Place,MS,,,,
+20537,GIRO CLUB B I,Misceláneos,Market Place,GIRO CLUB B,Pack,Small,,1,Pack. 25kg,Pack,Market Place,1,1e-05,,Market Place,,0,Market Place,MS,,,,
+20538,CARGADOR INALAMBRICO REWARD,Misceláneos,Market Place,Otros,Pack,Small,,1000,TBD,Pack,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+20554,TE FRIO LIMON NATULAC 500ML X 12,Jugos,Market Place,Natulac,NRBPet,Small,12 Pack,500,Pet 500cc,PET,Market Place,12,0.06,,Market Place,,0,Market Place,SS,,,,928210
+20555,TE FRIO DURAZNO NATULAC 500ML X 12,Jugos,Market Place,Natulac,NRBPet,Small,12 Pack,500,Pet 500cc,PET,Market Place,12,0.06,,Market Place,,0,Market Place,SS,,,,928210
+20576,AGUA NATIVAS PET 600ML X24,Water - MP,Market Place,Nativas,PET,Small,24 Pack,600,Pet 600cc,PET,Market Place,24,0.144,,Market Place,,0,Market Place,SS,,,,928210
+20577,AGUA NATIVAS PET 1.5L X 12,Water - MP,Market Place,Nativas,PET,Small,12 Pack,1500,Pet 1500cc,PET,Market Place,12,0.18,,Market Place,,0,Market Place,MS,,,,928210
+20611,SARDINA EN SALSA DE TOMATE PICANTE 15OZ,Despensa,Market Place,Pesca Fish,Can,Small,24 Pack,609.04999999999995,Lata 15 OZ,LAT,Market Place,1,0.0060905,,Market Place,,0,Market Place,SS,,,,928208
+20612,SARDINA EN SALSA DE TOMATE 15OZ X24,Despensa,Market Place,Pesca Fish,Can,Small,24 Pack,609.04999999999995,Lata 15 OZ,LAT,Market Place,24,0.146172,,Market Place,,0,Market Place,SS,,,,928208
+20613,LENTEJAS 454G X 25,Despensa,Market Place,Rubi,Pack,Large,,501.62,Pack. 454gr,Pack,Market Place,25,0.125405,,Market Place,,0,Market Place,SS,,,,
+20614,POROTOS 454G X 25,Despensa,Market Place,Rubi,Pack,Large,,501.62,Pack. 454gr,Pack,Market Place,25,0.125405,,Market Place,,0,Market Place,SS,,,,
+20616,PEPSI BLACK LATA 355ML IMPORT X24,CSD,NABs,Pepsi Black,Can,Small,12 Pack,355,Lata 12 oz355cc,LAT,Cola,24,0.0852,,Pepsi,Black,0,NABs,SS,SPA1,Z0S2,Pepsi Reduced Sugar,928208
+20661,AZUCAR DORADITA400g X50 RW,Azucar y Endulzantes,Market Place,DORADITA,Pack,Small,50 Pack,464.36,Pack. 400gr,Pack,Market Place,50,0.23218,,Market Place,,0,Market Place,MS,,,,
+20662,AGUA GENESIS PET500ML X12 RW,Water - MP,Market Place,Genesis,PET,Small,12 Pack,1354.49,Pet 500cc,PET,Market Place,12,0.1625388,,Market Place,,0,Market Place,SS,,,,928210
+20663,FRUTAFRESCA SURT TETRA 200ML X 24 RW,Jugos,Market Place,Surt,Tetra,Small,24 Pack,258.33333299999998,Tetra 200 cc,TET,Market Place,24,0.06199999992,,Market Place,,0,Market Place,SS,,,,
+20665,EDICION LIMITADA,Misceláneos,Market Place,TBD,TBD,TBD,0 Pack,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20700,AUDIFONOS REWARDS,Misceláneos,Market Place,Otros,TBD,TBD,,0.24,TBD,Box,Market Place,1,2.4e-06,,Market Place,,0,Market Place,SS,,,,
+20731,CELULAR RW,Misceláneos,Market Place,Otros,TBD,TBD,1 Pack,103.3,TBD,Box,Market Place,1,0.001033,,Market Place,,0,Market Place,SS,,,,
+20739,ACTIVACION ESPECIAL,Misceláneos,Market Place,Otros,TBD,TBD,,1E-3,TBD,Box,Market Place,1,1e-08,,Market Place,,0,Market Place,SS,,,,
+20740,AIRE SPLIT 12000 BTU RW,Misceláneos,Market Place,Otros,TBD,TBD,1 Pack,48069.9,TBD,Box,Market Place,1,0.480699,,Market Place,,0,Market Place,SS,,,,
+23769,RON ABUELO AÑEJO BOT 700ML X 1,Licores,Market Place,Ron Abuelo,NRGB,Large,1 Pack,700,Bot. 700 cc,BOT,Market Place,1,0.007,,Market Place,,0,Market Place,MS,,,,928206
+20741,"TELEVISOR SMART 32""",Misceláneos,Market Place,Otros,TBD,TBD,1 Pack,42000,TBD,Box,Market Place,1,0.42,,Market Place,,0,Market Place,SS,,,,
+20742,CAMARA DE SEGURIDAD,Misceláneos,Market Place,Otros,TBD,TBD,,1400.3,TBD,Box,Market Place,1,0.014003,,Market Place,,0,Market Place,SS,,,,
+20743,CAMARA DE SEGURIDAD PREMIUM,Misceláneos,Market Place,Otros,TBD,TBD,,1400.3,TBD,Box,Market Place,1,0.014003,,Market Place,,0,Market Place,SS,,,,
+20744,WHISKY CHIVAS 12A BOT 500ML X1 RW,Licores,Market Place,Chivas Regal,NRGB,Large,,500,Bot. 500 cc,BOT,Market Place,1,0.005,,Market Place,,0,Market Place,MS,,,,928206
+20745,RON ABUELO ANEJO BOT 750ML X1 RW,Licores,Market Place,Ron Abuelo,NRGB,Large,0 Pack,750,Bot. 750 cc,BOT,Market Place,1,0.0075,,Market Place,,0,Market Place,MS,,,,928206
+20746,SECO HERRERANO BOT 750ML X1 RW,Licores,Market Place,Seco Herrerano,NRGB,Large,0 Pack,750,Bot. 750 cc,BOT,Market Place,1,0.0075,,Market Place,,0,Market Place,MS,,,,928206
+20747,TE FRIO DURAZNO NATULAC 500ML X12 RW,Jugos,Market Place,Natulac,PET,Large,,500,Pet 500cc,PET,Market Place,12,0.06,,Market Place,,0,Market Place,SS,,,,928210
+20748,TE FRIO LIMON NATULAC 500ML X12 RW,Jugos,Market Place,Natulac,PET,Large,12 Pack,500,Pet 500cc,PET,Market Place,12,0.06,,Market Place,,0,Market Place,SS,,,,928210
+20749,JUGO MANGO POSTOBON 200ML X 24,Jugos,Market Place,POSTOBON,Tetra,Small,24 Pack,200,Tetra 200 cc,TET,Market Place,24,0.048,,Market Place,,0,Market Place,SS,,,,
+20762,CONGELADOR HORIZONTAL RW,Misceláneos,Market Place,Otros,TBD,TBD,,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20763,NINTENDO SWITCH RW,Misceláneos,Market Place,Otros,TBD,TBD,0 Pack,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20764,IPHONE 14 128 GB RW,Misceláneos,Market Place,Otros,TBD,TBD,0 Pack,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20766,MODELO LIGHT SING METAL WITH WOOD RW,Misceláneos,Market Place,Otros,TBD,TBD,0 Pack,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20767,MODELO ICE BUCKET ALUMINUM WITH HAND RW,Misceláneos,Market Place,Otros,TBD,TBD,0 Pack,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20768,MODELO PVC BAR MAT LENGTH 56CM RW,Misceláneos,Market Place,Otros,TBD,TBD,0 Pack,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20769,AGL CUBETA HIELERA PLASTICA CHICA RW,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+20770,BALBOA CUBETA HIELERA PLASTICA RW,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+20771,ATLAS DELANTAL MONEDERO RW,Misceláneos,Market Place,Otros,TBD,TBD,0 Pack,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+20784,JARRA BALBOA RW,Misceláneos,Market Place,Otros,TBD,TBD,0 Pack,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+20803,BUD STANDARD BAR MAT RW,Misceláneos,Market Place,Otros,TBD,TBD,0 Pack,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20804,CORTA LIMON RW,Misceláneos,Market Place,Otros,TBD,TBD,0 Pack,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20805,CHASING LED BOW TIE SIGN RW,Misceláneos,Market Place,Otros,TBD,TBD,0 Pack,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20806,ILLUMINATED INDOOR SIGNSMALL RW,Misceláneos,Market Place,Otros,TBD,TBD,0 Pack,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20807,ILLUMINATED OUTDOOR SIGNLARGE RW,Misceláneos,Market Place,Otros,TBD,TBD,,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20808,BAR MAT MICHELOB ULTRA RW,Misceláneos,Market Place,Otros,TBD,TBD,0 Pack,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20810,ABRIDOR CORONA RW,Misceláneos,Market Place,Otros,TBD,TBD,0 Pack,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20813,GLORIFICADOR DE CUBETA COR RW,Misceláneos,Market Place,Otros,TBD,TBD,0 Pack,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20814,BAR MAT CORONA RW,Misceláneos,Market Place,Otros,TBD,TBD,0 Pack,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20815,CORONA PARAGUA CON BASE RW,Misceláneos,Market Place,Otros,TBD,TBD,0 Pack,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20816,MODELO PARAGUA CON BASE RW,Misceláneos,Market Place,Otros,TBD,TBD,,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20817,SOMBRILLAS MICHELOB RW,Misceláneos,Market Place,Otros,TBD,TBD,,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20818,COPA DE VIDRIO MODELO RW,Misceláneos,Market Place,Otros,TBD,TBD,0 Pack,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20819,BUD VASOS DE VIDRIO 13 ONZAS RW,Misceláneos,Market Place,Otros,TBD,TBD,0 Pack,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20820,BUDWEISER ABS ALUMINUN HIBRYD TRAY RW,Misceláneos,Market Place,Otros,TBD,TBD,0 Pack,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20822,CORONA LEMON CRATE DISPENSER RW,Misceláneos,Market Place,Otros,TBD,TBD,0 Pack,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20823,CORONA MARGARITA CLIP RW,Misceláneos,Market Place,Otros,TBD,TBD,0 Pack,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20824,MODELO LANYARD INTEGRATED METAL HOOK RW,Misceláneos,Market Place,Modelo,TBD,TBD,0 Pack,1,TBD,TBD,Market Place,1,1e-05,,Market Place,,0,Market Place,,,,,
+20825,BUDWEISER PVC BAR MAT LENGTH RW,Misceláneos,Market Place,Otros,TBD,TBD,0 Pack,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20826,DELANTALES MODELO WITH 3 POCKETS RW,Misceláneos,Market Place,Otros,TBD,TBD,0 Pack,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20827,ATLAS CUBETA HIELERA PLASTICA XL RW,Misceláneos,Market Place,Otros,TBD,TBD,,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20828,AGL CUBETA HIELERA PLASTICA XL RW,Misceláneos,Market Place,Otros,TBD,TBD,,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20861,SECO HERRERANO BOT 250ML X1,Licores,Market Place,Seco Herrerano,NRGB,Large,1 Pack,250,Bot. 250 cc,BOT,Market Place,1,0.0025,,Market Place,,0,Market Place,MS,,,,928206
+20869,LULO POSTOBON 200ML X24,Jugos,Market Place,POSTOBON,Tetra,Small,24 Pack,200,Tetra 200 cc,TET,Market Place,24,0.048,,Market Place,,0,Market Place,SS,,,,
+20870,FRT.TROPIC POSTOBON 200ML X24,Jugos,Market Place,POSTOBON,Tetra,Small,24 Pack,200,Tetra 200 cc,TET,Market Place,24,0.048,,Market Place,,0,Market Place,SS,,,,
+20871,NARANJA PINA POSTOBON 200ML X24,Jugos,Market Place,POSTOBON,Tetra,Small,24 Pack,200,Tetra 200 cc,TET,Market Place,24,0.048,,Market Place,,0,Market Place,SS,,,,
+20886,"TABLET 10""",Misceláneos,Market Place,Otros,TBD,TBD,1 Pack,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20887,RELOJ INTELIGENTE,Misceláneos,Market Place,Otros,TBD,TBD,1 Pack,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20946,AZUCAR MORENA MOLINO 400G X 50,Azucar y Endulzantes,Market Place,Molino,Pack,Small,50 Pack,396.32039238338456,Pack. 400gr,Pack,Market Place,50,0.19816019619,,Market Place,,0,Market Place,MS,,,,
+20949,AZUCAR MORENA MOLINO 2K X 10,Azucar y Endulzantes,Market Place,Molino,Pack,Small,10 Pack,2219.35,Pack. 2kg,Pack,Market Place,10,0.221935,,Market Place,,0,Market Place,MS,,,,
+20950,AZUCAR MORENA MOLINO 800G X 25,Azucar y Endulzantes,Market Place,Molino,Pack,Small,25 Pack,1153.6500000000001,Pack. 800gr,Pack,Market Place,25,0.2884125,,Market Place,,0,Market Place,MS,,,,
+20951,AZUCAR BLANCA LA ESTRELLA 400g X 50 TEM,Azucar y Endulzantes,Market Place,La Estrella,Pack,Small,50 Pack,396.32039238338456,Pack. 400gr,Pack,Market Place,50,0.19816019619,,Market Place,,0,Market Place,MS,,,,
+20952,AZUCAR BLANCA LA ESTRELLA 5LB X 10 TEM,Azucar y Endulzantes,Market Place,La Estrella,Pack,Small,10 Pack,1858.9898989898991,Pack. 2.2kg,Pack,Market Place,10,0.1858989899,,Market Place,,0,Market Place,MS,,,,
+20953,AZUCAR DORADITA 400g X 50 TEM,Azucar y Endulzantes,Market Place,DORADITA,Pack,Small,50 Pack,464,Pack. 400gr,Pack,Market Place,50,0.232,,Market Place,,0,Market Place,MS,,,,
+20954,AZUCAR DORADITA 800g X 25 TEM,Azucar y Endulzantes,Market Place,DORADITA,Pack,Small,25 Pack,1153.6500000000001,Pack. 800gr,Pack,Market Place,25,0.2884125,,Market Place,,0,Market Place,MS,,,,
+20955,AZUCAR DORADITA 2kg X 10 TEM,Azucar y Endulzantes,Market Place,DORADITA,Pack,Small,10 Pack,2219.35,Pack. 2kg,Pack,Market Place,10,0.221935,,Market Place,,0,Market Place,MS,,,,
+20962,FREIDORA DE AIRE 2LT RW,Misceláneos,Market Place,Otros,TBD,TBD,,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20963,AUDIFONOS RW,Misceláneos,Market Place,Otros,TBD,TBD,1 Pack,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20964,BOCINA JBL BLUETOOTH RW,Misceláneos,Market Place,Otros,TBD,TBD,,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+20965,BOCINA AMAZON RW,Misceláneos,Market Place,Otros,TBD,TBD,1 Pack,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+21007,AGUA PIOVANA PET 1GAL X 4,Water - MP,Market Place,Piovana,PET,Large,4 Pack,3780,Pet 1000cc,PET,Market Place,4,0.1512,,Market Place,,0,Market Place,MS,,,,928210
+21008,AZUCAR MORENA LA ESTRELLA 400g X 50 RW,Azucar y Endulzantes,Market Place,La Estrella,Pack,Small,0 Pack,442,Pack. 400gr,Pack,Market Place,50,0.221,,Market Place,,0,Market Place,MS,,,,
+21041,AZUCAR MORENA LA ESTRELLA 800g X 25 RW,Azucar y Endulzantes,Market Place,La Estrella,Pack,Small,0 Pack,1153.6500000000001,Pack. 800gr,Pack,Market Place,25,0.2884125,,Market Place,,0,Market Place,MS,,,,
+21045,ATLAS 473ML SW4X6,Beer,Beer Core,Atlas,Can,Large,6 Pack,473,Lata 473 cc,LAT,Classic,24,0.11352,,,,24.05,Beer,SS,SPA0,5DB1,Atlas,928208
+21047,BALBOA 473ML SW4X6,Beer,Beer Core,Balboa,Can,Large,6 Pack,473,Lata 473 cc,LAT,Classic,24,0.11352,,,,28.6,Beer,SS,SPA0,5EB1,Balboa,928208
+21050,RED BULL TRICOLOR LATA 250ML SW8X24,Energizante,Market Place,Red Bull,Can,Small,8 Pack,250,Lata 250 cc,LAT,Marketplace,24,0.06,,Red Bull,,26.133332266666674,Market Place,SS,"SPA6 ",47S1,Red Bull,928208
+21067,FREIDORA DE AIRE 3.2LT,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21068,COOLERS RW,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21069,CONSOLA SWITCH 1.1 NEON,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21070,AIRE INVERTER 12BTU,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21071,AUDIFONO MINIDUO,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21084,AGUA PIOVANA 500ML X 24 RW,Water - MP,Market Place,Piovana,PET,Small,,500,Pet 500cc,PET,Market Place,24,0.12,,Market Place,,0,Market Place,SS,,,,928210
+21085,AGUA PIOVANA 600ML X 24 RW,Water - MP,Market Place,Piovana,PET,Small,,600,Pet 600cc,PET,Market Place,24,0.144,,Market Place,,0,Market Place,SS,,,,928210
+21086,AGUA NATIVAS 600ML X24 RW,Water - MP,Market Place,Nativas,PET,Small,,600,Pet 600cc,PET,Market Place,24,0.144,,Market Place,,0,Market Place,SS,,,,928210
+21087,LENTEJAS 454G X 25 RW,Despensa,Market Place,Rubi,Pack,Large,,501.62,Pack. 454gr,Pack,Market Place,25,0.125405,,Market Place,,0,Market Place,SS,,,,
+21092,RON CORTEZ BLANCO BOT 750ML X 1 RW,Licores,Market Place,Ron Cortez,NRGB,Large,,750,Bot. 750 cc,BOT,Market Place,1,0.0075,,Market Place,,0,Market Place,MS,,,,928206
+21093,RON CORTEZ ORO BOT 750ML X 1 RW,Licores,Market Place,Ron Cortez,NRGB,Large,0 Pack,750,Bot. 750 cc,BOT,Market Place,1,0.0075,,Market Place,,0,Market Place,MS,,,,928206
+21096,GIN CHAMPION BOT 250ML X 1 RW,Licores,Market Place,Gin Champion,NRGB,Large,0 Pack,250,Bot. 250 cc,BOT,Market Place,1,0.0025,,Market Place,,0,Market Place,SS,,,,928206
+21100,BALBOA ICE LATA 269ML SW6X24,Beer,Beer Core,Balboa Ice,Can,Small,6 Pack,269,Lata 269,LAT,ETD,24,0.06456,,,,26,Beer,SS,SPA0,5EB2,Balboa Ice,928208
+21119,MINI BOCINA JBL GO ROJA,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21126,SAL DOMINO 1LB X 25 RW,Despensa,Market Place,Sal Domino,Pack,Small,0 Pack,444,Pack 1lb,Pack,Market Place,25,0.111,,Market Place,,0,Market Place,MS,,,,
+21127,SAL DOMINO 2LB X 15 RW,Despensa,Market Place,Sal Domino,Pack,Large,,720,Pack 2lb,Pack,Market Place,15,0.108,,Market Place,,0,Market Place,MS,,,,
+21128,SAL DOMINO 5LB X 10 RW,Despensa,Market Place,Sal Domino,Pack,Small,,1678.5334265649228,Pack 5lb,Pack,Market Place,10,0.16785334266,,Market Place,,0,Market Place,MS,,,,
+21129,SAL CRISTALIN 1LB X 25 RW,Despensa,Market Place,Sal Cristalin,Pack,Small,0 Pack,444,Pack 1lb,Pack,Market Place,25,0.111,,Market Place,,0,Market Place,MS,,,,
+21130,SAL CRISTALIN 2LB X 15 RW,Despensa,Market Place,Sal Cristalin,Pack,Large,,720,Pack 2lb,Pack,Market Place,15,0.108,,Market Place,,0,Market Place,MS,,,,
+21131,SAL CRISTALIN 5LB X 10 RW,Despensa,Market Place,Sal Cristalin,Pack,Small,,1872,Pack 5lb,Pack,Market Place,10,0.1872,,Market Place,,0,Market Place,MS,,,,
+21132,SAL POPULAR 400GR X 25 RW,Despensa,Market Place,Sal Popular,Pack,Small,,302.39999999999998,Pack 400gr,Pack,Market Place,25,0.0756,,Market Place,,0,Market Place,MS,,,,
+21133,SAL POPULAR 800GR X 15 RW,Despensa,Market Place,Sal Popular,Pack,Large,0 Pack,800,Pack 800gr,Pack,Market Place,15,0.12,,Market Place,,0,Market Place,MS,,,,
+21134,SAL POPULAR 2000GR X 10 RW,Despensa,Market Place,Sal Popular,Pack,Large,,1492.0297125021534,Pack 2000gr,Pack,Market Place,10,0.14920297125,,Market Place,,0,Market Place,MS,,,,
+21168,DRAGON CHINO,Misceláneos,Market Place,Otros,TBD,TBD,0 Pack,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21169,DRAGON CHINO ALCANCIA,Misceláneos,Market Place,Otros,TBD,TBD,0 Pack,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21170,T SHIRT DRAGON CHINO,Misceláneos,Market Place,Otros,TBD,TBD,0 Pack,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21217,RED BULL REGULAR LATA 355ML SW24,Energizante,Market Place,Red Bull,Can,Small,,355,Lata 12 oz355cc,LAT,Marketplace,24,0.0852,,Red Bull,,37.24,Market Place,SS,"SPA6 ",47S1,Red Bull,928208
+21239,TV SMART 4K QLED 65,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21240,ABANICO ESCRITORIO DIFUSOR,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21265,RED BULL REGULAR LATA 250ML SW4X1,Energizante,Market Place,Red Bull,Can,Small,4 Pack,250,Lata 250 cc,LAT,Marketplace,4,0.01,,Red Bull,,41.29,Market Place,SS,"SPA6 ",47S1,Red Bull,928208
+21271,COOLER BALBOA ICE,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21272,COOLERS BALBOA,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21273,COOLERS ATLAS,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21274,COOLER AGL,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21391,GORRA BALBOA ROJA,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21392,ABRIDOR DE BOTELLAS,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21395,CUBETA BALBOA RW,Misceláneos,Market Place,Otros,TBD,TBD,,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+21396,CUBETA AGL CHICA RW,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21397,CUBETA ATLAS CHICA RW,Misceláneos,Market Place,Otros,TBD,TBD,,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+21399,LANYARD BALBOA RW,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21402,BEBIDA LIMON PANELA NATULAC 500ML X 12,Jugos,Market Place,Natulac,NRBPet,Small,12 Pack,500,Pet 500cc,PET,Market Place,12,0.06,,Market Place,,0,Market Place,SS,,,,928210
+21436,RED BULL SUGAR FREE LATA 250ML SW24,Energizante,Market Place,Red Bull,Can,Small,,250,Lata 250 cc,LAT,Marketplace,24,0.06,,Red Bull,,0,Market Place,SS,"SPA6 ",47S1,Red Bull,928208
+21440,RED BULL REGULAR LATA 250ML X 24,Energizante,Market Place,Red Bull,Can,Small,,250,Lata 250 cc,LAT,Marketplace,24,0.06,,Red Bull,,41.29,Market Place,SS,"SPA6 ",47S1,Red Bull,928208
+21441,"RED BULL REGULAR LATA 250ML SW4X24 ",Energizante,Market Place,Red Bull,Can,Small,,250,Lata 250 cc,LAT,Marketplace,24,0.06,,Red Bull,,41.29,Market Place,SS,"SPA6 ",47S1,Red Bull,928208
+21442,"RED BULL YELLOW LATA 250ML SW4X24 ",Energizante,Market Place,Red Bull,Can,Small,,250,Lata 250 cc,LAT,Marketplace,24,0.06,,Red Bull,,41.29,Market Place,SS,"SPA6 ",47S1,Red Bull,928208
+21445,RED BULL RED LATA 250ML SW24,Energizante,Market Place,Red Bull,Can,Small,,250,Lata 250 cc,LAT,Marketplace,24,0.06,,Red Bull,,41.29,Market Place,SS,"SPA6 ",47S1,Red Bull,928208
+21505,BIANCHI CRUNCHY C&MBL 1X12,Comestibles,Market Place,Bianchi,Box,Small,12 Pack,47.07,Box 26.07,Box,Market Place,12,0.0056484,,Market Place,,0,Market Place,SS,,,,
+21506,BIANCHI CRUNCHY C&M 1X12,Comestibles,Market Place,Bianchi,Box,Small,12 Pack,47.07,Box 26.07,Box,Market Place,12,0.0056484,,Market Place,,0,Market Place,SS,,,,
+21507,BIANCHI BARRA DOB CHOC1X12,Comestibles,Market Place,Bianchi,Box,Small,12 Pack,47.07,Box 26.07,Box,Market Place,12,0.0056484,,Market Place,,0,Market Place,SS,,,,
+21508,BIANCHI CHOCOLATE BLANCO 1X100,Comestibles,Market Place,Bianchi,Box,Small,100 Pack,10.4,Box 10.40,Box,Market Place,100,0.0104,,Market Place,,0,Market Place,SS,,,,
+21509,BIANCHI CHOCOLORES MANI 1X12,Comestibles,Market Place,Bianchi,Box,Small,12 Pack,94.26,Box 26.07,Box,Market Place,12,0.0113112,,Market Place,,0,Market Place,SS,,,,
+21534,TRULULU AROS 1X50,Comestibles,Market Place,Trululu,Pack,Small,50 Pack,26.07,Pack 26.07,Pack,Market Place,50,0.013035,,Market Place,,0,Market Place,SS,,,,
+21535,TRULULU SPLASH 1X50,Comestibles,Market Place,Trululu,Pack,Small,50 Pack,26.07,Pack 26.07,Pack,Market Place,50,0.013035,,Market Place,,0,Market Place,SS,,,,
+21536,TRULULU FEROZ 1X25,Comestibles,Market Place,Trululu,Pack,Small,25 Pack,64.45,Pack 64.45,Pack,Market Place,25,0.0161125,,Market Place,,0,Market Place,SS,,,,
+21537,TRULULU GUSANOS ACIDOS 1x200,Comestibles,Market Place,Trululu,Pack,Small,200 Pack,14.12,Pack 14.12,Pack,Market Place,200,0.02824,,Market Place,,0,Market Place,SS,,,,
+21538,CHAO NEXT FRESA 1X100,Comestibles,Market Place,Chao Next,Pack,Small,100 Pack,10.199999999999999,Pack 100,Pack,Market Place,100,0.0102,,Market Place,,0,Market Place,SS,,,,
+21539,CHAO NEXT LIMON 1X100,Comestibles,Market Place,Chao Next,Pack,Small,100 Pack,10.199999999999999,Pack 100,Pack,Market Place,100,0.0102,,Market Place,,0,Market Place,SS,,,,
+21540,CHAO NEXT MENTA 1X100,Comestibles,Market Place,Chao Next,Pack,Small,100 Pack,10.199999999999999,Pack 100,Pack,Market Place,100,0.0102,,Market Place,,0,Market Place,SS,,,,
+21541,OKA LOKA FUSION 1X12,Comestibles,Market Place,Oka Loka,TBD,Small,12 Pack,65.31,TBD,Box,Market Place,12,0.0078372,,Market Place,,0,Market Place,SS,,,,
+21556,ACTIVACION ON VIP,Misceláneos,Market Place,Otros,Box,Small,1 Pack,1000,"Box ",Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21667,CHIDO CHILE DULCE 1X8,Snack,Market Place,SUPER RICAS,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21668,CHIDO QUESO 1X8,Snack,Market Place,SUPER RICAS,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21669,PAPA NATURAL 1X12,Snack,Market Place,SUPER RICAS,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21670,PAPA CEBOLLA CREMA 1X12,Snack,Market Place,SUPER RICAS,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21671,PAPA POLLO 1X12,Snack,Market Place,SUPER RICAS,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21672,CHESSE PUFF 1X12,Snack,Market Place,SUPER RICAS,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21732,DOÑAREPA BLANCA 500GR X 24,Harina,Market Place,Doñarepa,Pack,Small,24 Pack,154.88010976856125,Pack. 500gr,Pack,Market Place,24,0.03717122634,,Market Place,,0,Market Place,MS,,,,
+21733,DOÑAREPA BLANCA 500GR X 24,Harina,Market Place,Doñarepa,Pack,Small,24 Pack,154.88010976856125,Pack. 500gr,Pack,Market Place,24,0.03717122634,,Market Place,,0,Market Place,MS,,,,
+21748,CORONA NRB 330ML SW6 X24 R,Beer,Beer Premium,Corona Extra,NRGB,Small,24 Pack,330,Bot. 330cc,BOT,Premium,24,0.0792,,,,29.25,Beer,SS,SPA0,02B1,Corona Extra,928206
+21749,BALBOA ICE LATA SW 6 355ML X 24 R,Beer,Beer Core,Balboa Ice,Can,Small,6 Pack,355,Lata 12 oz355cc,LAT,ETD,24,0.0852,,,,26,Beer,SS,SPA0,5EB2,Balboa Ice,928208
+21750,BALBOA NIM LATA 355ML X 24 R,Beer,Beer Core,Balboa,Can,Small,6 Pack,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,,,,28.6,Beer,SS,SPA0,5EB1,Balboa,928208
+21752,ATLAS GOLDEN LIGHT 355ML X24 R,Beer,Beer Core,Atlas Golden Light,Can,Small,24 Pack,355,Lata 12 oz355cc,LAT,ETD,24,0.0852,Atlas Golden Light LATA,,,22.1,Beer,SS,SPA0,5DL2,Atlas Golden Light,928208
+21754,BALBOA ICE 473ML SW4X6 R,Beer,Beer Core,Balboa Ice,Can,Small,6 Pack,473,Lata 473 cc,LAT,ETD,24,0.11352,Balboa ICE LATA,,,26,Beer,SS,SPA0,5EB2,Balboa Ice,928208
+21755,BALBOA 473ML SW4X6 R,Beer,Beer Core,Balboa,Can,Large,6 Pack,473,Lata 473 cc,LAT,Classic,24,0.11352,,,,28.6,Beer,SS,SPA0,5EB1,Balboa,928208
+21757,PEPSI BLACK PET 1L,CSD,NABs,Pepsi Black,NRBPet,Large,12 Pack,1000,Pet 1000cc,PET,Cola,12,0.12,0,Pepsi,Regular,0,NABs,MS,SPA1,Z0S2,Pepsi Reduced Sugar,928210
+21769,Combo Tripack COOLER AGL,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21770,Combo tripack COOLER BALBOA,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21771,Combo tripack COOLER BALBOA ICE,Misceláneos,Market Place,Otros,TBD,TBD,3 Pack,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21772,Combo 5pack CUBETA AGL CHICA RW,Misceláneos,Market Place,Otros,TBD,TBD,0 Pack,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21773,Combo 5Pack CUBETA ATLAS CHICA RW,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21774,Combo 5 Pack CUBETA BALBOA RW,Misceláneos,Market Place,Otros,TBD,TBD,5 Pack,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21829,RED BULL GREEN LATA 250ML SW24,Energizante,Market Place,Red Bull,Can,Small,24 Pack,250,Lata 250 cc,LAT,Marketplace,24,0.06,,Red Bull,,41.29,Market Place,SS,"SPA6 ",47S1,Red Bull,928208
+21837,TRULULU CHOCOLORES 1X12,Comestibles,Market Place,Trululu,TBD,TBD,12 Pack,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21838,TRULULU CHOCOLORES BLANCO 1X12,Comestibles,Market Place,Trululu,TBD,TBD,12 Pack,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,SS,,,,
+21843,RED BULL RED LATA 250ML SW4X1,Energizante,Market Place,Red Bull,Can,Small,4 Pack,250,Lata 250 cc,LAT,Marketplace,4,0.01,,Red Bull,,41.29,Market Place,SS,"SPA6 ",47S1,Red Bull,928208
+21844,RED BULL YELLOW LATA 250ML SW4X1,Energizante,Market Place,Red Bull,Can,Small,4 Pack,250,Lata 250 cc,LAT,Marketplace,4,0.01,,Red Bull,,41.29,Market Place,SS,"SPA6 ",47S1,Red Bull,928208
+21845,RED BULL SUGAR FREE LATA 250ML SW4X1,Energizante,Market Place,Red Bull,Can,Small,4 Pack,250,Lata 250 cc,LAT,Marketplace,4,0.01,,Red Bull,,0,Market Place,SS,"SPA6 ",47S1,Red Bull,928208
+21858,MICHELOB ULTRA NRB 355ML SW6X4 IMX R,Beer,Beer Premium,Michelob,NRGB,Small,24 Pack,355,Bot. 355 cc,BOT,Premium,24,0.0852,,,,27.3,Beer,SS,SPA0,1HB1,Michelob Ultra,928206
+21862,AGUA NATIVAS PET 1GAL X 4,Water - MP,Market Place,Nativas,PET,Large,4 Pack,3780,Pet 1000cc,PET,Market Place,4,0.1512,,Market Place,,0,Market Place,MS,,,,928210
+21874,BALBOA ICE BOTELLA RB 590 X24,Beer,Beer Core,Balboa Ice,RGB L,Large,,590,Env 590 cc ret ambar,BOT,ETD,24,0.1416,,,,26,Beer,SS,SPA0,5EB2,Balboa Ice,928204
+21889,"BALBOA X24 RGB 285ML ",Beer,Beer Core,Balboa,RGB S,Small,24 Pack,285,Bot 285cc,BOT,ETD,24,0.0684,,,,28.6,Beer,SS,SPA0,5EB1,Balboa,928204
+21980,AGUA PIOVANA PET 1.5 X 9,Water - MP,Market Place,Piovana,PET,Large,9 Pack,1500,Pet 1500cc,PET,Market Place,9,0.135,,Market Place,,0,Market Place,MS,,,,928210
+22055,"ATLAS GOLDEN X24 RGB 285ML ",Beer,Beer Core,Atlas Golden,RGB S,Small,24 Pack,285,Bot 285cc,BOT,ETD,24,0.0684,,,,22.099999999999998,Beer,SS,SPA0,5DL2,Atlas Golden Light,928204
+22056,ATLAS GOLDEN 6X24 CAN 355ML,Beer,Beer Core,Atlas Golden,Can,Small,6 Pack,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,,,,22.099999999999998,Beer,SS,SPA0,5DL2,Atlas Golden Light,928208
+22116,CORONA NRB 330ML SW6 X24 NOTAX,Beer,Beer Premium,Corona Extra,NRGB,Small,24 Pack,330,Bot. 330cc,BOT,Premium,24,0.0792,,,,0,Beer,SS,SPA0,02B1,Corona Extra,928206
+22117,MICHELOB ULTRA LATA 355ML SW6X24 NOTAX,Beer,Beer Premium,Michelob,Can,Small,,355,Lata 12 oz355cc,LAT,Premium,24,0.0852,,,,0,Beer,SS,SPA0,1HB1,Michelob Ultra,928208
+22118,MICHELOB ULTRA NRB AMBAR 355ML SW6X4 NTX,Beer,Beer Premium,Michelob,NRGB,Small,,355,Bot. 355 cc,BOT,Premium,24,0.0852,,,,0,Beer,SS,SPA0,1HB1,Michelob Ultra,928206
+22119,MODELO ESPECIAL BOTELLA 355ML SW6X24 NTX,Beer,Beer Premium,Modelo Especial,NRGB,Small,,355,Bot. 355 cc,BOT,Premium,24,0.0852,,,,0,Beer,SS,SPA0,1TB1,Modelo Especial,928206
+22120,MODELO ESPECIAL LATA 355ML SW6X24 NTX,Beer,Beer Premium,Modelo Especial,Can,Small,,355,Lata 12 oz355cc,LAT,Premium,24,0.0852,,,,0,Beer,SS,SPA0,1TB1,Modelo Especial,928208
+22121,BUDWEISER LATA 355ML SW12X2 NOTAX,Beer,Beer Premium,Budweiser,Can,Small,,355,Lata 12 oz355cc,LAT,Premium,24,0.0852,,,,0,Beer,SS,SPA0,03B1,Budweiser - Mother,928208
+22122,BUDWEISER NRB 355ML X 24 NOTAX,Beer,Beer Premium,Budweiser,NRGB,Small,,355,Bot. 355 cc,BOT,Premium,24,0.0852,,,,0,Beer,SS,SPA0,03B1,Budweiser - Mother,928206
+22123,CORONA NRB 210 SW6 X 24 NOTAX,Beer,Beer Premium,Corona Extra,NRGB,Small,,210,Bot. 210 cc,BOT,Premium,24,0.0504,,,,0,Beer,SS,SPA0,02B1,Corona Extra,928206
+22145,TOTAL HIDROLAVADORA 1400W-1900PSI 120V,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,,,,,
+22146,AURA CUBITT SMARTWATCH BK CT-AURA1,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,,,,,
+22147,JBL SPEAKER BT GO 4 BLACK JBLGO4BLKAM,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,,,,,
+22148,JBL AUDIFONOS INALAMBRICOS TRUE WIRELESS,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,,,,,
+22149,COOKMAX FREIDORA DE AIRE DE 1/4 GALÓN,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,,,,,
+22150,NINJA LICUADORA PROFESIONAL BL-610,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,,,,,
+22151,NISATO TOSTAHORNO CONVENCIONAL 10 LITROS,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,,,,,
+22152,NINJA ASPIRADORA DE MANO INALAMBRICA,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,,,,,
+22153,MICHELOB ULTRA NRB 355ML SW 6X4 95CAL,Beer,Beer Premium,Michelob,NRGB,Small,,355,Bot. 355 cc,BOT,Premium,24,0.0852,,,,27.3,Beer,SS,SPA0,1HB1,Michelob Ultra,928206
+22156,HISENSE 40A41KV TELEVISORES LED SMART 40,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,,,,,
+22157,SONY AUDÍFONOS INALÁMBRICOS WH-CH520/LZ,Misceláneos,Market Place,Otros,TBD,TBD,,1000,TBD,Box,Market Place,1,0.01,,Market Place,,0,Market Place,,,,,
+22198,CORONA CERO NRB 355ML SW6 X24,Beer,Beer Premium,Corona Cero,NRGB,Small,24 Pack,355,Bot. 355 cc,BOT,Premium,24,0.0852,,,,9.389092904078344,Beer,SS,SPA0,02N1,Corona 0,928206
+22203,ATLAS GOLDEN 12X2 PACK 355ML 2025,Beer,Beer Core,Atlas Golden,Can,Small,12 Pack,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,,,,22.099999999999998,Beer,SS,SPA0,5DL2,Atlas Golden Light,928208
+22251,CERVEZA HB PANAMA LATA 355ML 12X2 PACK,Beer,Beer Value,HB,Can,Small,12 Pack,355,Lata 12 oz355cc,LAT,Value,24,0.0852,,,,22.75,Beer,SS,SPA0,IFB1,HB,928208
+22252,CERVEZA BOCK PANAMA LATA 355ML 12X2 PACK,Beer,Beer Value,Bock,Can,Small,24 Pack,355,Lata 12 oz355cc,LAT,Value,24,0.0852,,,,22.75,Beer,SS,SPA0,IOB1,Bock Panama,928208
+22253,CERVEZA STEINBOCK PANAMA LATA 355ML 12X2,Beer,Beer Value,Steinbock,Can,Small,12 Pack,355,Lata 12 oz355cc,LAT,Value,24,0.0852,,,,22.75,Beer,SS,SPA0,IHB1,Steinbock,928208
+22332,PRESIDENTE LATA 355ML SW6X4 EXP,Beer,Beer Premium,Presidente,Can,Small,,355,Lata 12 oz355cc,LAT,Premium,24,0.0852,,,,0,Beer,SS,SPA0,,,928208
+22342,RED BULL GREEN LATA 250ML SW4X1,Energizante,Market Place,Red Bull,Can,Small,,250,Lata 250 cc,LAT,Marketplace,4,0.01,,Red Bull,,41.29,Market Place,SS,"SPA6 ",47S1,Red Bull,928208
+22358,PEPSI PET 1LT X 12 70CAL,CSD,NABs,Pepsi,NRBPet,Large,,1000,Pet 1000cc,PET,Cola,12,0.12,0,Pepsi,Regular,0,NABs,MS,SPA1,Z0S1,"Pepsi Regular ",928210
+22359,PEPSI PET 2LTS X 6 70CAL,CSD,NABs,Pepsi,NRBPet,Large,,2000,Pet 2000 cc,PET,Cola,6,0.12,0,Pepsi,Regular,0,NABs,MS,SPA1,Z0S1,"Pepsi Regular ",928210
+22360,PEPSI PET 2.5LTS X 6 70CAL,CSD,NABs,Pepsi,NRBPet,Large,,2500,Pet 2500 cc,PET,Cola,6,0.15,0,Pepsi,Regular,0,NABs,MS,SPA1,Z0S1,"Pepsi Regular ",928210
+22361,PEPSI PET 355ML X 12 70CAL,CSD,NABs,Pepsi,NRBPet,Small,,355,Pet 355 cc,PET,Cola,12,0.0426,,Pepsi,Regular,0,NABs,SS,SPA1,Z0S1,"Pepsi Regular ",928210
+22362,PEPSI PET 600ML X 12 70CAL,CSD,NABs,Pepsi,NRBPet,Small,,600,Pet 600cc,PET,Black,12,0.072,0,Pepsi,Regular,0,NABs,SS,SPA1,Z0S1,"Pepsi Regular ",928210
+22400,PEPSI PET 1.5L 70CAL 2025,CSD,NABs,Pepsi,NRBPet,Large,,1500,Pet 1500cc,PET,Cola,6,0.09,0,Pepsi,Regular,0,NABs,MS,SPA1,Z0S1,"Pepsi Regular ",928210
+22496,AZÚCAR DORADITA 1.82Kg,Azucar y Endulzantes,Market Place,DORADITA,Pack,Large,,1437,Pack. 1.82kg,Pack,Market Place,11,0.15807,,Market Place,,0,Market Place,SS,,,,
+22499,RED BULL REGULAR LATA 250ML SW6X24 PS,Energizante,Market Place,Red Bull,Can,Small,,250,Lata 250 cc,LAT,Marketplace,24,0.06,,Red Bull,,41.29,Market Place,SS,"SPA6 ",47S1,Red Bull,928208
+22535,GIN CABALLITO BOT 200ML X 1,Licores,Market Place,Gin Caballito,NRGB,Small,1 Pack,200,Bot. 200 cc,BOT,Market Place,1,0.002,,Market Place,,0,Market Place,SS,,,,928206
+22536,GIN CHAMPION BOT 200ML X 1,Licores,Market Place,Gin Champion,NRGB,Large,,200,Bot. 200 cc,BOT,Market Place,1,0.002,,Market Place,,0,Market Place,SS,,,,928206
+22597,AZUCAR BLANCA LA ESTRELLA 4LB X 10,Azucar y Endulzantes,Market Place,La Estrella,Pack,Small,,2134.0300000000002,Pack 2kg,Pack,Market Place,10,0.213403,,Market Place,,0,Market Place,MS,,,,
+22598,AZUCAR DORADITA MORENA 250 SOBRES 5G,Azucar y Endulzantes,Market Place,DORADITA,Pack,Small,,230.04,Pack. 5gr,Pack,Market Place,1,0.0023004,,Market Place,,0,Market Place,MS,,,,
+22599,AZUCAR DORADITA BLANCA 250 SOBRES 5G,Azucar y Endulzantes,Market Place,DORADITA,Pack,Small,,230.04,Pack. 5gr,Pack,Market Place,1,0.0023004,,Market Place,,0,Market Place,MS,,,,
+22620,PEPSI PET 200ML X 24 70CAL,CSD,NABs,Pepsi,NRBPet,Small,,200,Pet 200cc,PET,Classic,24,0.048,,Pepsi,Regular,0,NABs,SS,SPA1,Z0S1,"Pepsi Regular ",928210
+22621,MALTA VIGOR 285ML RGB 2025,Malt,NABs,Malta Vigor,RGB S,Small,,285,Bot 285cc,BOT,Classic,24,0.0684,,,,0,NABs,SS,SPA2,9UX1,"Malta Vigor ",928204
+22652,AGUA PIOVANA PET 1LT X 12,Water - MP,Market Place,Piovana,PET,Large,,1000,Pet 1000cc,PET,Market Place,12,0.12,,Market Place,,0,Market Place,MS,,,,928210
+22661,PRESIDENTE NRB 285ML SW6X4 EXP,Beer,Beer Premium,Presidente,RGB S,Small,,285,Bot 285cc,BOT,Premium,24,0.0684,,,,0,Beer,,SPA0,,,928204
+22724,RED BULL JUNEBERRY LATA 250ML SW24,Energizante,Market Place,Red Bull,Can,Small,,250,Lata 250 cc,LAT,Marketplace,24,0.06,,Red Bull,,41.29,Market Place,SS,"SPA6 ",47S1,Red Bull,928208
+22731,MICHELOB ULTRA CAN 355ML SW2X12 95CAL,Beer,Beer Premium,Michelob,Can,Small,,355,Lata 12 oz355cc,LAT,Premium,24,0.0852,,,,27.3,Beer,SS,SPA0,1HB1,Michelob Ultra,928208
+22741,SECO HERRERANO BOT 200ML  X1,Licores,Market Place,Seco Herrerano,NRGB,Large,,200,Bot. 200 cc,BOT,Market Place,1,0.002,,Market Place,,0,Market Place,MS,,,,928206
+22747,CDL LATA SW6 355ML X 24,Beer,Beer Premium,CDL,Can,Small,,355,Lata 12 oz355cc,LAT,Premium,24,0.0852,,,,0,Beer,SS,SPA0,,,928208
+22758,RED BULL SUGAR FREE LATA 250ML SW12,Energizante,Market Place,Red Bull,Can,Small,,250,Lata 250 cc,LAT,Marketplace,12,0.03,,Red Bull,,0,Market Place,SS,"SPA6 ",47S1,Red Bull,928208
+22774,GINGER ALE CANADA DRY LATA SW6 355ML X 2,CSD,NABs,Canada Dry,Can,Small,,355,Lata 12 oz355cc,LAT,Claras,24,0.0852,,Schweppes,,0,NABs,SS,SPA1,ZZS1,Canada Dry,928208
+22775,GINGER ALE CANADA DRY PET 1LT X 12 R 70,CSD,NABs,Canada Dry,NRBPet,Large,,1000,Pet 1000cc,PET,Claras,12,0.12,,Schweppes,,0,NABs,MS,SPA1,ZZS1,Canada Dry,928210
+22776,GINGER ALE CANADA DRY PET 1 5LTS X 6 70C,CSD,NABs,Canada Dry,NRBPet,Large,,1500,Pet 1500cc,PET,Claras,6,0.09,,Schweppes,,0,NABs,MS,SPA1,ZZS1,Canada Dry,928210
+22777,GINGER ALE CANADA DRY PET 2LTS X 6 70CA,CSD,NABs,Canada Dry,NRBPet,Large,,2000,Pet 2000 cc,PET,Claras,6,0.12,,Schweppes,,0,NABs,MS,SPA1,ZZS1,Canada Dry,928210
+22778,GINGER ALE CANADA DRY PET 2 5LTS X 6 70,CSD,NABs,Canada Dry,NRBPet,Large,,2500,Pet 2500 cc,PET,Claras,6,0.15,,Schweppes,,0,NABs,MS,SPA1,ZZS1,Canada Dry,928210
+22779,GINGER ALE CANADA DRY PET 600ML X 12 70,CSD,NABs,Canada Dry,NRBPet,Large,,600,Pet 600cc,PET,Claras,12,0.072,,Schweppes,,0,NABs,MS,SPA1,ZZS1,Canada Dry,928210
+22780,GINGER ALE CANADA DRY BIB 5 GAL X 1 70 C,CSD,NABs,Canada Dry,NRPouch,Large,,113600,Bolsa 18 Litros,BIB,Claras,1,1.136,,Schweppes,,3.9630999453147697,NABs,MS,SPA1,ZZS1,Canada Dry,928200
+22781,BALBOA NEGRA LATA SW6 355ML X 24,Beer,Beer Core,Balboa Negra,Can,Small,24 Pack,355,Lata 12 oz355cc,LAT,Distinctive,24,0.0852,,,,32.5,Beer,SS,SPA0,5EB3,Balboa Negra,928208
+22783,BALBOA NEGRA BOT RET 285ML X 24,Beer,Beer Core,Balboa Negra,RGB S,Small,24 Pack,285,Bot 285cc,BOT,Distinctive,24,0.0684,,,,32.5,Beer,SS,SPA0,5EB3,Balboa Negra,928204
+22798,GATO DE LA SUERTE SOLAR,Misceláneos,Market Place,Otros,TBD,TBD,,1,TBD,Box,Market Place,1,1e-04,,Market Place,,0,Market Place,SS,,,,
+22799,LAMPARA CHINA,Misceláneos,Market Place,Otros,TBD,TBD,,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+22800,ABANICO DE MANO CHINO,Misceláneos,Market Place,Otros,TBD,TBD,,1,TBD,Box,Market Place,1,1e-04,,Market Place,,0,Market Place,SS,,,,
+22853,GINGER ALE CDR LAT SW6 355MLX24 70 CA MQ,CSD,NABs,Canada Dry,Can,Small,,355,Lata 12 oz355cc,LAT,Claras,24,0.0852,,Schweppes,,0,NABs,SS,SPA1,ZZS1,Canada Dry,928208
+22924,AGUA NATIVAS PET 355ML X24,Water - MP,Market Place,Nativas,PET,Small,,355,Pet 355 cc,PET,Market Place,24,0.0852,,Market Place,,0,Market Place,SS,,,,928210
+23076,ATLAS GOLDEN LATA SW6 473ML X 24,Beer,Beer Core,Atlas Golden,Can,Small,24 Pack,473,Lata 473 cc,LAT,Classic,24,0.11352,,,,22.099999999999998,Beer,SS,SPA0,5DL2,Atlas Golden Light,928208
+23165,ALCANCIAS CABALLO CHINO,Misceláneos,Market Place,Otros,TBD,TBD,,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+23166,CABALLO CHINO,Misceláneos,Market Place,Otros,TBD,TBD,,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+23315,BALBOA DORADA SW6 CAN355,Beer,Beer Core,Balboa Dorada,Can,Small,6 Pack,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,,,,22.1,Beer,SS,SPA0,5EB4,Balboa,928208
+23332,BALBOA DORADA SW12 CAN355,Beer,Beer Core,Balboa Dorada,Can,Small,12 Pack,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,,,,22.1,Beer,SS,SPA0,5EB4,Balboa,928208
+23334,BALBOA DORADA SW24 BOTR285,Beer,Beer Core,Balboa Dorada,RGB S,Small,24 Pack,285,Bot. 285cc,BOT,Classic,24,0.0684,,,,22.1,Beer,SS,SPA0,5EB4,Balboa,928204
+23344,VASO COLECCIONABLE MUNDIAL 2026,Misceláneos,Market Place,Vasos,TBD,TBD,1.0,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+2492633,MATERIAL FEE PANAMA,Servicios,Market Place - Servicios,,,,1 Pack,,TBD,Service,Market Place - Servicios,1,0,,MarketPlace - Servicios,,0,MarketPlace - Servicios,,,,,
+2497967,BONO REWARDS,Misceláneos,Market Place,TBD,TBD,TBD,1 Pack,1,TBD,Service,Market Place - Servicios,1,1e-05,,Market Place,,0,Market Place,TBD,,,,
+252525,ATLAS GOLDEN LIGHT LATA- Back Pack Cooler 355ml 24 pack,Beer,Beer Core,Atlas Golden Light,Can,Small,,355,Lata 12 oz355cc,LAT,ETD,24,0.0852,Atlas Golden Light LATA,,,15.3,Beer,SS,SPA0,5DL2,Atlas Golden Light,928208
+3300836,HOMME BANER,Servicios,Market Place - Servicios,,,,,,TBD,Service,Market Place - Servicios,1,0,,MarketPlace - Servicios,,0,MarketPlace - Servicios,,,,,
+3300837,PUSH NOTIFICATION,Servicios,Market Place - Servicios,,,,,,TBD,Service,Market Place - Servicios,1,0,,MarketPlace - Servicios,,0,MarketPlace - Servicios,,,,,
+3300838,IN APP MESSAGE,Servicios,Market Place - Servicios,,,,,,TBD,Service,Market Place - Servicios,1,0,,MarketPlace - Servicios,,0,MarketPlace - Servicios,,,,,
+3300839,APP SILDEUP,Servicios,Market Place - Servicios,,,,,,TBD,Service,Market Place - Servicios,1,0,,MarketPlace - Servicios,,0,MarketPlace - Servicios,,,,,
+3300949,PATROCINIO EVENTOS,Servicios,Market Place - Servicios,,,,,,TBD,Service,Market Place - Servicios,1,0,,MarketPlace - Servicios,,0,MarketPlace - Servicios,,,,,
+3300965,SERVICIO DE EJECUCION,Servicios,Market Place - Servicios,,,,,,TBD,Service,Market Place - Servicios,1,0,,MarketPlace - Servicios,,0,MarketPlace - Servicios,,,,,
+3301041,CROSS CATEGORY,,,,,,,,,,,,,,,,0,,,,,,
+3301042,T1 CENTRALIZATION,Servicios,Market Place - Servicios,,,,,,TBD,Service,Market Place - Servicios,1,0,,MarketPlace - Servicios,,0,MarketPlace - Servicios,,,,,
+3301043,SERVICIOS BEES MKTPL,Servicios,Market Place - Servicios,,,,,,TBD,Service,Market Place - Servicios,1,0,,MarketPlace - Servicios,,0,MarketPlace - Servicios,,,,,
+3301044,PREMIUM DATA,Servicios,Market Place - Servicios,,,,,,TBD,Service,Market Place - Servicios,1,0,,MarketPlace - Servicios,,0,MarketPlace - Servicios,,,,,
+3301045,ANALOG ADVERTISING,Servicios,Market Place - Servicios,,,,,,TBD,Service,Market Place - Servicios,1,0,,MarketPlace - Servicios,,0,MarketPlace - Servicios,,,,,
+3301173,DEVOLUCIÓN DE DESCUENTO,Servicios,Market Place - Servicios,,,,,,TBD,Service,Market Place - Servicios,1,0,,MarketPlace - Servicios,,0,MarketPlace - Servicios,,,,,
+3301289,SERVICIOS DIGITALES MKP INTERNACIONAL,Servicios,Market Place - Servicios,,,,,,TBD,Service,Market Place - Servicios,1,0,,MarketPlace - Servicios,,0,MarketPlace - Servicios,,,,,
+3301300,SERVICIO DE CENTRALIZACION SIN IMPUESTO,Servicios,Market Place - Servicios,,,,,,TBD,Service,Market Place - Servicios,1,0,,MarketPlace - Servicios,,0,MarketPlace - Servicios,,,,,
+3301301,SERVICIOS VARIOS MKP SIN IMPUESTO,Servicios,Market Place - Servicios,,,,,,TBD,Service,Market Place - Servicios,1,0,,MarketPlace - Servicios,,0,MarketPlace - Servicios,,,,,
+3301506,REWARDS MARKETPLACE,Servicios,Market Place - Servicios,,,,,,TBD,Service,Market Place - Servicios,1,0,,MarketPlace - Servicios,,0,MarketPlace - Servicios,,,,,
+3301581,REWARDS SIN IMPUESTOS,Servicios,Market Place - Servicios,,,,,,TBD,Service,Market Place - Servicios,1,0,,MarketPlace - Servicios,,0,MarketPlace - Servicios,,,,,
+3301583,REWARD,Servicios,Market Place - Servicios,,,,,,TBD,Service,Market Place - Servicios,1,0,,MarketPlace - Servicios,,0,MarketPlace - Servicios,,,,,
+3301727,DEV DESCT REG LATA 355ML ML SW24 14771,Servicios,Market Place - Servicios,Red Bull,Can,Small,,250,Lata 250 cc,LAT,Market Place - Servicios,24,0,,MarketPlace - Servicios,,0,MarketPlace - Servicios,SS,,47S1,Red Bull,928208
+3301728,DEV DESCT REG LATA 250ML SW24 14777,Servicios,Market Place - Servicios,Red Bull,Can,Small,,250,Lata 250 cc,LAT,Market Place - Servicios,24,0.06,,MarketPlace - Servicios,,0,MarketPlace - Servicios,SS,,47S1,Red Bull,928208
+3301729,DEV DESCT SFR LATA 250ML SW24 14774,Servicios,Market Place - Servicios,Red Bull,Can,Small,,250,Lata 250 cc,LAT,Market Place - Servicios,24,0.06,,MarketPlace - Servicios,,0,MarketPlace - Servicios,SS,,47S1,Red Bull,928208
+3301730,DEV DESCT YLLOW LATA 250ML SW24 15878,Servicios,Market Place - Servicios,Red Bull,Can,Small,,250,Lata 250 cc,LAT,Market Place - Servicios,24,0,,MarketPlace - Servicios,,0,MarketPlace - Servicios,SS,,47S1,Red Bull,928208
+3301731,DEV DESCT REG LATA 250ML SW4X24 15872,Servicios,Market Place - Servicios,Red Bull,Can,Small,,250,Lata 250 cc,LAT,Market Place - Servicios,24,0,,MarketPlace - Servicios,,0,MarketPlace - Servicios,SS,,47S1,Red Bull,928208
+3301732,DEV DESCT REG LATA 250ML SW6X24 16042,Servicios,Market Place - Servicios,Red Bull,Can,Small,,250,Lata 250 cc,LAT,Market Place - Servicios,24,0,,MarketPlace - Servicios,,0,MarketPlace - Servicios,SS,,47S1,Red Bull,928208
+3301733,DEV DESCT REG LATA 250ML SW12PCK 16293,Servicios,Market Place - Servicios,Red Bull,Can,Small,,250,Lata 250 cc,LAT,Market Place - Servicios,24,0,,MarketPlace - Servicios,,0,MarketPlace - Servicios,SS,,47S1,Red Bull,928208
+3301734,DEV DESCT REG LATA 250ML SW8PCK 16295,Servicios,Market Place - Servicios,Red Bull,Can,Small,,250,Lata 250 cc,LAT,Market Place - Servicios,24,0,,MarketPlace - Servicios,,0,MarketPlace - Servicios,SS,,47S1,Red Bull,928208
+3301735,DEV DESCT RED LATA 250ML SW24 16579,Servicios,Market Place - Servicios,Red Bull,Can,Small,,250,Lata 250 cc,LAT,Market Place - Servicios,24,0,,MarketPlace - Servicios,,0,MarketPlace - Servicios,SS,,47S1,Red Bull,928208
+3301736,DEV DESCT REG LATA 250ML SW6 17728,Servicios,Market Place - Servicios,Red Bull,Can,Small,,250,Lata 250 cc,LAT,Market Place - Servicios,6,0,,MarketPlace - Servicios,,0,MarketPlace - Servicios,SS,,47S1,Red Bull,928208
+3301737,DEV DESCT TRICOLOR MIX 250ML SW 19948,Servicios,Market Place - Servicios,Red Bull,Can,Small,,250,Lata 250 cc,LAT,Market Place - Servicios,24,0,,MarketPlace - Servicios,,0,MarketPlace - Servicios,SS,,47S1,Red Bull,928208
+3301738,DEV DESCT TRICOLOR 250ML SW8X24 21050,Servicios,Market Place - Servicios,Red Bull,Can,Small,,250,Lata 250 cc,LAT,Market Place - Servicios,24,0,,MarketPlace - Servicios,,0,MarketPlace - Servicios,SS,,47S1,Red Bull,928208
+3301844,BDR TASK SERVICES,Servicios,Market Place - Servicios,,,,,,TBD,Service,Market Place - Servicios,1,0,,MarketPlace - Servicios,,0,MarketPlace - Servicios,,,,,
+3302051,GASTOS PEOPLE,,,,,,,,,,,,,,,,0,,,,,,
+3302081,REEMBOLSOS FINTECH,,,,,,,,,,,,,,,,0,,,,,,
+4065,7UP BOTELLA 355ML X 24 R,CSD,NABs,Seven Up,RGB S,Small,24 Pack,355,Bot. 355 cc,BOT,Claras,24,0.0852,0,Pepsi,Seven Up,4.6944242812786365,NABs,SS,SPA1,Z1S1,7Up,928204
+4066,7UP DIETA SW6 355ML X 24,CSD,NABs,Seven Up,Can,Small,,355,Lata 12 oz355cc,LAT,Claras,24,0.0852,,Schweppes,,3.00672491521256,NABs,SS,SPA1,Z1S1,7Up,928208
+4067,7UP LATA SW6 355ML X 24,CSD,NABs,Seven Up,Can,Small,,355,Lata 12 oz355cc,LAT,Claras,24,0.0852,0,Pepsi,Seven Up,4.20941488129758,NABs,SS,SPA1,Z1S1,7Up,928208
+4068,Otros,CSD,NABs,Seven Up,,,,0,Pet 1500cc,PET,Claras,0,0,,Pepsi,Otros,1.90831046841149,NABs,MS,SPA1,Z1S1,7Up,
+4069,7UP PET 2LTS X 6 R,CSD,NABs,Seven Up,NRBPet,Large,,2000,Pet 2000 cc,PET,Claras,6,0.12,0,Pepsi,Seven Up,2.67163465577609,NABs,MS,SPA1,Z1S1,7Up,928210
+4070,Otros,Water,NABs,Brisa (PA),,,,0,Pet 2500 cc,PET,Agua,0,0,,,,0,NABs,MS,,,,
+4071,AGUA BRISA 600ML X 12,Water,NABs,Brisa (PA),NRBPet,Large,,600,Pet 600cc,PET,Agua,12,0.072,0,,,0,NABs,SS,,,,928210
+4072,AGUA BRISA 1.5LT X 6,Water,NABs,Brisa (PA),NRBPet,Large,6 Pack,1500,Pet 1500cc,PET,Agua,6,0.09,0,,,0,NABs,MS,,,,
+4073,Otros,Beer,Beer Core,Atlas,,,,0,Bot. 225 cc,BOT,Classic,0,0,,,,16.65,Beer,SS,SPA0,5DB1,Atlas,
+4074,ATLAS 330ML AZUERO X 24,Beer,Beer Core,Atlas,RGB S,Small,,330,Bot. 330cc,BOT,Classic,24,0.0792,,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928204
+4075,ATLAS 330ML PROMO X 24,Beer,Beer Core,Atlas,RGB S,Small,,330,Bot. 330cc,BOT,Classic,24,0.0792,Atlas 330 ml,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928204
+4076,Otros,Beer,Beer Core,Atlas,,,,0,Bot. 275 cc,BOT,Classic,0,0,,,,16.65,Beer,SS,SPA0,5DB1,Atlas,
+4077,ATLAS BOTELLA 330ML X 24,Beer,Beer Core,Atlas,RGB S,Small,24 Pack,330,Bot. 330cc,BOT,Classic,24,0.0792,Atlas 330 ml,,,24.05,Beer,SS,SPA0,5DB1,Atlas,928204
+4078,ATLAS BOTELLA RB 590ML X 24,Beer,Beer Core,Atlas,RGB L,Large,24 Pack,590,Env 590 cc ret ambar,BOT,Classic,24,0.1416,Atlas 590 ml,,,24.05,Beer,SS,SPA0,5DB1,Atlas,928204
+4079,ATLAS BOTELLA RB 590ML W12 X 12,Beer,Beer Core,Atlas,RGB L,Large,,590,Env 590 cc ret ambar,BOT,Classic,12,0.0708,Atlas 590 ml,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928204
+4080,ATLAS KEG 50LTS X 1,Beer,Beer Core,Atlas,Keg,Large,1 Pack,50000,Barril 50 L.,KEG,Classic,1,0.5,0,,,24.05,Beer,MS,SPA0,5DB1,Atlas,928202
+4081,ATLAS LATA 355ML X 24,Beer,Beer Core,Atlas,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,Atlas LATA,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928208
+4082,ATLAS LATA PROMO W24 X 24,Beer,Beer Core,Atlas,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,Atlas LATA,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928208
+4083,ATLAS LATA SW6 355ML X 24,Beer,Beer Core,Atlas,Can,Small,6 Pack,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,Atlas LATA,,,24.05,Beer,SS,SPA0,5DB1,Atlas,928208
+4084,ATLAS LATA BASEBALL SW6 X 24,Beer,Beer Core,Atlas,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928208
+4085,ATLAS LATA 355ML X 24,Beer,Beer Core,Atlas,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,12,0.0426,,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928208
+4089,BALBOA BOTELLA 330ML X 24,Beer,Beer Core,Balboa,RGB S,Small,,330,Bot. 330cc,BOT,Classic,24,0.0792,Balboa 330 ml,,,19.8,Beer,SS,SPA0,5EB1,Balboa,928204
+4090,BALBOA 330ML PROMO X 24,Beer,Beer Core,Balboa,RGB S,Small,,330,Bot. 330cc,BOT,Classic,24,0.0792,,,,19.8,Beer,SS,SPA0,5EB1,Balboa,928204
+4091,BALBOA BOTELLA 590ML X 24,Beer,Beer Core,Balboa,RGB L,Large,24 Pack,590,Env 590 cc ret ambar,BOT,Classic,24,0.1416,Balboa 590 ml,,,28.6,Beer,SS,SPA0,5EB1,Balboa,928204
+4092,Otros,Beer,Beer Core,Balboa,,,,0,Env 590 cc ret ambar,BOT,Classic,0,0,,,,19.8,Beer,SS,SPA0,5EB1,Balboa,
+4093,BALBOA KEG 50LTS X 1,Beer,Beer Core,Balboa,Keg,Large,1 Pack,50000,Barril 50 L.,KEG,Classic,1,0.5,0,,,28.6,Beer,MS,SPA0,5EB1,Balboa,928202
+4094,BALBOA LATA 355ML X 24,Beer,Beer Core,Balboa,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,Balboa LATA,,,19.8,Beer,SS,SPA0,5EB1,Balboa,928208
+4095,BALBOA LATA PROMO X 24,Beer,Beer Core,Balboa,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,Balboa LATA,,,19.8,Beer,SS,SPA0,5EB1,Balboa,928208
+4096,BALBOA LATA SW6 355ML X 24,Beer,Beer Core,Balboa,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,Balboa LATA,,,19.8,Beer,SS,SPA0,5EB1,Balboa,928208
+4097,BALBOA LATA SW6 PRECIO X 24,Beer,Beer Core,Balboa,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,,,,19.8,Beer,SS,SPA0,5EB1,Balboa,928208
+4098,BALBOA ROJA KEG 50LTS X 1,Beer,Beer Core,Balboa,Keg,Large,,50000,Barril 50 L.,KEG,Classic,1,0.5,,,,19.8,Beer,MS,SPA0,5EB1,Balboa,928202
+4103,CANADA DRY GINGER ALE PET 600ML X 12,CSD,NABs,Canada Dry,NRBPet,Large,12 Pack,600,Pet 600cc,PET,Claras,12,0.072,0,Schweppes,,3.8242415555555556,NABs,SS,SPA1,ZZS1,Canada Dry,928210
+4106,CORONA BOTELLA NRB 355ML X 24,Beer,Beer Premium,Corona Extra,NRGB,Small,,355,Bot. 355 cc,BOT,Premium,24,0.0852,,,,20.25,Beer,SS,SPA0,02B1,Corona Extra,928206
+4107,CORONA BOTELLA NRB 355ML PROMO X 24,Beer,Beer Premium,Corona Extra,NRGB,Small,,355,Bot. 355 cc,BOT,Premium,24,0.0852,,,,20.25,Beer,SS,SPA0,02B1,Corona Extra,928206
+4108,CORONA EXTRA LATA 355ML X 24,Beer,Beer Premium,Corona Extra,Can,Small,,355,Lata 12 oz355cc,LAT,Premium,24,0.0852,,,,20.25,Beer,SS,SPA0,02B1,Corona Extra,928208
+4109,GINGER ALE CDRY BOTELLA 284ML X 24,CSD,NABs,Canada Dry,RGB S,Small,,285,Bot. 284cc,BOT,Claras,24,0.0684,0,Schweppes,,3.532172841278627,NABs,SS,SPA1,ZZS1,Canada Dry,928204
+4110,GINGER ALE CDRY LATA 355ML W12 X 24,CSD,NABs,Canada Dry,Can,Small,,355,Lata 12 oz355cc,LAT,Claras,24,0.0852,0,Schweppes,,4.11595036871974,NABs,SS,SPA1,ZZS1,Canada Dry,928208
+4111,GINGER ALE LATA SW6 355ML X 24,CSD,NABs,Canada Dry,Can,Small,12 Pack,355,Lata 12 oz355cc,LAT,Claras,24,0.0852,0,Schweppes,,6.091651408450704,NABs,SS,SPA1,ZZS1,Canada Dry,928208
+4112,GINGER ALE PET 1LT X 12 R,CSD,NABs,Canada Dry,NRBPet,Large,12 Pack,1000,Pet 1000cc,PET,Claras,12,0.12,0,Schweppes,,3.4653605000000005,NABs,MS,SPA1,ZZS1,Canada Dry,928210
+4113,GINGER ALE PET 1.5LTS X 6 R,CSD,NABs,Canada Dry,NRBPet,Large,6 Pack,1500,Pet 1500cc,PET,Claras,6,0.09,0,Schweppes,,3.5353142222222234,NABs,MS,SPA1,ZZS1,Canada Dry,928210
+4114,GINGER ALE PET 2LTS X 6 R,CSD,NABs,Canada Dry,NRBPet,Large,6 Pack,2000,Pet 2000cc,PET,Claras,6,0.12,0,Schweppes,,3.77166825,NABs,MS,SPA1,ZZS1,Canada Dry,928210
+4115,GINGER ALE BIB 5 GAL X 1,CSD,NABs,Canada Dry,NRPouch,Large,1 Pack,113600,Bolsa 18 Litros,BIB,Claras,1,1.136,0,Schweppes,,3.6420512393557534,NABs,MS,SPA1,ZZS1,Canada Dry,928200
+4130,MALTA VIGOR PET 0.5LTS X 12,Malt,NABs,Malta Vigor,NRBPet,Small,12 Pack,500,Pet 500cc,PET,Malta,12,0.06,0,,,0,NABs,SS,SPA2,9UX1,"Malta Vigor ",928210
+4131,MALTA VIGOR PET 1LT X 12,Malt,NABs,Malta Vigor,NRBPet,Large,12 Pack,1000,Pet 1000cc,PET,Malta,12,0.12,0,,,0,NABs,MS,SPA2,9UX1,"Malta Vigor ",928210
+4132,MALTA VIGOR SW6 355ML X 24,Malt,NABs,Malta Vigor,Can,Small,12 Pack,355,Lata 12 oz355cc,LAT,Malta,24,0.0852,0,,,0,NABs,SS,SPA2,9UX1,"Malta Vigor ",928208
+4133,MALTA VIGOR BOTELLA RB 250ML X 24,Malt,NABs,Malta Vigor,RGB S,Small,,250,Bot. 250cc,BOT,Malta,24,0.06,0,,,0,NABs,SS,SPA2,9UX1,"Malta Vigor ",928204
+4134,MALTA VIGOR LATA 355ML W12 X 24,Malt,NABs,Malta Vigor,Can,Small,,355,Lata 12 oz355cc,LAT,Malta,24,0.0852,0,,,0,NABs,SS,SPA2,9UX1,"Malta Vigor ",928208
+4135,MALTA VIGOR PET 1.4LT X 6,Malt,NABs,Malta Vigor,NRBPet,Large,6 Pack,1400,Pet 1400cc,PET,Malta,6,0.084,0,,,0,NABs,MS,SPA2,9UX1,"Malta Vigor ",928210
+4136,Otros,Beer,Beer Premium,Otros,NRGB,Small,,355,Bot. 355 cc,BOT,Distinctive,24,0.0852,0,,,21.15,Beer,SS,SPA0,,,928206
+4137,Otros,Beer,Beer Premium,Otros,NRGB,Small,,355,Bot. 355 cc,BOT,Distinctive,24,0.0852,,,,21.15,Beer,SS,SPA0,,,928206
+4138,Otros,Beer,Beer Premium,Otros,Can,Small,,355,Lata 12 oz355cc,LAT,Distinctive,24,0.0852,0,,,21.15,Beer,SS,SPA0,,,928208
+4139,Otros,Beer,Beer Premium,Otros,RGB S,Small,,300,Bot. 300cc,BOT,Distinctive,24,0.072,0,,,18.45,Beer,SS,SPA0,,,928204
+4140,Otros,Beer,Beer Premium,Otros,Can,Small,,355,Lata 12 oz355cc,LAT,Distinctive,24,0.0852,0,,,18.45,Beer,SS,SPA0,,,928208
+4141,Otros,Beer,Beer Premium,Otros,Can,Small,,355,Lata 12 oz355cc,LAT,Distinctive,0,0,,,,18.45,Beer,SS,SPA0,,,928208
+4142,Otros,Beer,Beer Premium,Otros,Can,Small,,355,Lata 12 oz355cc,LAT,Distinctive,24,0.0852,0,,,1.8838703906452,Beer,SS,SPA0,,,928208
+4143,MIRINDA FRESA XTREMA BOTELLA 355ML X 24,CSD,NABs,Mirinda,RGB S,Small,,355,Bot. 355 cc,BOT,Sabores,24,0.0852,0,Pepsi,Fresa,2.3405022900000003,NABs,SS,SPA1,9VS1,Mirinda,928204
+4144,MIRINDA FRESA XTREMA BIB 5 GAL X 1,CSD,NABs,Mirinda,NRPouch,Large,1 Pack,94650,Bolsa 18 Litros,BIB,Sabores,1,0.9465,0,Pepsi,Fresa,3.138622383770076,NABs,MS,SPA1,9VS1,Mirinda,928200
+4145,MIRINDA FRESA XTREMA PET 1LT X 12 R,CSD,NABs,Mirinda,NRBPet,Large,,1000,Pet 1000cc,PET,Sabores,12,0.12,0,Pepsi,Fresa,3.057126916666667,NABs,MS,SPA1,9VS1,Mirinda,928210
+4146,Otros,CSD,NABs,Mirinda,,,,0,Pet 1500cc,PET,Sabores,0,0,,Pepsi,Otros,3.01178470093903,NABs,MS,SPA1,9VS1,Mirinda,
+4147,MIRINDA FRESA XTREMA SW6 X 24,CSD,NABs,Mirinda,Can,Small,,355,Lata 12 oz355cc,LAT,Sabores,24,0.0852,0,Pepsi,Fresa,4.21649858131464,NABs,SS,SPA1,9VS1,Mirinda,928208
+4148,MIRINDA FRESA XTREMA PET 2LTS X 6 R,CSD,NABs,Mirinda,NRBPet,Large,,2000,Pet 2000 cc,PET,Sabores,6,0.12,0,Pepsi,Fresa,3.0736825000000008,NABs,MS,SPA1,9VS1,Mirinda,928210
+4149,MIRINDA FRESA XTREMA PET 600ML X 12 R,CSD,NABs,Mirinda,NRBPet,Large,,600,Pet 600cc,PET,Sabores,12,0.072,0,Pepsi,Manzana,3.3125353800000004,NABs,SS,SPA1,9VS1,Mirinda,928210
+4150,MIRINDA MANZANA BOTELLA 355ML X 24,CSD,NABs,Mirinda,RGB S,Small,,355,Bot. 355 cc,BOT,Sabores,24,0.0852,0,Pepsi,Manzana,3.40216177,NABs,SS,SPA1,9VS1,Mirinda,928204
+4151,MIRINDA MANZANA PET 2LTS X 6,CSD,NABs,Mirinda,NRBPet,Large,,2000,Pet 2000 cc,PET,Sabores,6,0.12,0,Pepsi,Manzana,1.91732388013396,NABs,MS,SPA1,9VS1,Mirinda,928210
+4152,ORANGE CRUSH BOTELLA 355ML X 24,CSD,NABs,Orange Crush,RGB S,Small,,355,Bot. 355 cc,BOT,Sabores,24,0.0852,0,Schweppes,,3.644387881278635,NABs,SS,SPA1,ZZS1,Orange Crush,928204
+4153,CRUSH LATA SW6 355ML X 24,CSD,NABs,Orange Crush,Can,Small,12 Pack,355,Lata 12 oz355cc,LAT,Sabores,24,0.0852,0,Schweppes,,6.473365023474178,NABs,SS,SPA1,ZZS1,Orange Crush,928208
+4154,ORANGE CRUSH NARANJA PET 600ML X 12,CSD,NABs,Orange Crush,NRBPet,Large,12 Pack,600,Pet 600cc,PET,Sabores,12,0.072,0,Schweppes,,4.098105861111111,NABs,SS,SPA1,ZZS1,Orange Crush,928210
+4155,ORANGE CRUSH PET 355ML X 24,CSD,NABs,Orange Crush,NRBPet,Small,,355,Pet 355 cc,PET,Sabores,24,0.0852,0,Schweppes,,2.1525807435311,NABs,SS,SPA1,ZZS1,Orange Crush,928210
+4156,ORANGE CRUSH PET 1LT X 12 R,CSD,NABs,Orange Crush,NRBPet,Large,12 Pack,1000,Pet 1000cc,PET,Sabores,12,0.12,0,Schweppes,,3.7231798333333335,NABs,MS,SPA1,ZZS1,Orange Crush,928210
+4157,ORANGE CRUSH PET 1.5LTS X 6,CSD,NABs,Orange Crush,NRBPet,Large,6 Pack,1500,Pet 1500cc,PET,Sabores,6,0.09,0,Schweppes,,3.7087648888888896,NABs,MS,SPA1,ZZS1,Orange Crush,928210
+4158,CRUSH PET 2LTS X 6 R,CSD,NABs,Orange Crush,NRBPet,Large,6 Pack,2000,Pet 2000 cc,PET,Sabores,6,0.12,0,Schweppes,,4.2955552500000005,NABs,MS,SPA1,ZZS1,Orange Crush,928210
+4159,ORANGE CRUSH PET 400ML X 24,CSD,NABs,Orange Crush,NRBPet,Small,,400,Pet 400cc,PET,Sabores,24,0.096,,Schweppes,,1.64223189540512,NABs,SS,SPA1,ZZS1,Orange Crush,928210
+4160,ORANGE CRUSH BIB 5 GAL X 1,CSD,NABs,Orange Crush,NRPouch,Large,1 Pack,94650,Bolsa 18 Litros,BIB,Sabores,1,0.9465,0,Schweppes,,4.066479843617921,NABs,MS,SPA1,ZZS1,Orange Crush,928200
+4161,PEPSI PET 1LT X 12 R,CSD,NABs,Pepsi,NRBPet,Large,12 Pack,1000,Pet 1000cc,PET,Cola,12,0.12,0,Pepsi,Regular,0,NABs,MS,SPA1,Z0S1,"Pepsi Regular ",928210
+4162,PEPSI PET 1.5LTS X 6 R,CSD,NABs,Pepsi,NRBPet,Large,6 Pack,1500,Pet 1500cc,PET,Cola,6,0.09,0,Pepsi,Regular,0,NABs,MS,SPA1,Z0S1,"Pepsi Regular ",928210
+4163,PEPSI PET 2LTS X 6 R,CSD,NABs,Pepsi,NRBPet,Large,6 Pack,2000,Pet 2000 cc,PET,Cola,6,0.12,0,Pepsi,Regular,0,NABs,MS,SPA1,Z0S1,"Pepsi Regular ",928210
+4164,PEPSI PET 2.5LTS X 6 R,CSD,NABs,Pepsi,NRBPet,Large,6 Pack,2500,Pet 2500 cc,PET,Cola,6,0.15,0,Pepsi,Regular,0,NABs,MS,SPA1,Z0S1,"Pepsi Regular ",928210
+4165,PEPSI BOTELLA 355ML X 24 R,CSD,NABs,Pepsi,RGB S,Small,,355,Bot. 355 cc,BOT,Cola,24,0.0852,0,Pepsi,Regular,0,NABs,SS,SPA1,Z0S1,"Pepsi Regular ",928204
+4166,PEPSI PLASTICO PET IMPORTADO 355ML X 12,CSD,NABs,Pepsi,NRBPet,Small,,355,Pet 355 cc,PET,Cola,12,0.0426,0,Pepsi,Regular,5.461967,NABs,SS,SPA1,Z0S1,"Pepsi Regular ",928210
+4167,PEPSI BIB 5 GAL X 1,CSD,NABs,Pepsi,NRPouch,Large,1 Pack,113600,Bolsa 18 Litros,BIB,Cola,1,1.136,0,Pepsi,Regular,2.30900137100538,NABs,MS,SPA1,Z0S1,"Pepsi Regular ",928200
+4168,PEPSI DIETA SW6 355ML X 24,CSD,NABs,Pepsi,Can,Small,,355,Lata 12 oz355cc,LAT,Cola,24,0.0852,0,Pepsi,Light,3.58364912463398,NABs,SS,SPA1,Z0S1,"Pepsi Regular ",928208
+4169,PEPSI LATA 355ML W12 X 24,CSD,NABs,Pepsi,Can,Small,,355,Lata 12 oz355cc,LAT,Cola,24,0.0852,0,Pepsi,Regular,5.86619718309859,NABs,SS,SPA1,Z0S1,"Pepsi Regular ",928208
+4170,PEPSI LATA SW6 355ML X 24,CSD,NABs,Pepsi,Can,Small,,355,Lata 12 oz355cc,LAT,Cola,24,0.0852,0,Pepsi,Regular,4.04770560657655,NABs,SS,SPA1,Z0S1,"Pepsi Regular ",928208
+4171,PEPSI LIGHT PET 1.5LTS X 6,CSD,NABs,Pepsi,NRBPet,Large,,1500,Pet 1500cc,PET,Cola,6,0.09,,Pepsi,Light,2.74463641928543,NABs,MS,SPA1,Z0S1,"Pepsi Regular ",928210
+4172,PEPSI LIGHT PET 600ML X 12,CSD,NABs,Pepsi,NRBPet,Large,,600,Pet 600cc,PET,Cola,24,0.144,,Pepsi,Light,3.10642180849587,NABs,SS,SPA1,Z0S1,"Pepsi Regular ",928210
+4173,PEPSI LIGHT BIB 3 GAL X 1,CSD,NABs,Pepsi,NRPouch,Large,1 Pack,68137,Bolsa 11 Litros,BIB,Cola,1,0.6814,0,Pepsi,Light,0,NABs,MS,SPA1,Z0S1,"Pepsi Regular ",928200
+4174,PEPSI PET 400ML X 24,CSD,NABs,Pepsi,NRBPet,Small,,400,Pet 400cc,PET,Cola,24,0.096,0,Pepsi,Regular,2.21887272035419,NABs,SS,SPA1,Z0S1,"Pepsi Regular ",928210
+4175,PEPSI PET 600ML X 12 R,CSD,NABs,Pepsi,NRBPet,Large,12 Pack,600,Pet 600cc,PET,Cola,12,0.072,0,Pepsi,Regular,0,NABs,SS,SPA1,Z0S1,"Pepsi Regular ",928210
+4176,QUINAC CDRY LATA SW6 355ML X 24,CSD,NABs,Canada Dry,Can,Small,12 Pack,355,Lata 12 oz355cc,LAT,Claras,24,0.0852,0,Schweppes,,0,NABs,SS,SPA1,ZZS1,Canada Dry,928208
+4177,SEVEN UP PET 600ML X 12 R,CSD,NABs,Seven Up,NRBPet,Large,12 Pack,600,Pet 600cc,PET,Claras,12,0.072,0,Pepsi,Seven Up,5.039005027777778,NABs,SS,SPA1,Z1S1,7Up,928210
+4178,7UP BIB 5 GAL X 1,CSD,NABs,Seven Up,NRPouch,Large,1 Pack,113600,Bolsa 18 Litros,BIB,Claras,1,1.136,0,Pepsi,Seven Up,4.167574271435993,NABs,MS,SPA1,Z1S1,7Up,928200
+4179,SODA CLUB CDRY LATA SW6 355ML X 24,CSD,NABs,Canada Dry,Can,Small,12 Pack,355,Lata 12 oz355cc,LAT,Claras,24,0.0852,0,Schweppes,,0,NABs,SS,SPA1,ZZS1,Canada Dry,928208
+4180,SQUIRT BOTELLA 355ML X 24,CSD,NABs,Squirt,RGB S,Small,,355,Bot. 355 cc,BOT,Claras,24,0.0852,0,Schweppes,,3.486521851278635,NABs,SS,SPA1,ZZS1,Squirt,928204
+4181,SQUIRT LATA SW6 355ML X 24,CSD,NABs,Squirt,Can,Small,12 Pack,355,Lata 12 oz355cc,LAT,Claras,24,0.0852,0,Schweppes,,6.291304225352113,NABs,SS,SPA1,ZZS1,Squirt,928208
+4182,SQUIRT PET 1LT X 12 R,CSD,NABs,Squirt,NRBPet,Large,12 Pack,1000,Pet 1000cc,PET,Claras,12,0.12,0,Schweppes,,3.5275175833333337,NABs,MS,SPA1,ZZS1,Squirt,928210
+4183,SQUIRT PET 1.5LTS X 6 R,CSD,NABs,Squirt,NRBPet,Large,6 Pack,1500,Pet 1500cc,PET,Claras,6,0.09,0,Schweppes,,3.5760060000000005,NABs,MS,SPA1,ZZS1,Squirt,928210
+4184,SQUIRT PET 2LTS X 6 R,CSD,NABs,Squirt,NRBPet,Large,6 Pack,2000,Pet 2000 cc,PET,Claras,6,0.12,0,Schweppes,,3.943587083333334,NABs,MS,SPA1,ZZS1,Squirt,928210
+4185,SQUIRT PET 600ML X 12 R,CSD,NABs,Squirt,NRBPet,Large,12 Pack,600,Pet 600cc,PET,Claras,12,0.072,0,Schweppes,,3.9460026666666668,NABs,SS,SPA1,ZZS1,Squirt,928210
+4186,SQUIRT BIB 5 GAL X 1,CSD,NABs,Squirt,NRPouch,Large,1 Pack,113600,Bolsa 18 Litros,BIB,Claras,1,1.136,0,Schweppes,,3.7199364796273295,NABs,MS,SPA1,ZZS1,Squirt,928200
+4199,CORONA BOTELLA 355ML PROMO X 18,Beer,Beer Premium,Corona Extra,NRGB,Small,,355,Bot. 355 cc,BOT,Premium,18,0.0639,,,,20.25,Beer,SS,SPA0,02B1,Corona Extra,928206
+4200,SEVEN UP PET 600ML X 12,CSD,NABs,Seven Up,NRBPet,Large,,600,Pet 600cc,PET,Claras,12,0.072,0,Pepsi,Seven Up,3.11413115775816,NABs,SS,SPA1,Z1S1,7Up,928210
+4201,PEPSI PET 600ML X12 PROMO,CSD,NABs,Pepsi,NRBPet,Large,,600,Pet 600cc,PET,Cola,12,0.072,0,Pepsi,Regular,3.10642180849587,NABs,SS,SPA1,Z0S1,"Pepsi Regular ",928210
+4202,MIRINDA FRESA XTREMA PET 600ML X 12,CSD,NABs,Mirinda,NRBPet,Large,,600,Pet 600cc,PET,Sabores,12,0.072,0,Pepsi,Fresa,2.20111411463957,NABs,SS,SPA1,9VS1,Mirinda,928210
+4203,CANADA DRY GINGER ALE PET 600ML X 12,CSD,NABs,Canada Dry,NRBPet,Large,,600,Pet 600cc,PET,Claras,12,0.072,0,Schweppes,,2.32985337667061,NABs,SS,SPA1,ZZS1,Canada Dry,928210
+4204,GINGER ALE PET 1.5LTS X 6,CSD,NABs,Canada Dry,NRBPet,Large,,1500,Pet 1500cc,PET,Claras,6,0.09,,Schweppes,,2.06237894956081,NABs,MS,SPA1,ZZS1,Canada Dry,928210
+4205,ORANGE CRUSH PET 1.5LT X 6 PROMO,CSD,NABs,Orange Crush,NRBPet,Large,,1500,Pet 1500cc,PET,Sabores,6,0.09,,Schweppes,,2.16450990611722,NABs,MS,SPA1,ZZS1,Orange Crush,928210
+4206,SQUIRT PET 1.5LTS X 6,CSD,NABs,Squirt,NRBPet,Large,,1500,Pet 1500cc,PET,Claras,6,0.09,0,Schweppes,,2.0629694423895,NABs,MS,SPA1,ZZS1,Squirt,928210
+4207,BALBOA LATA W12 DIA DE LOS AMIGOS X 24,Beer,Beer Core,Balboa,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,,,,19.8,Beer,SS,SPA0,5EB1,Balboa,928208
+4208,ORANGE CRUSH PET 600ML X 12 PROMO,CSD,NABs,Orange Crush,NRBPet,Large,,600,Pet 600cc,PET,Sabores,12,0.072,0,Schweppes,,2.45578085237954,NABs,SS,SPA1,ZZS1,Orange Crush,928210
+4209,SQUIRT PET 600ML X 12,CSD,NABs,Squirt,NRBPet,Large,,600,Pet 600cc,PET,Claras,12,0.072,0,Schweppes,,3.9378278363966004,NABs,SS,SPA1,ZZS1,Squirt,928210
+4210,PEPSI PET 1.5LT X 6 PROMO,CSD,NABs,Pepsi,NRBPet,Large,,1500,Pet 1500cc,PET,Cola,6,0.09,,Pepsi,Regular,2.74463641928543,NABs,MS,SPA1,Z0S1,"Pepsi Regular ",928210
+4211,PEPSI LIGHT 600ML PET X 12,CSD,NABs,Pepsi,NRBPet,Large,,600,Pet 600cc,PET,Cola,24,0.144,,Pepsi,Light,3.10642180849587,NABs,SS,SPA1,Z0S1,"Pepsi Regular ",928210
+4212,Otros,Beer,Beer Premium,Otros,NRGB,Small,,355,Bot. 355 cc,BOT,Distinctive,24,0.0852,,,,21.15,Beer,SS,SPA0,,,928206
+4213,BALBOA BOTELLA 330ML COLLARIN X 24,Beer,Beer Core,Balboa,RGB S,Small,,330,Bot. 330cc,BOT,Classic,24,0.0792,,,,19.8,Beer,SS,SPA0,5EB1,Balboa,928204
+4214,ORANGE CRUSH PET 1LT X 12-PROMO,CSD,NABs,Orange Crush,NRBPet,Large,,1000,Pet 1000cc,PET,Sabores,12,0.12,,Schweppes,,2.25361843017392,NABs,MS,SPA1,ZZS1,Orange Crush,928210
+4215,MIRINDA FRESA XTREMA PET 1LT X 12,CSD,NABs,Mirinda,NRBPet,Large,,1000,Pet 1000cc,PET,Sabores,12,0.12,,Pepsi,Fresa,2.04703899470132,NABs,MS,SPA1,9VS1,Mirinda,928210
+4216,GINGER ALE PET 1LT X 12,CSD,NABs,Canada Dry,NRBPet,Large,,1000,Pet 1000cc,PET,Claras,12,0.12,,Schweppes,,2.13323193908403,NABs,MS,SPA1,ZZS1,Canada Dry,928210
+4217,PEPSI PET 1LT X 12 PROMO,CSD,NABs,Pepsi,NRBPet,Large,,1000,Pet 1000cc,PET,Cola,12,0.12,,Pepsi,Regular,0,NABs,MS,SPA1,Z0S1,"Pepsi Regular ",928210
+4218,SQUIRT PET 1LT X 12,CSD,NABs,Squirt,NRBPet,Large,,1000,Pet 1000cc,PET,Claras,12,0.12,0,Schweppes,,3.739846626396613,NABs,MS,SPA1,ZZS1,Squirt,928210
+4219,PEPSI PET 2.5LTS X 6,CSD,NABs,Pepsi,NRBPet,Large,,2500,Pet 2500 cc,PET,Cola,6,0.15,0,Pepsi,Regular,0,NABs,MS,SPA1,Z0S1,"Pepsi Regular ",928210
+4220,MIRINDA FRESA XTREMA PET 2LTS X 6,CSD,NABs,Mirinda,NRBPet,Large,,2000,Pet 2000 cc,PET,Sabores,6,0.12,,Pepsi,Fresa,1.88016186740291,NABs,MS,SPA1,9VS1,Mirinda,928210
+4221,PEPSI PET 2LTS X 6,CSD,NABs,Pepsi,NRBPet,Large,,2000,Pet 2000 cc,PET,Cola,6,0.12,0,Pepsi,Regular,0,NABs,MS,SPA1,Z0S1,"Pepsi Regular ",928210
+4222,7UP PET 2LTS X 6,CSD,NABs,Seven Up,NRBPet,Large,,2000,Pet 2000 cc,PET,Claras,6,0.12,,Pepsi,Seven Up,2.67163465577609,NABs,MS,SPA1,Z1S1,7Up,928210
+4223,MIRINDA MANZANA PET 2LTS X 6,CSD,NABs,Mirinda,NRBPet,Large,,2000,Pet 2000 cc,PET,Sabores,6,0.12,,Pepsi,Manzana,1.88016186740291,NABs,MS,SPA1,9VS1,Mirinda,928210
+4224,SQUIRT PET 2LTS X 6,CSD,NABs,Squirt,NRBPet,Large,,2000,Pet 2000 cc,PET,Claras,6,0.12,0,Schweppes,,1.97681499861769,NABs,MS,SPA1,ZZS1,Squirt,928210
+4225,ORANGE CRUSH PET 2LT X 6 PROMO,CSD,NABs,Orange Crush,NRBPet,Large,,2000,Pet 2000 cc,PET,Sabores,6,0.12,0,Schweppes,,2.06338833814514,NABs,MS,SPA1,ZZS1,Orange Crush,928210
+4226,GINGER ALE PET 2LTS X 6,CSD,NABs,Canada Dry,NRBPet,Large,,2000,Pet 2000cc,PET,Claras,6,0.12,0,Schweppes,,1.98152941207827,NABs,MS,SPA1,ZZS1,Canada Dry,928210
+4227,ATLAS LATA 2 W12 PROMO X 12,Beer,Beer Core,Atlas,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,12,0.0426,,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928208
+4228,MALTA VIGOR LATA 355ML W12 PROMO X 12,Malt,NABs,Malta Vigor,Can,Small,,355,Lata 12 oz355cc,LAT,Malta,24,0.0852,,,,0,NABs,SS,SPA2,9UX1,"Malta Vigor ",928208
+4229,MALTA VIGOR LATA 4-SW6 PROMO X 24,Malt,NABs,Malta Vigor,Can,Small,,355,Lata 12 oz355cc,LAT,Malta,24,0.0852,,,,0,NABs,SS,SPA2,9UX1,"Malta Vigor ",928208
+4230,ATLAS RB 590ML PROMO X 24,Beer,Beer Core,Atlas,RGB L,Large,,590,Env 590 cc ret ambar,BOT,Classic,24,0.1416,,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928204
+4231,ATLAS RB 590 ML W12 PROMO X 12,Beer,Beer Core,Atlas,RGB L,Large,,590,Env 590 cc ret ambar,BOT,Classic,12,0.0708,Atlas 590 ml,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928204
+4232,ATLAS LATA W18 JARRA X 18,Beer,Beer Core,Atlas,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,18,0.0639,,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928208
+4233,CORONITA EXTRA SW6 207ML X 24,Beer,Beer Premium,Coronita,NRGB,Small,,207,Bot. 207 cc,BOT,Premium,24,0.04968,,,,20.25,Beer,SS,SPA0,02B1,Corona Extra,928206
+4252,AGUA BRISA 2.5LT X 6 PETITE,Water,NABs,Brisa (PA),NRBPet,Large,,2500,Pet 2500 cc,PET,Agua,6,0.15,,,,0,NABs,MS,,,,928210
+4253,AGUA BRISA 600ML X 12 PETITE,Water,NABs,Brisa (PA),NRBPet,Large,,600,Pet 600cc,PET,Agua,12,0.072,,,,0,NABs,SS,,,,928210
+4254,AGUA BRISA 1.5LT X 6 PETITE,Water,NABs,Brisa (PA),NRBPet,Large,,1500,Pet 1500cc,PET,Agua,6,0.09,,,,0,NABs,MS,,,,928210
+4259,ORANGE CRUSH LATA W12 355ML X 24 MQ,CSD,NABs,Orange Crush,Can,Small,,355,Lata 12 oz355cc,LAT,Sabores,24,0.0852,,Schweppes,,3.09768592246638,NABs,SS,SPA1,ZZS1,Orange Crush,928208
+4262,GINGER ALE CDRY LATA W12 355ML X 24 MQ,CSD,NABs,Canada Dry,Can,Small,,355,Lata 12 oz355cc,LAT,Claras,24,0.0852,,Schweppes,,3.02377330092949,NABs,SS,SPA1,ZZS1,Canada Dry,928208
+4272,BALBOA BOTELLA 590ML X 12 MQ,Beer,Beer Core,Balboa,RGB L,Large,,590,Env 590 cc ret ambar,BOT,Classic,12,0.0708,Balboa 590 ml,,,19.8,Beer,SS,SPA0,5EB1,Balboa,928204
+4278,ORANGE CRUSH PET 355ML X 24,CSD,NABs,Orange Crush,NRBPet,Small,,355,Pet 355 cc,PET,Sabores,24,0.0852,,Schweppes,,2.9651,NABs,SS,SPA1,ZZS1,Orange Crush,928210
+4282,ATLAS BOTELLA RB 590ML W12 X 12 MQ,Beer,Beer Core,Atlas,RGB L,Large,,590,Env 590 cc ret ambar,BOT,Classic,12,0.0708,,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928204
+4285,ORANGE CRUSH LATA 12 OZ S12,CSD,NABs,Orange Crush,Can,Small,,355,Lata 12 oz355cc,LAT,Sabores,24,0.0852,,Schweppes,,3.09768592246638,NABs,SS,SPA1,ZZS1,Orange Crush,928208
+4287,Otros,Beer,Beer Premium,Otros,Can,Small,,355,Lata 12 oz355cc,LAT,Distinctive,0,0,,,,18.45,Beer,SS,SPA0,,,928208
+4294,7UP LATA 355ML X 12,CSD,NABs,Seven Up,Can,Small,,355,Lata 12 oz355cc,LAT,Claras,12,0.0426,,Pepsi,Seven Up,5.86619718309859,NABs,SS,SPA1,Z1S1,7Up,928208
+4305,CANADA DRY GINGER ALE PETITE 2LT X 6,CSD,NABs,Canada Dry,NRBPet,Large,,2000,Pet 2000cc,PET,Claras,6,0.12,,Schweppes,,1.98152941207827,NABs,MS,SPA1,ZZS1,Canada Dry,928210
+4388,BALBOA COOLER PACK CAN 355ML 18 PACK X18,Beer,Beer Core,Balboa,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,,,,19.8,Beer,SS,SPA0,5EB1,Balboa,928208
+4389,ATLAS COOLER PACK CAN 355ML 18 PACK X 18,Beer,Beer Core,Atlas,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,18,0.0639,,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928208
+4441,BALBOA BOTELLA 590ML X 24 MQ,Beer,Beer Core,Balboa,RGB L,Large,,590,Env 590 cc ret ambar,BOT,Classic,24,0.1416,Balboa 590 ml,,,19.8,Beer,SS,SPA0,5EB1,Balboa,928204
+4443,Otros,CSD,NABs,Surtidas,,,,0,Pet 2000 cc,PET,Sabores,0,0,,,,1.95085421274378,NABs,MS,SPA1,,,
+4444,ORANGE CRUSH PET 2LTS X 6 MQ,CSD,NABs,Orange Crush,NRBPet,Large,,2000,Pet 2000 cc,PET,Sabores,6,0.12,,Schweppes,,2.06338833814514,NABs,MS,SPA1,ZZS1,Orange Crush,928210
+4445,CANADA DRY CLUB SODA W12 355ML X 24 MQ,CSD,NABs,Canada Dry,Can,Small,,355,Lata 12 oz355cc,LAT,Claras,24,0.0852,,Schweppes,,3.02377330092949,NABs,SS,SPA1,ZZS1,Canada Dry,928208
+4446,CANADA DRY QUINAC W12 355ML X 24 MQ,CSD,NABs,Canada Dry,Can,Small,,355,Lata 12 oz355cc,LAT,Claras,24,0.0852,,Schweppes,,3.02377330092949,NABs,SS,SPA1,ZZS1,Canada Dry,928208
+4478,507 RED LAGER BOT 330ML X 24,Beer,Beer Premium,507,RGB S,Small,,330,Bot. 330cc,BOT,Distinctive,24,0.0792,507 330 ml,,,19.8,Beer,SS,SPA0,,,928204
+4483,MALTA VIGOR LATA 355ML W12 X 24 MQ,Malt,NABs,Malta Vigor,Can,Small,,355,Lata 12 oz355cc,LAT,Malta,24,0.0852,,,,0,NABs,SS,SPA2,9UX1,"Malta Vigor ",928208
+4484,PEPSI LATA 355ML W12 X 24 MQ,CSD,NABs,Pepsi,Can,Small,,355,Lata 12 oz355cc,LAT,Cola,24,0.0852,,Pepsi,Regular,5.86619718309859,NABs,SS,SPA1,Z0S1,"Pepsi Regular ",928208
+4497,ATLAS LATA 355ML CALENDARIO 24,Beer,Beer Core,Atlas,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928208
+4503,GROLSCH BOT SWINTOP NRB 450ML 4P X 24,Beer,Beer Premium,Grolsch,NRGB,Small,,450,Bot. 450cc,BOT,Distinctive,20,0.09,,,,22.5,Beer,SS,SPA0,,,928206
+4504,GROLSCH BOTELLA SWINTOP NRB 450ML X 20,Beer,Beer Premium,Grolsch,NRGB,Small,,450,Bot. 450cc,BOT,Distinctive,20,0.09,Grolsch Corcho BNR 450 ml,,,22.5,Beer,SS,SPA0,,,928206
+4505,GROLSCH BOTELLA NRB 330ML 6P X 24,Beer,Beer Premium,Grolsch,NRGB,Small,,330,Bot. 330cc,BOT,Distinctive,24,0.0792,,,,19.8,Beer,SS,SPA0,,,928206
+4506,GROLSCH BOTELLA NRB 330ML X 24,Beer,Beer Premium,Grolsch,NRGB,Small,,330,Bot. 330cc,BOT,Distinctive,24,0.0792,0,,,19.8,Beer,SS,SPA0,,,928206
+4507,GROLSCH LATA SW6 330ML X 24,Beer,Beer Premium,Grolsch,Can,Small,,330,Lata 330 c.c.,LAT,Distinctive,24,0.0792,Grolsch Lata 355 ml,,,22.5,Beer,SS,SPA0,,,928208
+4510,BALBOA LATA SW6 355ML X 24 IMPRESO,Beer,Beer Core,Balboa,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,,,,19.8,Beer,SS,SPA0,5EB1,Balboa,928208
+4511,ATLAS LATA SW6 355ML X 24 IMPRESO,Beer,Beer Core,Atlas,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928208
+4542,BALBOA BOTELLA 330ML X 24 SAN FRANCISCO,Beer,Beer Core,Balboa,RGB S,Small,,330,Bot. 330cc,BOT,Classic,24,0.0792,,,,19.8,Beer,SS,SPA0,5EB1,Balboa,928204
+4545,PEPSI LATA 355ML IMPORT X 24,CSD,NABs,Pepsi,Can,Small,12 Pack,355,Lata 12 oz355cc,LAT,Cola,24,0.0852,,Pepsi,Regular,0,NABs,SS,SPA1,Z0S1,"Pepsi Regular ",928208
+4551,ATLAS BOTELLA 330ML X 24 Collarin Verano,Beer,Beer Core,Atlas,RGB S,Small,,330,Bot. 330cc,BOT,Classic,24,0.0792,,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928204
+4552,PEPSI DIETA LATA 355ML X 24 IMPORT,CSD,NABs,Pepsi,Can,Small,,355,Lata 12 oz355cc,LAT,Cola,24,0.0852,,Pepsi,Light,5.86619718309859,NABs,SS,SPA1,Z0S1,"Pepsi Regular ",928208
+4560,7UP LATA 355ML IMPORT X 24,CSD,NABs,Seven Up,Can,Small,12 Pack,355,Lata 12 oz355cc,LAT,Claras,24,0.0852,,Pepsi,Seven Up,6.41425130516432,NABs,SS,SPA1,Z1S1,7Up,928208
+4609,PEPSI LATA W 12 X 24,CSD,NABs,Pepsi,Can,Small,,355,Lata 12 oz355cc,LAT,Cola,24,0.0852,,Pepsi,Regular,5.86619718309859,NABs,SS,SPA1,Z0S1,"Pepsi Regular ",928208
+4706,ATLAS BOTELLA RB 590ML X 24 MAQUILA,Beer,Beer Core,Atlas,RGB L,Large,,590,Env 590 cc ret ambar,BOT,Classic,24,0.1416,,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928204
+4710,Otros,Beer,Beer Premium,Otros,Can,Small,,355,Lata 12 oz355cc,LAT,Distinctive,0,0,,,,18.45,Beer,SS,SPA0,,,928208
+4712,GINGER ALE PET 2L X 6 RECETARIO,CSD,NABs,Canada Dry,NRBPet,Large,,2000,Pet 2000cc,PET,Claras,6,0.12,,Schweppes,,1.98152941207827,NABs,MS,SPA1,ZZS1,Canada Dry,928210
+4713,BALBOA LATA 12 PACK MAS TSHIRT,Beer,Beer Core,Balboa,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,,,,19.8,Beer,SS,SPA0,5EB1,Balboa,928208
+4828,Otros,Beer,Beer Premium,Otros,NRGB,Small,,355,Bot. 355 cc,BOT,Distinctive,24,0.0852,Miller Lite BNR 330 ml,,,0,Beer,SS,SPA0,,,928206
+4829,DUO PACK PEPSI MIRINDA PET 2L X 3,CSD,NABs,Pepsi,NRBPet,Large,,2000,Pet 2000 cc,PET,Cola,6,0.12,,Pepsi,Regular,0,NABs,MS,SPA1,Z0S1,"Pepsi Regular ",928210
+4855,Otros,Beer,Beer Premium,Otros,Can,Small,,355,Lata 12 oz355cc,LAT,Distinctive,0,0,,,,18.45,Beer,SS,SPA0,,,928208
+4862,ORANGE CRUSH BOTR 355ML X 24 PROMO,CSD,NABs,Orange Crush,RGB S,Small,,355,Bot. 355 cc,BOT,Sabores,24,0.0852,,Schweppes,,2.68425343218754,NABs,SS,SPA1,ZZS1,Orange Crush,928204
+4867,PEPSI LATA SW6 355ML X 24 PROMO,CSD,NABs,Pepsi,Can,Small,,355,Lata 12 oz355cc,LAT,Cola,24,0.0852,,Pepsi,Regular,5.86619718309859,NABs,SS,SPA1,Z0S1,"Pepsi Regular ",928208
+4892,MALTA DUO PACK 1.4LT X 6,Malt,NABs,Malta Vigor,NRBPet,Large,,1400,Pet 1400cc,PET,Malta,6,0.084,,,,0,NABs,MS,SPA2,9UX1,"Malta Vigor ",928210
+4899,DUO PACK PEPSI MAS PEPSI 2L X 6,CSD,NABs,Pepsi,NRBPet,Large,,2000,Pet 2000 cc,PET,Cola,6,0.12,,Pepsi,Regular,0,NABs,MS,SPA1,Z0S1,"Pepsi Regular ",928210
+4900,PONY MALTA NRB 330ML X 24,Malt,NABs,Pony Malta,NRGB,Small,24 Pack,330,Bot. 330cc,BOT,Malta,24,0.0792,0,,,0,NABs,SS,SPA2,5ES1,Pony Malta,928206
+4925,SQUIRT PET 2.5LTS X 6,CSD,NABs,Squirt,NRBPet,Large,6 Pack,2500,Pet 2500 cc,PET,Claras,6,0.15,0,Schweppes,,3.4231054666666667,NABs,MS,SPA1,ZZS1,Squirt,928210
+4926,ORANGE CRUSH PET 2.5 L X 6,CSD,NABs,Orange Crush,NRBPet,Large,6 Pack,2500,Pet 2500 cc,PET,Sabores,6,0.15,0,Schweppes,,3.6925196000000002,NABs,MS,SPA1,ZZS1,Orange Crush,928210
+4947,ATLAS LATA 355ML PACK X 12,Beer,Beer Core,Atlas,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,12,0.0426,,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928208
+4950,Otros,Beer,Beer Premium,Otros,NRGB,Small,,355,Bot. 355 cc,BOT,Distinctive,18,0.0639,MGD 330 ml,,,21.15,Beer,SS,SPA0,,,928206
+5022,Otros,Beer,Beer Premium,Otros,Can,Small,,473,Bot.Alum. 473cc,LAT,Distinctive,24,0.11352,Miller Lite Aluminum Pink Lata 473 ml,,,18.9,Beer,SS,SPA0,,,928208
+5067,Otros,Beer,Beer Premium,Otros,Can,Small,,355,Lata 12 oz355cc,LAT,Distinctive,24,0.0852,,,,21.15,Beer,SS,SPA0,,,928208
+5102,DUO PEPSI MAS 7UP 2L X 6,CSD,NABs,Seven Up,NRBPet,Large,,2000,Pet 2000 cc,PET,Claras,6,0.12,,Pepsi,Seven Up,2.67163465577609,NABs,MS,SPA1,Z1S1,7Up,928210
+5103,DUO SQUIRT MAS ORANGE CRUSH 2L X 6,CSD,NABs,Orange Crush,NRBPet,Large,,2000,Pet 2000 cc,PET,Sabores,6,0.12,,Schweppes,,2.06338833814514,NABs,MS,SPA1,ZZS1,Orange Crush,928210
+5106,SQUIRT PET 400ML X 24,CSD,NABs,Squirt,NRBPet,Small,,400,Pet 400cc,PET,Claras,24,0.096,0,Schweppes,,2.33323019210603,NABs,SS,SPA1,ZZS1,Squirt,928210
+5108,ATLAS LATA PACK MAS DOMINO X 12,Beer,Beer Core,Atlas,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,12,0.0426,Atlas LATA,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928208
+5129,DUO GINGER ALE MAS SQUIRT 2L X 6,CSD,NABs,Squirt,NRBPet,Large,,2000,Pet 2000 cc,PET,Claras,6,0.12,0,Schweppes,,1.97681499861769,NABs,MS,SPA1,ZZS1,Squirt,928210
+5131,DUO GINGER ALE MAS GINGER ALE 2L X 6,CSD,NABs,Canada Dry,NRBPet,Large,,2000,Pet 2000cc,PET,Claras,6,0.12,,Schweppes,,1.98152941207827,NABs,MS,SPA1,ZZS1,Canada Dry,928210
+5132,DUO PEPSI MAS GINGER ALE 2L X 6,CSD,NABs,Canada Dry,NRBPet,Large,,2000,Pet 2000cc,PET,Claras,6,0.12,,Schweppes,,1.98152941207827,NABs,MS,SPA1,ZZS1,Canada Dry,928210
+5133,DUO PEPSI MAS CRUSH 2L X 6,CSD,NABs,Orange Crush,NRBPet,Large,,2000,Pet 2000 cc,PET,Sabores,6,0.12,,Schweppes,,2.06071713599662,NABs,MS,SPA1,ZZS1,Orange Crush,928210
+5134,7UP PET 1LT X 12,CSD,NABs,Seven Up,NRBPet,Large,,1000,Pet 1000cc,PET,Claras,12,0.12,0,Pepsi,Seven Up,2.88500399039527,NABs,MS,SPA1,Z1S1,7Up,928210
+5157,BALBOA LATA SW12 355ML X 24,Beer,Beer Core,Balboa,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,Balboa LATA,,,19.8,Beer,SS,SPA0,5EB1,Balboa,928208
+5194,Otros,Beer,Beer Premium,Otros,NRGB,Small,,207,Bot. 207 cc,BOT,Distinctive,24,0.04968,MGD BNR 207 ml (4 oz),,,21.15,Beer,SS,SPA0,,,928206
+5226,ATLAS LATA W12 MAS JARRA X 12,Beer,Beer Core,Atlas,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,12,0.0426,,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928208
+5229,MIRINDA MANZANA 1LT X 12,CSD,NABs,Mirinda,NRBPet,Large,,1000,Pet 1000cc,PET,Sabores,12,0.12,0,Pepsi,Manzana,2.80627916753078,NABs,MS,SPA1,9VS1,Mirinda,928210
+5230,MIRINDA MANZANA PET 600ML X 12,CSD,NABs,Mirinda,NRBPet,Large,,600,Pet 600cc,PET,Sabores,12,0.072,0,Pepsi,Manzana,3.01776637872113,NABs,SS,SPA1,9VS1,Mirinda,928210
+5233,PEPSI PET 400ML X 12,CSD,NABs,Pepsi,NRBPet,Small,,400,Pet 400cc,PET,Cola,12,0.048,0,Pepsi,Regular,3.901405,NABs,SS,SPA1,Z0S1,"Pepsi Regular ",928210
+5234,SQUIRT PET 400ML X 12,CSD,NABs,Squirt,NRBPet,Small,,400,Pet 400cc,PET,Claras,12,0.048,0,Schweppes,,2.33323019210603,NABs,SS,SPA1,ZZS1,Squirt,928210
+5235,ORANGE CRUSH PET 400ML X 12,CSD,NABs,Orange Crush,NRBPet,Small,,400,Pet 400cc,PET,Sabores,12,0.048,0,Schweppes,,2.9651,NABs,SS,SPA1,ZZS1,Orange Crush,928210
+5247,MALTA VIGOR PET 200ML X 12,Malt,NABs,Malta Vigor,NRBPet,Small,,200,Pet 200cc,PET,Malta,12,0.024,0,,,0,NABs,SS,SPA2,9UX1,"Malta Vigor ",928210
+5359,MIRINDA MANZANA BIB 3 GAL X 1,CSD,NABs,Mirinda,NRPouch,Large,1 Pack,68140,Bolsa 11 Litros,BIB,Sabores,1,0.6814,0,Pepsi,Manzana,3.7308003727619603,NABs,MS,SPA1,9VS1,Mirinda,928200
+5389,ATLAS LATA 355ML SW6 CHIRIQUI X 24,Beer,Beer Core,Atlas,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,Atlas LATA,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928208
+5392,BALBOA LATA 355ML X 24 MUNDIAL,Beer,Beer Core,Balboa,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,Balboa LATA,,,19.8,Beer,SS,SPA0,5EB1,Balboa,928208
+5401,BALBOA LATA 355ML SW6X12,Beer,Beer Core,Balboa,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,12,0.0426,Balboa LATA,,,19.8,Beer,SS,SPA0,5EB1,Balboa,928208
+5435,Otros,Beer,Beer Premium,Otros,NRGB,Small,,330,Bot. 330cc,BOT,Distinctive,24,0.0792,,,,18.45,Beer,SS,SPA0,,,928206
+5439,PEPSI PET 2L X 8 IMP,CSD,NABs,Pepsi,NRBPet,Large,,2000,Pet 2000 cc,PET,Cola,8,0.16,0,Pepsi,Regular,0,NABs,MS,SPA1,Z0S1,"Pepsi Regular ",928210
+5441,7UP PET 2L X 8 IMP,CSD,NABs,Seven Up,NRBPet,Large,,2000,Pet 2000 cc,PET,Claras,8,0.16,0,Pepsi,Seven Up,2.67163465577609,NABs,MS,SPA1,Z1S1,7Up,928210
+5446,7UP PET 600ML X 24 IMP,CSD,NABs,Seven Up,NRBPet,Large,,600,Pet 600cc,PET,Claras,24,0.144,0,Pepsi,Seven Up,3.11413115775816,NABs,SS,SPA1,Z1S1,7Up,928210
+5460,PEPSI PET 600ML X 24 IMP,CSD,NABs,Pepsi,NRBPet,Large,,600,Pet 600cc,PET,Cola,24,0.144,0,Pepsi,Regular,3.10642180849587,NABs,SS,SPA1,Z0S1,"Pepsi Regular ",928210
+5470,RED LAGER KEG 30LTS X 1,Beer,Beer Premium,507,Keg,Large,,30000,Barril 30 L,KEG,Distinctive,1,0.3,0,,,19.8,Beer,MS,SPA0,,,928202
+5565,ORANGE CRUSH 600ML X 24 IMP,CSD,NABs,Orange Crush,NRBPet,Large,,600,Pet 600cc,PET,Sabores,24,0.144,,Schweppes,,2.45578085237954,NABs,SS,SPA1,ZZS1,Orange Crush,928210
+5566,PEPSI PET 2.5L X 8 IMP,CSD,NABs,Pepsi,NRBPet,Large,,2500,Pet 2500 cc,PET,Cola,8,0.2,0,Pepsi,Regular,0,NABs,MS,SPA1,Z0S1,"Pepsi Regular ",928210
+5571,PEPSI PET 1.5L X 12 IMP,CSD,NABs,Pepsi,NRBPet,Large,,1500,Pet 1500cc,PET,Cola,12,0.18,0,Pepsi,Regular,2.74463641928543,NABs,MS,SPA1,Z0S1,"Pepsi Regular ",928210
+5584,ORANGE CRUSH PET 600ML X 20,CSD,NABs,Orange Crush,NRBPet,Large,,600,Pet 600cc,PET,Sabores,20,0.12,,Schweppes,,2.45578085237954,NABs,SS,SPA1,ZZS1,Orange Crush,928210
+5586,PEPSI PET 600ML X 20,CSD,NABs,Pepsi,NRBPet,Large,,600,Pet 600cc,PET,Cola,20,0.12,0,Pepsi,Regular,3.10642180849587,NABs,SS,SPA1,Z0S1,"Pepsi Regular ",928210
+5655,507 RED LAGER BOT NRB 330ML X 24,Beer,Beer Premium,507,NRGB,Small,,330,Bot. 330cc,BOT,Distinctive,24,0.0792,507 330 ml,,,19.8,Beer,SS,SPA0,,,928206
+5803,CUSQUENA BOTELLA NRB 330ML X 24,Beer,Beer Core,Cusqueña,NRGB,Small,,330,Bot. 330cc,BOT,Distinctive,24,0.0792,Cusqueña BNR 330 ml,,,21.6,Beer,SS,SPA0,,,928206
+5813,AGUILA LIGHT BOTELLA NRB 330ML X 24,Beer,Beer Core,Aguila Light,NRGB,Small,,330,Bot. 330cc,BOT,Distinctive,24,0.0792,Aguila Light BNR 330 ml,,,15.255,Beer,SS,SPA0,,,928206
+5814,MALTA VIGOR DUO PACK 1.4LT X 6,Malt,NABs,Malta Vigor,NRBPet,Large,,1400,Pet 1400cc,PET,Malta,6,0.084,0,,,0,NABs,MS,SPA2,9UX1,"Malta Vigor ",928210
+5823,BALBOA ICE LATA SW 6 355ML X 24,Beer,Beer Core,Balboa Ice,Can,Small,6 Pack,355,Lata 12 oz355cc,LAT,ETD,24,0.0852,Balboa ICE LATA,,,26,Beer,SS,SPA0,5EB2,Balboa Ice,928208
+5825,BALBOA ICE BOTELLA 330ML X 24,Beer,Beer Core,Balboa Ice,RGB S,Small,24 Pack,330,Bot. 330cc,BOT,ETD,24,0.0792,Balboa ICE 330 ml,,,26,Beer,SS,SPA0,5EB2,Balboa Ice,928204
+5826,ATLAS CHELADA BOTELLA 330ML X 24,Beer,Beer Core,Atlas,RGB S,Small,,330,Bot. 330cc,BOT,Classic,24,0.0792,0,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928204
+5827,ATLAS CHELADA LATA 355ML X 24,Beer,Beer Core,Atlas,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,0,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928208
+5851,AGUILA LIGHT LATA 330ML X 24,Beer,Beer Core,Aguila Light,Can,Small,,330,Lata 330 c.c.,LAT,Distinctive,24,0.0792,Aguila Light Lata 355 ml,,,15.255,Beer,SS,SPA0,,,928208
+5872,ATLAS LATA SW18 MAS JARRA X 18,Beer,Beer Core,Atlas,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,18,0.0639,Atlas LATA,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928208
+5917,Otros,Beer,Beer Premium,Otros,NRGB,Small,,330,Bot. 330cc,BOT,Distinctive,24,0.0792,Miller Lite 300 ml,,,18.45,Beer,SS,SPA0,,,928206
+5952,BALBOA ICE KEG 30LTS,Beer,Beer Core,Balboa Ice,Keg,Large,,30000,Barril 30 L,KEG,ETD,1,0.3,0,,,18,Beer,MS,SPA0,5EB2,Balboa Ice,928202
+5953,507 RED LAGER LATA 355ML X 24,Beer,Beer Premium,507,Can,Small,,355,Lata 12 oz355cc,LAT,Distinctive,24,0.0852,507 LATA,,,19.8,Beer,SS,SPA0,,,928208
+5954,507 RED LAGER CHRISTMAS PACK X6,Beer,Beer Premium,507,NRGB,Small,,330,Bot. 330cc,BOT,Distinctive,6,0.0198,507 330 ml,,,0,Beer,SS,SPA0,,,928206
+5955,MALTA VIGOR SW6 200ML X 24,Malt,NABs,Malta Vigor,NRBPet,Small,12 Pack,200,Pet 200cc,PET,Malta,24,0.048,0,,,0,NABs,SS,SPA2,9UX1,"Malta Vigor ",928210
+5956,507 RED LAGER BOT NRB 330ML X 24 EXTERNO,Beer,Beer Premium,507,NRGB,Small,,330,Bot. 330cc,BOT,Distinctive,6,0.0198,,,,19.8,Beer,SS,SPA0,,,928206
+5993,AGUA BRISA 500ML X 12,Water,NABs,Brisa (PA),NRBPet,Small,,500,Pet 500cc,PET,Agua,12,0.06,0,,,0,NABs,SS,,,,928210
+6189,ALFA VIGOR LATA SW6 355ML X 24,Malt,NABs,Alfa Vigor,Can,Small,,355,Lata 12 oz355cc,LAT,Malta,24,0.0852,0,,,0,NABs,SS,SPA2,,,928208
+6227,MALTA MINI 12PACK TERMO,Malt,NABs,Malta Vigor,NRBPet,Small,,200,Pet 200cc,PET,Malta,12,0.024,0,,,0,NABs,SS,SPA2,9UX1,"Malta Vigor ",928210
+6228,BALBOA ICE LATA 355ML X 24,Beer,Beer Core,Balboa Ice,Can,Small,,355,Lata 12 oz355cc,LAT,ETD,24,0.0852,Balboa ICE LATA,,,18,Beer,SS,SPA0,5EB2,Balboa Ice,928208
+6236,ATLAS LATA 355ML SW6 COLON X 24,Beer,Beer Core,Atlas,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,Atlas LATA,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928208
+6297,ALFA VIGOR 330ML X 24,Malt,NABs,Alfa Vigor,NRGB,Small,,330,Bot. 330cc,BOT,Malta,24,0.0792,,,,0,NABs,SS,SPA2,,,928206
+6306,ALFA VIGOR 330ML NRB X 24,Malt,NABs,Alfa Vigor,NRGB,Small,,330,Bot. 330cc,BOT,Malta,24,0.0792,0,,,0,NABs,SS,SPA2,,,928206
+6308,PEPSI LIGHT PET 1LTS X 12,CSD,NABs,Pepsi,NRBPet,Large,,1000,Pet 1000cc,PET,Cola,12,0.12,0,Pepsi,Light,0,NABs,MS,SPA1,Z0S1,"Pepsi Regular ",928210
+6309,PEPSI LIGHT PET 2LTS X 6,CSD,NABs,Pepsi,NRBPet,Large,,2000,Pet 2000 cc,PET,Cola,6,0.12,0,Pepsi,Light,0,NABs,MS,SPA1,Z0S1,"Pepsi Regular ",928210
+6310,GINGER ALE CANADA DRY PET 2.5LTS X 6,CSD,NABs,Canada Dry,NRBPet,Large,6 Pack,2500,Pet 2500 cc,PET,Claras,6,0.15,0,Schweppes,,3.3694206,NABs,MS,SPA1,ZZS1,Canada Dry,928210
+6362,MALTA VIGOR PET 1L X 12 KRONES,Malt,NABs,Malta Vigor,NRBPet,Large,,1000,Pet 1000cc,PET,Malta,12,0.12,0,,,0,NABs,MS,SPA2,9UX1,"Malta Vigor ",928210
+6840,ATLAS BOT RING PULL 330ML X 24,Beer,Beer Core,Atlas,RGB S,Small,,330,Bot. 330cc,BOT,Classic,24,0.0792,Atlas 330 ml,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928204
+6863,Otros,Beer,Beer Premium,Otros,Can,Small,,355,Lata 12 oz355cc,LAT,Distinctive,0,0,,,,18.45,Beer,SS,SPA0,,,928208
+6986,BALB ICE LT SW6 355ML MAS COOLERBAG X24,Beer,Beer Core,Balboa Ice,Can,Small,,355,Lata 12 oz355cc,LAT,ETD,24,0.0852,Balboa ICE LATA,,,18,Beer,SS,SPA0,5EB2,Balboa Ice,928208
+7007,ATLAS GOLDEN LIGHT 285ML RB X24,Beer,Beer Core,Atlas Golden Light,RGB S,Small,24 Pack,285,Bot 285cc,BOT,ETD,24,0.0684,Atlas Golden Light 245 ml,,,22.099999999999998,Beer,SS,SPA0,5DL2,Atlas Golden Light,928204
+7008,ATLAS GOLDEN LIGHT LATA 355ML SW6 X24,Beer,Beer Core,Atlas Golden Light,Can,Small,6 Pack,355,Lata 12 oz355cc,LAT,ETD,24,0.0852,Atlas Golden Light LATA,,,22.099999999999998,Beer,SS,SPA0,5DL2,Atlas Golden Light,928208
+7104,ATLAS GOLDEN LIGHT LATA X 24,Beer,Beer Core,Atlas Golden Light,Can,Small,,355,Lata 12 oz355cc,LAT,ETD,24,0.0852,Atlas Golden Light LATA,,,15.3,Beer,SS,SPA0,5DL2,Atlas Golden Light,928208
+7115,Otros,Beer,Beer Premium,Otros,Can,Small,,355,Lata 12 oz355cc,LAT,Distinctive,0,0,,,,18.45,Beer,SS,SPA0,,,928208
+7116,ATLAS GOL LIGHT LT 355ML SW6 X24KA,Beer,Beer Core,Atlas Golden Light,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,,,,16.65,Beer,SS,SPA0,5DL2,Atlas Golden Light,928208
+7117,BALBOA ICE LATA SW 6 355ML X 24KA,Beer,Beer Core,Balboa Ice,Can,Small,,355,Lata 12 oz355cc,LAT,ETD,12,0.0426,,,,18,Beer,SS,SPA0,5EB2,Balboa Ice,928208
+7119,507 RED LAGER LATA SW6 355ML X 24KA,Beer,Beer Premium,507,Can,Small,,355,Lata 12 oz355cc,LAT,Distinctive,24,0.0852,,,,19.8,Beer,SS,SPA0,,,928208
+7198,MALTA VIGOR DUO PET 1LT X 12,Malt,NABs,Malta Vigor,NRBPet,Large,,1000,Pet 1000cc,PET,Malta,12,0.12,0,,,0,NABs,MS,SPA2,9UX1,"Malta Vigor ",928210
+7204,ATLAS LT 355ML CARRUSEL X 10.,Beer,Beer Core,Atlas,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,10,0.0355,ATLAS Carrusel,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928208
+7205,MIX MARCAS LATA SW6 355ML X 24,CSD,NABs,Canada Dry,Can,Small,,355,Lata 12 oz355cc,LAT,Claras,24,0.0852,0,Schweppes,,1.89171039678878,NABs,SS,SPA1,ZZS1,Canada Dry,928208
+7206,SHARE PACK PET 2.5LTS X 6,CSD,NABs,Canada Dry,NRBPet,Large,,2500,Pet 2500 cc,PET,Claras,6,0.15,0,Schweppes,,2.6464075697068,NABs,MS,SPA1,ZZS1,Canada Dry,928210
+7300,MALTA VIGOR PET 200ML SW6 VAINILLA X 24,Malt,NABs,Malta Vigor,NRBPet,Small,,200,Pet 200cc,PET,Malta,24,0.048,,,,0,NABs,SS,SPA2,9UX1,"Malta Vigor ",928210
+7301,MALTA VIGOR VAINILLA PET 200ML X 12,Malt,NABs,Malta Vigor,NRBPet,Small,,200,Pet 200cc,PET,Malta,12,0.024,,,,0,NABs,SS,SPA2,9UX1,"Malta Vigor ",928210
+7302,MALTA VIGOR DURAZNO PET 200ML X 12,Malt,NABs,Malta Vigor,NRBPet,Small,,200,Pet 200cc,PET,Malta,12,0.024,,,,0,NABs,SS,SPA2,9UX1,"Malta Vigor ",928210
+7303,MALTA VIGOR DURAZNO SW6 PET 200ML X 24,Malt,NABs,Malta Vigor,NRBPet,Small,,200,Pet 200cc,PET,Malta,24,0.048,,,,0,NABs,SS,SPA2,9UX1,"Malta Vigor ",928210
+7307,MALTA VIGOR 330ML NRB X 24,Malt,NABs,Malta Vigor,NRGB,Small,,330,Bot. 330cc,BOT,Malta,24,0.0792,,,,0,NABs,SS,SPA2,9UX1,"Malta Vigor ",928206
+7308,MALTA VIGOR 330ML NRB SW6 X 24,Malt,NABs,Malta Vigor,NRGB,Small,,330,Bot. 330cc,BOT,Malta,24,0.0792,#N/A,,,0,NABs,SS,SPA2,9UX1,"Malta Vigor ",928206
+7405,BALBOA LT 355ML TSHIRT SELE X 24,Beer,Beer Core,Balboa,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,Balboa Fútbol Pack,,,19.8,Beer,SS,SPA0,5EB1,Balboa,928208
+7415,Otros,Beer,Beer Premium,Otros,Can,Small,,355,Lata 12 oz355cc,LAT,Distinctive,24,0.0852,Miller Lite 8Pack Lata 355 ml,,,24.75,Beer,SS,SPA0,,,928208
+7416,BALBOA LATA 355ML OKFEST X 24,Beer,Beer Core,Balboa Oktoberfest,Can,Small,,355,Lata 12 oz355cc,LAT,Distinctive,0,0,Balboa Oktoberfest Lata 355 ml,,,24.75,Beer,SS,SPA0,,,928208
+7417,BALBOA 330ML RB OKTFEST X24,Beer,Beer Core,Balboa Oktoberfest,RGB S,Small,,330,Bot. 330cc,BOT,Distinctive,0,0,Balboa Oktoberfest BR 330 ml,,,24.75,Beer,SS,SPA0,,,928204
+7418,ATLAS LATA 355ML TSHIRT X 24,Beer,Beer Core,Atlas,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,ATLAS 90 Años 24Pack Lata 355 ml + Suéter,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928208
+7448,BALBOA LATA 355ML OKTF JARRA X 18,Beer,Beer Core,Balboa Oktoberfest,Can,Small,,355,Lata 12 oz355cc,LAT,Distinctive,18,0.0639,Balboa Oktoberfest 18Pack Lata,,,24.75,Beer,SS,SPA0,,,928208
+7481,BALBOA ICE 590ML RB X 24,Beer,Beer Core,Balboa Ice,RGB L,Large,24 Pack,590,Env 590 cc ret ambar,BOT,ETD,24,0.1416,,,,26,Beer,SS,SPA0,5EB2,Balboa Ice,928204
+7482,PEPSI LATA 237ML X 24,CSD,NABs,Pepsi,Can,Small,,237,Lata 237cc,LAT,Cola,24,0.05688,,Pepsi,Regular,7.52389708157525,NABs,SS,SPA1,Z0S1,"Pepsi Regular ",928208
+7486,7UP LATA 237ML X 24,CSD,NABs,Seven Up,Can,Small,,237,Lata 237cc,LAT,Claras,24,0.05688,,Pepsi,Seven Up,7.52389708157525,NABs,SS,SPA1,Z1S1,7Up,928208
+7495,DUO PACK 1.5L PEPSI Y GINGER ALE,CSD,NABs,Pepsi,NRBPet,Large,,1500,Pet 1500cc,PET,Cola,6,0.09,,Pepsi,Regular,2.74931738345684,NABs,MS,SPA1,Z0S1,"Pepsi Regular ",928210
+7520,ATLAS GOLDEN LIGHT KEG 50LTS,Beer,Beer Core,Atlas Golden Light,Keg,Large,,50000,Barril 50 L.,KEG,ETD,1,0.5,,,,15.3,Beer,MS,SPA0,5DL2,Atlas Golden Light,928202
+7521,BALB ICE LT 355ML MAS ICE COOLER X 12,Beer,Beer Core,Balboa Ice,Can,Small,,355,Lata 12 oz355cc,LAT,ETD,12,0.0426,Balboa ICE LATA,,,18,Beer,SS,SPA0,5EB2,Balboa Ice,928208
+7562,PEPSI PET 355ML X 12,CSD,NABs,Pepsi,NRBPet,Small,12 Pack,355,Pet 355 cc,PET,Cola,12,0.0426,,Pepsi,Regular,0,NABs,SS,SPA1,Z0S1,"Pepsi Regular ",928210
+7563,7UP PET 355ML X 12,CSD,NABs,Seven Up,NRBPet,Small,,355,Pet 355 cc,PET,Claras,12,0.0426,,Pepsi,Seven Up,2.8584,NABs,SS,SPA1,Z1S1,7Up,928210
+7564,CRUSH PET 355ML X 12,CSD,NABs,Orange Crush,NRBPet,Small,,355,Pet 355 cc,PET,Sabores,12,0.0426,,Schweppes,,2.9651,NABs,SS,SPA1,ZZS1,Orange Crush,928210
+7566,CANADA DRY GINGER ALE PET 355ML X 12,CSD,NABs,Canada Dry,NRBPet,Small,,355,Pet 355 cc,PET,Claras,12,0.0426,,Schweppes,,4.748685690000001,NABs,SS,SPA1,ZZS1,Canada Dry,928210
+7572,BALBOA DARK LATA 355ML X 24,Beer,Beer Core,Balboa Dark,Can,Small,,355,Lata 12 oz355cc,LAT,Distinctive,24,0.0852,Balboa Dark Lata 355 ml,,,22.5,Beer,SS,SPA0,,,928208
+7573,BALBOA ICE LATA 355ML X 24 PLANTA,Beer,Beer Core,Balboa Ice,Can,Small,,355,Lata 12 oz355cc,LAT,ETD,12,0.0426,,,,18,Beer,SS,SPA0,5EB2,Balboa Ice,928208
+7574,BALBOA DARK RB 330ML X 24,Beer,Beer Core,Balboa Dark,RGB S,Small,,330,Bot. 330cc,BOT,Distinctive,24,0.0792,Balboa Dark BR 330 ml,,,22.5,Beer,SS,SPA0,,,928204
+7583,ATLAS GOLDEN LIGHT LATA 355ML X24 PLANTA,Beer,Beer Core,Atlas Golden Light,Can,Small,,355,Lata 12 oz355cc,LAT,ETD,24,0.0852,,,,15.3,Beer,SS,SPA0,5DL2,Atlas Golden Light,928208
+7610,Otros,Beer,Beer Premium,Otros,Can,Small,,355,Lata 12 oz355cc,LAT,Distinctive,24,0.0852,,,,0,Beer,SS,SPA0,,,928208
+7677,MALTA VIGOR PET 355ML X 12,Malt,NABs,Malta Vigor,NRBPet,Small,12 Pack,355,Pet 355 cc,PET,Malta,12,0.0426,,,,0,NABs,SS,SPA2,9UX1,"Malta Vigor ",928210
+7684,BALBOA DARK LATA 355ML X12,Beer,Beer Core,Balboa Dark,Can,Small,,355,Lata 12 oz355cc,LAT,Distinctive,12,0.0426,Balboa Dark Lata 355 ml,,,22.5,Beer,SS,SPA0,,,928208
+7691,ATLAS GOLDEN LIGHT LATA SW18 TOALLA X 18,Beer,Beer Core,Atlas Golden Light,Can,Small,,355,Lata 12 oz355cc,LAT,ETD,18,0.0639,Atlas Golden Light LATA,,,15.3,Beer,SS,SPA0,5DL2,Atlas Golden Light,928208
+7736,ATLAS GOLDEN LIGHT LTA 355ML SW6 TRANSP,Beer,Beer Core,Atlas Golden Light,Can,Small,,355,Lata 12 oz355cc,LAT,ETD,24,0.0852,,,,15.3,Beer,SS,SPA0,5DL2,Atlas Golden Light,928208
+7737,MALTA VIGOR PET 200ML SW6 LONCHERA X 12,Malt,NABs,Malta Vigor,NRBPet,Small,,200,Pet 200cc,PET,Malta,12,0.024,,,,0,NABs,SS,SPA2,9UX1,"Malta Vigor ",928210
+7740,BALBOA DARK KEG 50L,Beer,Beer Core,Balboa Dark,Keg,Large,,50000,Barril 50 L.,KEG,Distinctive,1,0.5,,,,22.5,Beer,MS,SPA0,,,928202
+7745,MALTA BUCANERO 355ML NRB X24,Malt,NABs,Malta Bucanero,NRGB,Small,,355,Bot. 355 cc,BOT,Malta,24,0.0852,,,,0,NABs,SS,SPA2,,,928206
+7749,CDYCRUSH LATA 355 MAS CORCHO,CSD,NABs,Canada Dry,Can,Small,,355,Lata 12 oz355cc,LAT,Claras,24,0.0852,,Schweppes,,3.09793783860033,NABs,SS,SPA1,ZZS1,Canada Dry,928208
+7752,BALBOA RED LAGER LATA 355ML X 24,Beer,Beer Core,Balboa Red,Can,Small,,355,Lata 12 oz355cc,LAT,Distinctive,0,0,,,,19.8,Beer,SS,SPA0,,,928208
+7753,BALBOA RED LAGER BR 330ML X24,Beer,Beer Core,Balboa Red,RGB S,Small,,355,Bot. 330cc,BOT,Distinctive,24,0.0852,,,,19.8,Beer,SS,SPA0,,,928204
+7759,Balboa Red Lager Keg 50L,Beer,Beer Core,Balboa Red,Keg,Large,,50000,Barril 50 L.,KEG,Distinctive,1,0.5,,,,19.8,Beer,MS,SPA0,,,928202
+77777,Crush+CDGA Lata 355mLx12+corcho,CSD,NABs,,,Small,,355,0,,Sabores,0,0,,,,0,NABs,SS,SPA1,,,
+7905,ATLAS GOLDEN LIGHT BACKPACK LTA 355MLX24,Beer,Beer Core,Atlas Golden Light,Can,Small,,355,Lata 12 oz355cc,LAT,ETD,24,0.0852,,,,15.3,Beer,SS,SPA0,5DL2,Atlas Golden Light,928208
+7919,Balboa Red Lager Pack Lat 355mL x 12,Beer,Beer Core,Balboa Red,Can,Small,,355,Lata 12 oz355cc,LAT,Distinctive,12,0.0426,,,,19.8,Beer,SS,SPA0,,,928208
+7949,Presidente Light NRB 355ml x 24,Beer,Beer Premium,Modelo Especial,NRGB,Small,,355,Bot. 355 cc,BOT,Premium,24,0.0852,,,,18.9,Beer,SS,SPA0,1TB1,Modelo Especial,928206
+7950,Presidente NRB 355ml x 24,Beer,Beer Premium,Presidente,NRGB,Small,,355,Bot. 355 cc,BOT,Premium,24,0.0852,,,,22.5,Beer,SS,,,,
+7953,Duo Pack PEPSI 7UP 2Lts PET,CSD,NABs,Pepsi,NRBPet,Large,,2000,Pet 2000 cc,PET,Cola,6,0.12,,Pepsi,Regular,0,NABs,MS,SPA1,Z0S1,"Pepsi Regular ",928210
+7954,Balboa Red Lager Lat 12x355mL Jarra,Beer,Beer Core,Balboa Red,Can,Small,,355,Lata 12 oz355cc,LAT,Distinctive,12,0.0426,,,,19.8,Beer,SS,SPA0,,,928208
+7955,Balboa Ice Lat 12x355mL Quick Chill,Beer,Beer Core,Balboa Ice,Can,Small,,355,Lata 12 oz355cc,LAT,ETD,24,0.0852,Balboa ICE LATA,,,18,Beer,SS,SPA0,5EB2,Balboa Ice,928208
+23770,SECO HERRERANO BOT 700ML X 1,Licores,Market Place,Seco Herrerano,NRGB,Large,1 Pack,700,Bot. 700 cc,BOT,Market Place,1,0.007,,Market Place,,0,Market Place,MS,,,,928206
+7980,Presidente NRB 650ml x 12,Beer,Beer Premium,Presidente,NRGB,Large,,292,Bot.650 cc,BOT,Premium,12,0.03504,,,,22.5,Beer,SS,SPA0,,,928206
+7982,SQUIRT PET 355 ML x 12,CSD,NABs,Squirt,NRBPet,Large,,355,Pet 355 cc,PET,Claras,12,0.0426,0,Schweppes,,2.33323019210603,NABs,SS,SPA1,ZZS1,Squirt,928210
+8097,Presidente Lata 355ml x 24,Beer,Beer Premium,Presidente,Can,Small,,355,Lata 12 oz355cc,LAT,Premium,24,0.0852,,,,22.5,Beer,SS,SPA0,,,928208
+8098,Atlas Bot 330ml x 24No Promo,Beer,Beer Core,Atlas,RGB S,Small,,330,Bot. 330cc,BOT,Classic,24,0.0792,,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928204
+8099,Atlas Golden Light Bot 285mlx24 NoPromo,Beer,Beer Core,Atlas Golden Light,RGB S,Small,,285,Bot 285cc,BOT,ETD,24,0.0684,Atlas Golden Light 245 ml,,,15.3,Beer,SS,SPA0,5DL2,Atlas Golden Light,928204
+8100,Balboa Bot 330ml x 24 No Promo,Beer,Beer Core,Balboa,RGB S,Small,24 Pack,330,Bot. 330cc,BOT,Classic,24,0.0792,,,,28.6,Beer,SS,SPA0,5EB1,Balboa,928204
+8101,Balboa Ice Bot 330ml x 24 NoPromo,Beer,Beer Core,Balboa Ice,RGB S,Small,,330,Bot. 330cc,BOT,ETD,24,0.0792,,,,18,Beer,SS,SPA0,5EB2,Balboa Ice,928204
+8102,Atlas Lata SW6 355ml No Promo,Beer,Beer Core,Atlas,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928208
+8103,Atlas Golden Light Lata 355ml No Promo,Beer,Beer Core,Atlas Golden Light,Can,Small,24 Pack,355,Lata 12 oz355cc,LAT,ETD,24,0.0852,,,,15.3,Beer,SS,SPA0,5DL2,Atlas Golden Light,928208
+8104,Balboa Lata SW6 355mlNo Promo,Beer,Beer Core,Balboa,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,,,,19.8,Beer,SS,SPA0,5EB1,Balboa,928208
+8105,Balboa Ice Sw6 Lat 355ml NoPromo,Beer,Beer Core,Balboa Ice,Can,Small,,355,Lata 12 oz355cc,LAT,ETD,24,0.0852,,,,18,Beer,SS,SPA0,5EB2,Balboa Ice,928208
+818181,BALBOA LATA 355ML,Beer,Beer Core,Balboa,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,,,,19.8,Beer,SS,SPA0,5EB1,Balboa,928208
+8254,12 PACK LATA BALBOA ICE,Beer,Beer Core,Balboa Ice,Can,Small,,355,Lata 12 oz355cc,LAT,ETD,12,0.0426,Balboa ICE LATA,,,18,Beer,SS,SPA0,5EB2,Balboa Ice,928208
+8255,ATLAS GOLDEN LIGHT LATA 355ML X 12,Beer,Beer Core,Atlas Golden Light,Can,Small,,355,Lata 12 oz355cc,LAT,ETD,12,0.0426,Atlas Golden Light LATA,,,15.3,Beer,SS,SPA0,5DL2,Atlas Golden Light,928208
+8288,CORONA LATA 355ML SW6 X 24,Beer,Beer Premium,Corona Extra,Can,Small,6 Pack,355,Lata 12 oz355cc,LAT,Premium,24,0.0852,,,,29.25,Beer,SS,SPA0,02B1,Corona Extra,928208
+8289,CORONA NRB 355ML SW6 X 24,Beer,Beer Premium,Corona Extra,NRGB,Small,6 Pack,355,Bot. 355 cc,BOT,Premium,24,0.0852,,,,29.25,Beer,SS,SPA0,02B1,Corona Extra,928206
+8290,CORONA NRB 207 SW6 X 24,Beer,Beer Premium,Coronita,NRGB,Small,6 Pack,207,Bot. 207 cc,BOT,Premium,24,0.04968,8.9466789999999996,,,20.25,Beer,SS,SPA0,02B1,Corona Extra,928206
+8291,CORONA NRB 355ML SW12 X 24,Beer,Beer Premium,Corona Extra,NRGB,Small,24 Pack,355,Bot. 355 cc,BOT,Premium,24,0.0852,,,,20.25,Beer,SS,SPA0,02B1,Corona Extra,928206
+8292,CORONA NRB 207 SW12 X 24,Beer,Beer Premium,Corona Extra,NRGB,Small,,355,Bot. 355 cc,BOT,Premium,24,0.0852,,,,20.25,Beer,SS,SPA0,02B1,Corona Extra,928206
+8325,CORONA NR 355ML SW6 X 24 BASE,Beer,Beer Premium,Corona Extra,NRGB,Small,,355,Bot. 355 cc,BOT,Premium,24,0.0852,,,,20.25,Beer,SS,SPA0,02B1,Corona Extra,928206
+8331,H2OH PET 1.5X6 NARANCHELO,CSD,NABs,H2oh,NRBPet,Large,,1500,Pet 1500cc,PET,H2oh,6,0.09,,Pepsi,Naranchelo,2.73571342849587,NABs,MS,SPA1,,,928210
+8364,H2OH PET 600X12 NARANCHELO,CSD,NABs,H2oh,NRBPet,Small,,600,Pet 600cc,PET,H2oh,12,0.072,,Pepsi,Naranchelo,3.10072338849587,NABs,SS,SPA1,,,928210
+8365,H2OH PET 1.5X6 CITRUS,CSD,NABs,H2oh,NRBPet,Large,,1500,Pet 1500cc,PET,H2oh,6,0.09,,Pepsi,Citrus,2.73571342849587,NABs,MS,SPA1,,,928210
+8366,H2OH PET 600x12 CITRUS,CSD,NABs,H2oh,NRBPet,Small,,600,Pet 600cc,PET,H2oh,12,0.072,,Pepsi,Citrus,3.10072338849587,NABs,SS,SPA1,,,928210
+8726,MALTA VIGOR SW6 200ML X 24 PROMO,Malt,NABs,Malta Vigor,NRBPet,Small,,200,Pet 200cc,PET,Malta,24,0.048,,,,0,NABs,SS,SPA2,9UX1,"Malta Vigor ",928210
+8733,BALBOA NIM LATA 355ML X 24,Beer,Beer Core,Balboa,Can,Small,6 Pack,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,,,,28.6,Beer,SS,SPA0,5EB1,Balboa,928208
+8734,BALBOA NIM BOTELLA 330ML X 24,Beer,Beer Core,Balboa,RGB S,Small,24 Pack,330,Bot. 330cc,BOT,Classic,24,0.0792,,,,28.6,Beer,SS,SPA0,5EB1,Balboa,928204
+8735,BALBOA ICE KEG 50LTS X1,Beer,Beer Core,Balboa Ice,Keg,Large,1 Pack,50000,Barril 50 L.,KEG,ETD,1,0.5,,,,26,Beer,MS,SPA0,5EB2,Balboa Ice,928202
+8781,BALBOA ICE LATA 355ML SW24 AU,Beer,Beer Core,Balboa Ice,Can,Small,,355,Lata 12 oz355cc,LAT,ETD,24,0.0852,,,,18,Beer,SS,SPA0,5EB2,Balboa Ice,928208
+8783,BALBOA ICE LATA SW 6 355ML X 24  AU,Beer,Beer Core,Balboa Ice,Can,Small,,355,Lata 12 oz355cc,LAT,ETD,24,0.0852,,,,18,Beer,SS,SPA0,5EB2,Balboa Ice,928208
+8784,BALBOA ICE LATA 355ML SW12 X 24 AU,Beer,Beer Core,Balboa Ice,Can,Small,,355,Lata 12 oz355cc,LAT,ETD,24,0.0852,,,,18,Beer,SS,SPA0,5EB2,Balboa Ice,928208
+8793,BUDWEISER NRB 355ML X 24,Beer,Beer Premium,Budweiser,NRGB,Small,24 Pack,355,Bot. 355 cc,BOT,Premium,24,0.0852,,,,26,Beer,SS,SPA0,03B1,Budweiser - Mother,928206
+8794,BUDWEISER LATA 355ML X 24,Beer,Beer Premium,Budweiser,Can,Small,6 Pack,355,Lata 12 oz355cc,LAT,Premium,24,0.0852,,,,18,Beer,SS,SPA0,03B1,Budweiser - Mother,928208
+8795,BUDWEISER RB 300ML X 24,Beer,Beer Premium,Budweiser,RGB S,Small,,330,Bot. 330cc,BOT,Premium,24,0.0792,,,,18,Beer,SS,SPA0,03B1,Budweiser - Mother,928204
+8796,BUDWEISER WC ALUM BOT 473ML X 24,Beer,Beer Premium,Budweiser,Can,Small,24 Pack,473,Bot.Alum. 473cc,LAT,Premium,24,0.11352,,,,32.5,Beer,SS,SPA0,03B1,Budweiser - Mother,928208
+8817,BALBOA ICE LATA MUNDIAL SW 6 355ML X 24,Beer,Beer Core,Balboa Ice,Can,Small,,355,Lata 12 oz355cc,LAT,ETD,24,0.0852,,,,18,Beer,SS,SPA0,5EB2,Balboa Ice,928208
+8861,DUO PACK 2L GINGER ALE,CSD,NABs,Canada Dry,NRBPet,Large,,2000,Pet 2000 cc,PET,Duo,6,0.12,,Schweppes,,3.572463930000001,NABs,MS,SPA1,ZZS1,Canada Dry,928210
+8862,DUO PACK 2L CDGA CRUSH,CSD,NABs,Canada Dry,NRBPet,Large,,2000,Pet 2000 cc,PET,Duo,6,0.12,,Schweppes,,19.8,NABs,MS,SPA1,ZZS1,Canada Dry,928210
+8863,DUO PACK 2L CDGA PEPSI,CSD,NABs,Canada Dry,NRBPet,Large,,2000,Pet 2000 cc,PET,Duo,6,0.12,,Schweppes,,2.66602396754669,NABs,MS,SPA1,ZZS1,Canada Dry,928210
+8959,PEPSI BLACK PET 600ML X 12 R,CSD,NABs,Pepsi Black,NRBPet,Small,,600,Pet 600cc,PET,Black,12,0.072,0,Pepsi,Black,2.26956711849587,NABs,SS,SPA1,Z0S2,Pepsi Reduced Sugar,928210
+8960,PEPSI BLACK PET 1.5LTS X 6 R,CSD,NABs,Pepsi Black,NRBPet,Large,,1500,Pet 1500cc,PET,Black,6,0.09,,Pepsi,Black,1.89979985796033,NABs,MS,SPA1,Z0S2,Pepsi Reduced Sugar,928210
+8975,BALBOA ICE LATA 355ML SW12 X 12 AU,Beer,Beer Core,Balboa Ice,Can,Small,,355,Lata 12 oz355cc,LAT,ETD,12,0.0426,,,,18,Beer,SS,SPA0,5EB2,Balboa Ice,928208
+9026,PEPSI BLACK PET 355ML X 12,CSD,NABs,Pepsi Black,NRBPet,Small,,355,Pet 355 cc,PET,Black,12,0.0426,,Pepsi,Black,2.8334,NABs,SS,SPA1,Z0S2,Pepsi Reduced Sugar,928210
+9027,SQUIRT PET 2LTS X 6 PROMO,CSD,NABs,Squirt,NRBPet,Large,,2000,Pet 2000 cc,PET,Claras,6,0.12,0,Schweppes,,3.0409418545112845,NABs,MS,SPA1,ZZS1,Squirt,928210
+9028,PEPSI PET 2LTS X 6 PROMO,CSD,NABs,Pepsi,NRBPet,Large,,2000,Pet 2000 cc,PET,Cola,6,0.12,,Pepsi,Regular,2.66399744630137,NABs,MS,SPA1,Z0S1,"Pepsi Regular ",928210
+9029,ORANGE CRUSH PET 2LTS X 6 PROMO,CSD,NABs,Orange Crush,NRBPet,Large,,2000,Pet 2000 cc,PET,Sabores,6,0.12,,Schweppes,,2.78408049398295,NABs,MS,SPA1,ZZS1,Orange Crush,928210
+9030,GINGER ALE PET 2LTS X 6 PROMO,CSD,NABs,Canada Dry,NRBPet,Large,,2000,Pet 2000 cc,PET,Claras,6,0.12,,Schweppes,,2.66602396754669,NABs,MS,SPA1,ZZS1,Canada Dry,928210
+9088,12 PACK CORONITA NRB 207 OZ,Beer,Beer Premium,Coronita,NRGB,Small,,207,Bot. 207 cc,BOT,Premium,12,0.02484,,,,20.25,Beer,SS,SPA0,02B1,Corona Extra,928206
+9120,PEPSI LIGHT LATA 355ML IMPORT X 24,CSD,NABs,Pepsi,Can,Small,,355,Lata 12 oz355cc,LAT,Cola,24,0.0852,,Pepsi,Light,6.335609,NABs,SS,SPA1,Z0S1,"Pepsi Regular ",928208
+9176,18 PACK CORONA NRB 355ML HAMACA,Beer,Beer Premium,Corona Extra,NRGB,Small,,355,Bot. 355 cc,BOT,Premium,18,0.0639,,,,20.25,Beer,SS,SPA0,02B1,Corona Extra,928206
+9177,18 PACK CORONA NRB 355MLTOALLA,Beer,Beer Premium,Corona Extra,NRGB,Small,,355,Bot. 355 cc,BOT,Premium,18,0.0639,,,,20.25,Beer,SS,SPA0,02B1,Corona Extra,928206
+9186,H2OH PET 355X12 CITRUS,CSD,NABs,H2oh,NRBPet,Small,,355,Pet 355 cc,PET,H2oh,12,0.0426,,Pepsi,Citrus,3.41282146849587,NABs,SS,SPA1,,,928210
+9187,H2OH PET 355X12 NARANCHELO,CSD,NABs,H2oh,NRBPet,Small,,355,Pet 355 cc,PET,H2oh,12,0.0426,,Pepsi,Naranchelo,3.41282146849587,NABs,SS,SPA1,,,928210
+919191,BALBOA 330ML RB,Beer,Beer Core,Balboa,RGB S,Small,,330,Bot. 330cc,BOT,Classic,24,0.0792,,,,19.8,Beer,SS,SPA0,5EB1,Balboa,928204
+9252,ATLAS NOV LATA SW6 355ML X 24,Beer,Beer Core,Atlas,Can,Small,,355,Lata 12 oz355cc,LAT,Classic,24,0.0852,,,,16.65,Beer,SS,SPA0,5DB1,Atlas,928208
+9272,DUO PACK 1.5L PEPSI BLACK GINGER ALE PET,CSD,NABs,Pepsi Black,NRBPet,Large,,1500,Pet 1500cc,PET,Duo-Black,6,0.09,,Pepsi,Black,1.89979985796033,NABs,MS,SPA1,Z0S2,Pepsi Reduced Sugar,928210
+9286,ORANGE CRUSH PET 1LT X 12 RMETRO,CSD,NABs,Orange Crush,NRBPet,Large,,1000,Pet 1000cc,PET,Sabores,12,0.12,,Schweppes,,3.01361304094354,NABs,MS,SPA1,ZZS1,Orange Crush,928210
+9287,SQUIRT PET 1LT X 12 RMETRO,CSD,NABs,Squirt,NRBPet,Large,,1000,Pet 1000cc,PET,Claras,12,0.12,0,Schweppes,,3.739846626396613,NABs,MS,SPA1,ZZS1,Squirt,928210
+9288,MIRINDA MANZANA 1LT X 12METRO,CSD,NABs,Mirinda,NRBPet,Large,,1000,Pet 1000cc,PET,Sabores,12,0.12,,Pepsi,Manzana,2.80627916753078,NABs,MS,SPA1,9VS1,Mirinda,928210
+9289,MIRINDA FRESA XTREMA PET 1LT X 12 RMETR,CSD,NABs,Mirinda,NRBPet,Large,,1000,Pet 1000cc,PET,Sabores,12,0.12,,Pepsi,Fresa,3.00189957727614,NABs,MS,SPA1,9VS1,Mirinda,928210
+9290,7UP PET 1LT X 12METRO,CSD,NABs,Seven Up,NRBPet,Large,,1000,Pet 1000cc,PET,Claras,12,0.12,,Pepsi,Seven Up,2.88500399039527,NABs,MS,SPA1,Z1S1,7Up,928210
+9291,GINGER ALE PET 1LT X 12 RMETRO,CSD,NABs,Canada Dry,NRBPet,Large,,1000,Pet 1000cc,PET,Claras,12,0.12,,Schweppes,,2.85786290462243,NABs,MS,SPA1,ZZS1,Canada Dry,928210
+9292,PEPSI PET 1LT X 12 RMETRO,CSD,NABs,Pepsi,NRBPet,Large,,1000,Pet 1000cc,PET,Cola,12,0.12,,Pepsi,Regular,2.88005535796033,NABs,MS,SPA1,Z0S1,"Pepsi Regular ",928210
+9582,DUO PACK 1.5L PET AGUA BRISA,Water,NABs,Brisa (PA),NRBPet,Small,,1500,Pet 1500cc,PET,Agua,6,0.09,,,,0,NABs,MS,,,,928210
+9583,BUDWEISER LATA 237ML IMPORT SW12 x 24,Beer,Beer Premium,Budweiser,Can,Small,12 Pack,237,Lata 237cc,LAT,Premium,24,0.05688,,,,32.5,Beer,SS,SPA0,03B1,Budweiser - Mother,928208
+9604,18 PACK CORONA NRB 355ML COOLER,Beer,Beer Premium,Corona Extra,NRGB,Small,,355,Bot. 355 cc,BOT,Premium,18,0.0639,,,,20.25,Beer,SS,SPA0,02B1,Corona Extra,928206
+9605,12 PACK CORONA NRB 355ML COOLER,Beer,Beer Premium,Corona Extra,NRGB,Small,,355,Bot. 355 cc,BOT,Premium,12,0.0426,,,,20.25,Beer,SS,SPA0,02B1,Corona Extra,928206
+9606,PEPSI BLACK PET 2LTS X 6,CSD,NABs,Pepsi Black,NRBPet,Large,,2000,Pet 2000 cc,PET,Black,6,0.12,,Pepsi,Black,1.81807430296804,NABs,MS,SPA1,Z0S2,Pepsi Reduced Sugar,928210
+9607,PEPSI BLACK PET 355ML X 12,CSD,NABs,Pepsi Black,NRBPet,Small,,355,Pet 355 cc,PET,Black,12,0.0426,,Pepsi,Black,3.05400851286206,NABs,SS,SPA1,Z0S2,Pepsi Reduced Sugar,928210
+9669,24 PACK MALTA VIGOR PET 200ML MOCHILA,Malt,NABs,Malta Vigor,NRBPet,Small,,200,Pet 200cc,PET,Malta,24,0.048,,,,0,NABs,SS,SPA2,9UX1,"Malta Vigor ",928210
+9670,12 PACK MALTA VIGOR PET 200ML CARTUCHERA,Malt,NABs,Malta Vigor,NRBPet,Small,,200,Pet 200cc,PET,Malta,12,0.024,,,,0,NABs,SS,SPA2,9UX1,"Malta Vigor ",928210
+9671,10 PACK MALTA VIGOR PET 355ML MOCHILA,Malt,NABs,Malta Vigor,NRBPet,Small,,355,Pet 355 cc,PET,Malta,10,0.0355,,,,0,NABs,SS,SPA2,9UX1,"Malta Vigor ",928210
+23440,CORONA LATA 355ML 12PACK,Beer,Beer Premium,Corona Extra,Can,Small,24 Pack,355,Lata 12 oz355cc,LAT,Premium,24,0.0852,,,,29.25,Beer,SS,SPA0,02B1,Corona Extra,928206
+23343,RED BULL LILAC LATA 250ML SW24,Energizante,Market Place,Red Bull,Can,Small,,250,Lata 250 cc,LAT,Marketplace,24,0.06,,Red Bull,,0,Market Place,SS,"SPA6 ",47S1,Red Bull,928208
+23558,VASOS ATLAS 1X24,Misceláneos,Market Place,Otros,TBD,TBD,0 Pack,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+22528,ACTIVACION BASIC INTERIOR,Misceláneos,Market Place,Otros,Box,Small,1 Pack,10,"Box ",Box,Market Place,1,1e-04,,Market Place,,0,Market Place,SS,,,,
+22529,ACTIVACION PREMIUM METRO,Misceláneos,Market Place,Otros,Box,Small,1 Pack,10,"Box ",Box,Market Place,1,1e-04,,Market Place,,0,Market Place,SS,,,,
+22530,ACTIVACION PREMIUM INTERIOR,Misceláneos,Market Place,Otros,Box,Small,1 Pack,10,"Box ",Box,Market Place,1,1e-04,,Market Place,,0,Market Place,SS,,,,
+22531,ACTIVACION BLACK METRO,Misceláneos,Market Place,Otros,Box,Small,1 Pack,10,"Box ",Box,Market Place,1,1e-04,,Market Place,,0,Market Place,SS,,,,
+22532,ACTIVACION BLACK INTERIOR,Misceláneos,Market Place,Otros,Box,Small,1 Pack,10,"Box ",Box,Market Place,1,1e-04,,Market Place,,0,Market Place,SS,,,,
+22533,ACTIVACION MAX,Misceláneos,Market Place,Otros,Box,Small,1 Pack,10,"Box ",Box,Market Place,1,1e-04,,Market Place,,0,Market Place,SS,,,,
+23560,ARREGLO FESTIVAL DE LA LUNA,Misceláneos,Market Place,Otros,TBD,TBD,1 Pack,1,TBD,Box,Market Place,1,1e-05,,Market Place,,0,Market Place,SS,,,,
+23781,RON ABUELO AÑEJO BOT 200ML X 1,Licores,Market Place,Ron Abuelo,NRGB,Large,1 Pack,200,Bot. 750 cc,BOT,Market Place,1,0.002,,Market Place,,0,Market Place,SS,,,,928206
+22527,ACTIVACION BASIC METRO,Misceláneos,Market Place,Otros,Box,Small,1 Pack,10,"Box ",Box,Market Place,1,1e-04,,Market Place,,0,Market Place,SS,,,,
+23824,SUEROX MORA AZUL 630ML X 12,Bebidas sin Alcohol,Market Place,Suerox,PET,Large,12 Pack,630,Bot. 630 cc,PET,Marketplace,12,0.0756,,Suerox,,0,Market Place,MS,,,,
+23825,SUEROX MANZANA 630ML X 12,Bebidas sin Alcohol,Market Place,Suerox,PET,Large,12 Pack,630,Bot. 630 cc,PET,Marketplace,12,0.0756,,Suerox,,0,Market Place,MS,,,,
+23826,SUEROX FRESAKIWI 630ML X 12,Bebidas sin Alcohol,Market Place,Suerox,PET,Large,12 Pack,630,Bot. 630 cc,PET,Marketplace,12,0.0756,,Suerox,,0,Market Place,MS,,,,
+23827,SUEROX NARANJA MANDARINA 630ML X 12,Bebidas sin Alcohol,Market Place,Suerox,PET,Large,12 Pack,630,Bot. 630 cc,PET,Marketplace,12,0.0756,,Suerox,,0,Market Place,MS,,,,
+23828,SUEROX UVA 630ML X 12,Bebidas sin Alcohol,Market Place,Suerox,PET,Large,12 Pack,630,Bot. 630 cc,PET,Marketplace,12,0.0756,,Suerox,,0,Market Place,MS,,,,
+23829,SUEROX FRUTOS ROJOS TROP 630ML X 12,Bebidas sin Alcohol,Market Place,Suerox,PET,Large,12 Pack,630,Bot. 630 cc,PET,Marketplace,12,0.0756,,Suerox,,0,Market Place,MS,,,,
+23830,SUEROX COCO 630ML X 12,Bebidas sin Alcohol,Market Place,Suerox,PET,Large,12 Pack,630,Bot. 630 cc,PET,Marketplace,12,0.0756,,Suerox,,0,Market Place,MS,,,,
