@@ -1,2 +1,31 @@
-git log --oneline -6 origin/main
-git grep -n "culture" origin/main -- "*pbi_pa_finance_topline.SemanticModel/definition/model.tmdl"
+Thanks, that confirms it: the revert is in main and the old model is back. A normal merge of our branch would do nothing now, so the way to bring the change back is to undo their revert on a new branch and add the language fix on top.
+
+1. New branch from the current main, and undo the revert
+
+cd "C:\MAZ_wt_finance_topline"
+git switch -c pbi/finance-topline-v2 origin/main
+git revert --no-edit 693a3f37
+
+2. Apply the language fix (es-PA to es-ES)
+
+$f = (Get-ChildItem "BrewDat Prod MAZ Panama\Finanzas\Modelos Sem*\pbi_pa_finance_topline.SemanticModel\definition\model.tmdl").FullName
+(Get-Content $f -Raw) -creplace '(?m)^\tculture: es-PA', "`tculture: es-ES" | Set-Content $f -NoNewline -Encoding ascii
+git diff
+
+git diff must show exactly one changed line: culture: es-PA replaced by culture: es-ES.
+
+3. Check the result against what the team already approved
+
+git add -A "BrewDat Prod MAZ Panama/Finanzas"
+git diff --cached --stat pbi/finance-topline -- "*opline*"
+
+This compares the new branch with the approved one. It should list only model.tmdl with one line changed. If it lists anything else, stop and paste it.
+
+4. Commit, push, PR
+
+git commit -m "pbi_pa_finance_topline: cultura es-ES igual al modelo existente (corrige error Language mismatch)"
+git push -u origin pbi/finance-topline-v2
+
+Open the PR from pbi/finance-topline-v2 to main. It will contain two commits: the undo of the revert and the one-line fix. Tell the team it is the same change they approved in PR 100843 plus that single line.
+
+If git revert stops with a conflict message, don't resolve it; run git revert --abort and paste what it said.
