@@ -1,12 +1,21 @@
-Thanks, that confirms it: the revert is in main and the old model is back. A normal merge of our branch would do nothing now, so the way to bring the change back is to undo their revert on a new branch and add the language fix on top.
+Something on the machine still holds that file (often a leftover Power BI Desktop background process that doesn't show a window, or antivirus/indexing). Rather than hunt for it, the quickest way is to leave that folder alone and do the fix in a fresh folder.
 
-1. New branch from the current main, and undo the revert
+1. In the waiting terminal, type n and Enter. It will print an error and return to the prompt. That's fine; we won't use this folder any more.
 
-cd "C:\MAZ_wt_finance_topline"
-git switch -c pbi/finance-topline-v2 origin/main
+2. Create a fresh worktree in a new folder, on a new branch from the current main:
+
+cd "C:\MAZ_Command Center PA"
+git worktree add "C:\MAZ_wt_finance_topline_fix" -b pbi/finance-topline-fix origin/main
+cd "C:\MAZ_wt_finance_topline_fix"
+git status
+
+git status should say On branch pbi/finance-topline-fix and nothing to commit, working tree clean.
+
+3. Undo the team's revert:
+
 git revert --no-edit 693a3f37
 
-2. Apply the language fix (es-PA to es-ES)
+4. Apply the language fix:
 
 $f = (Get-ChildItem "BrewDat Prod MAZ Panama\Finanzas\Modelos Sem*\pbi_pa_finance_topline.SemanticModel\definition\model.tmdl").FullName
 (Get-Content $f -Raw) -creplace '(?m)^\tculture: es-PA', "`tculture: es-ES" | Set-Content $f -NoNewline -Encoding ascii
@@ -14,18 +23,18 @@ git diff
 
 git diff must show exactly one changed line: culture: es-PA replaced by culture: es-ES.
 
-3. Check the result against what the team already approved
+5. Compare with what the team approved:
 
 git add -A "BrewDat Prod MAZ Panama/Finanzas"
 git diff --cached --stat pbi/finance-topline -- "*opline*"
 
-This compares the new branch with the approved one. It should list only model.tmdl with one line changed. If it lists anything else, stop and paste it.
+It should list only model.tmdl with one line changed. If it lists anything else, stop and paste it.
 
-4. Commit, push, PR
+6. Commit, push, PR:
 
 git commit -m "pbi_pa_finance_topline: cultura es-ES igual al modelo existente (corrige error Language mismatch)"
-git push -u origin pbi/finance-topline-v2
+git push -u origin pbi/finance-topline-fix
 
-Open the PR from pbi/finance-topline-v2 to main. It will contain two commits: the undo of the revert and the one-line fix. Tell the team it is the same change they approved in PR 100843 plus that single line.
+Open the PR from pbi/finance-topline-fix to main.
 
-If git revert stops with a conflict message, don't resolve it; run git revert --abort and paste what it said.
+Don't open the report in Power BI Desktop from the new folder until the push is done, so nothing locks the files again. The old folder C:\MAZ_wt_finance_topline can stay as it is; we can clean it up later once whatever is holding the file lets go.
