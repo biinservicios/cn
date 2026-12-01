@@ -1,3 +1,12 @@
-DELETE TOP (1)
-FROM WarehousePanama.dbo.Cuentas_PA_Nuevas_2
-WHERE Cuenta = 'S624100ZT0';
+SELECT [Material],
+       SUM([Sales Volume (HL) - BIL]) AS hl_reportado,
+       SUM([HL_Trade])                AS hl_trade,
+       SUM([HL_BTL_TOTAL])            AS hl_btl,
+       SUM([HL_Rewards])              AS hl_rewards,
+       SUM([GSI])                     AS gsi,
+       SUM([gsi_btl])                 AS gsi_btl,
+       SUM([excise])                  AS excise
+FROM WarehousePanama.dbo.[2018_Mes_D_Fact2_REG]
+WHERE [Calendar Day] >= '2026-11-01' AND [Calendar Day] < '2026-12-01'
+GROUP BY [Material]
+ORDER BY [Material];
