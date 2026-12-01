@@ -1,212 +1,188 @@
->> git status
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Modelos Semánticos/pbi_pa_finance_topline.SemanticModel/definition/database.tmdl', LF will be replaced by 
-CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Modelos Semánticos/pbi_pa_finance_topline.SemanticModel/definition/model.tmdl', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition.pbir', LF will be replaced by CRLF the next time Git touches it 
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Modelos Semánticos/pbi_pa_finance_topline.SemanticModel/definition/expressions.tmdl', LF will be replaced 
-by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Modelos Semánticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Actualizado.tmdl', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Modelos Semánticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Medidas.tmdl', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Modelos Semánticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Topline.tmdl', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/page.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/0b6e1952c6012db94212/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/3719b116511d9bef82c2/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/3b592b81f460e056e4c6/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/7931f0a60fd379126d64/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/a96796a4902f1d57418a/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/ac231179bc36ae42dade/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/b23ca1714fb4861b6156/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/be7cd7acf08208a5b4bd/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/c3b722aab83fceb287f3/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/c83f54294cfecc08c9bd/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/deca7d12db750ea99c45/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/page.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/058fa2740dd18472ddc7/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/12065c8cc3481a587ba3/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/126a984626be8bb398cd/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/4642a7af245258ef56ae/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/466c1f37b528d04b679b/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/6d5af0a363540992f280/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/761030449e5e88ceb3fb/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/78a09485dcd622e2a154/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/7912b3080594faedecc6/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/8d18ddc521afc9dc1e93/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/8d53e0dd3a174b67f4da/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/9c5324c37dff8019f42d/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/9c8b1aab9aeb145157b9/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/a1d05d525611d5cb06af/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/acbd3953adb2015f2bce/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/bba2b62ebb14b85f0c16/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/bbb9772fbd1549b12594/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/dae2d65483e0b5d9f0eb/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/dfe1fc00311786d8ef74/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/e54875bdab1a5727d446/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/e8d943e240ae424b216d/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/fb899dbb1ff09d972c92/visual.json', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/pages.json', LF will be replaced by CRLF the next time Git 
-touches it
-warning: in the working copy of 'BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/report.json', LF will be replaced by CRLF the next time Git touches it
-On branch pbi/finance-topline 
+PS C:\MAZ_wt_finance_topline> cd "C:\MAZ_Command Center PA"
+PS C:\MAZ_Command Center PA> git worktree add "C:\MAZ_wt_finance_topline_fix" -b pbi/finance-topline-fix origin/main
+Preparing worktree (new branch 'pbi/finance-topline-fix')
+branch 'pbi/finance-topline-fix' set up to track 'origin/main'.
+Updating files: 100% (20154/20154), done.
+HEAD is now at 641d0ed3 Merged PR 100851: Pivot Ventas: agrega Disc_Total y corrige conexiones a Transformation EDA
+PS C:\MAZ_Command Center PA> cd "C:\MAZ_wt_finance_topline_fix"
+PS C:\MAZ_wt_finance_topline_fix> git status
+On branch pbi/finance-topline-fix
 Your branch is up to date with 'origin/main'.
 
-Changes to be committed:
-  (use "git restore --staged <file>..." to unstage)
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/.pbi/editorSettings.json"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/cultures/es-ES.tmdl"
-        modified:   "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/database.tmdl"
-        new file:   "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/expressions.tmdl"
-        modified:   "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/model.tmdl"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/relationships.tmdl"
-        new file:   "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Actualizado.tmdl"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_Brand_Filter.tmdl"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_MACO_Drivers_Structure.tmdl"    
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_MACOhl_Month_Structure.tmdl"    
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_MACOhl_YTD_Structure.tmdl"      
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_Month_Performance_Structure.tmdl"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_NRhl_Month_Structure.tmdl"      
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_NRhl_Quarterly_Structure.tmdl"  
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_NRhl_YTD_Structure.tmdl"        
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_NTO_Detail_Structure.tmdl"      
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_VIChl_Month_Structure.tmdl"     
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_VIChl_Quarterly_Structure.tmdl" 
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_VIChl_YTD_Structure.tmdl"       
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_VLChl_Month_Structure.tmdl"     
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_VLChl_YTD_Structure.tmdl"       
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_Volume_Chart_Structure.tmdl"    
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_Waterfall_Structure.tmdl"       
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_YTD_Performance_Structure.tmdl" 
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Brand_Mix_Structure.tmdl"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Calendar_Columns.tmdl"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Channel_Mix_Structure.tmdl"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Combined_VIChl_Month_Structure.tmdl" 
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Combined_VIChl_Quarterly_Structure.tmdl"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Combined_VIChl_YTD_Structure.tmdl"   
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Combined_VLChl_Month_Structure.tmdl" 
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Combined_VLChl_Quarterly_Structure.tmdl"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Combined_VLChl_YTD_Structure.tmdl"   
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Data.tmdl"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/MACO_HL_Waterfall_Structure.tmdl"    
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/MACO_Waterfall_Data_Dynamic.tmdl"    
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/MACO_Waterfall_Stacked.tmdl"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Maco_Overview_Table.tmdl"
-        new file:   "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Medidas.tmdl"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Month_Lookup.tmdl"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Month_Structure.tmdl"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABS_Volume_Chart_Structure.tmdl"    
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABs_MACOhl_Month_Structure.tmdl"    
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABs_MACOhl_YTD_Structure.tmdl"      
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABs_Month_Performance_Structure.tmdl"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABs_NRhl_Month_Structure.tmdl"      
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABs_NRhl_Quarterly_Structure.tmdl"  
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABs_NRhl_YTD_Structure.tmdl"        
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABs_VIChl_Month_Structure.tmdl"     
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABs_VIChl_Quarterly_Structure.tmdl" 
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABs_VIChl_YTD_Structure.tmdl"       
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABs_VLChl_Month_Structure.tmdl"     
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABs_VLChl_Quarterly_Structure.tmdl" 
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABs_VLChl_YTD_Structure.tmdl"       
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABs_Waterfall_Structure.tmdl"       
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABs_YTD_Performance_Structure.tmdl" 
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NRhl_Calendar_Structure.tmdl"        
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NTO_NABS_Waterfall_Data_Dynamic.tmdl"        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NTO_Waterfall_Data_Dynamic.tmdl"     
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Nabs_NTO_Detail_Structure.tmdl"      
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Quarter_Structure.tmdl" 
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Scenario_Structure.tmdl"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Table 2.tmdl"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Table.tmdl"
-        new file:   "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Topline.tmdl"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Topline_Overview_Table.tmdl"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Topline_Overview_Table_2.tmdl"       
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Volume_AC_Formatted.tmdl"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Volume_Calendar_Structure.tmdl"      
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Waterfall_Data_vs_BU.tmdl"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Waterfall_Data_vs_LE.tmdl"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Waterfall_Data_vs_PY.tmdl"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/topline_le_nto.tmdl"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_topline_pa.SemanticModel/.pbi/editorSettings.json"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_topline_pa.SemanticModel/.platform"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_topline_pa.SemanticModel/definition.pbism"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_topline_pa.SemanticModel/definition/cultures/es-ES.tmdl"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_topline_pa.SemanticModel/definition/database.tmdl"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_topline_pa.SemanticModel/definition/model.tmdl"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_topline_pa.SemanticModel/definition/tables/DateTableTemplate_ff7e138e-7006-4bac-8db3-3cfe8863744b.tmdl"
-        deleted:    "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_topline_pa.SemanticModel/definition/tables/topline_pa.tmdl"
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/1-PEPSI19062961751170038.png 
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/2-SQUIRT864101758216709.png
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/3-MALTA_VIGOR7737497042506625.png
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/4-ORANGE_CRUSH8243413001651281.png
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/5-CANADA_DRY47784897092508594.png
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/7Up-Logo-2010-768x432-2016271876464243662.png        
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/BALBOA29837189967199973.png
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/BALBOA40522357430027545.png
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/BALBOA_ICE_v219535710045406074.png
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/BALBOA_ICE_v29621191424904596.png
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/BUDWEISER2980165227823457.png
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/Balboa_dorada25905451149150558.png
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/CORONA2986338407978515.png
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/CORONA6634924280450661.png
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/Custom09092142576263496.json
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/Dashboard_Menu_Main_Updated_v211357798870064939.png  
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/Finance_logo03235375170057686.png
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/Frame_68088750257086563.png
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/ImagenCC7948692174162676.png
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/LOGO_20ATLAS_06159619540351287.png
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/LOGO_20ATLAS_0680569831547865.png
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/LogoCN2969245618696259.png
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/MODELO5409973711576638.png
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/Negra-Modelo-Logo-PNG059106175474367584.png
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/Stella_Artois_current_logo_2018663003783828279.png   
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/becks_logo1282165562288169.png
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/corona_cero_logo6104309938121113.png
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/logos_20atlas_20gloden_1_09572311922864765.png       
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/logos_atlas_gloden_704252343700958783.png
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/michelob_009509224296196794.png
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/mirinda12329885887559311.svg
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/SharedResources/BaseThemes/CY18SU07.json
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/SharedResources/BaseThemes/CY25SU12.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/SharedResources/BuiltInThemes/HighContrast.json
-        modified:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition.pbir
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/page.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/0b6e1952c6012db94212/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/3719b116511d9bef82c2/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/3b592b81f460e056e4c6/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/7931f0a60fd379126d64/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/a96796a4902f1d57418a/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/ac231179bc36ae42dade/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/b23ca1714fb4861b6156/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/be7cd7acf08208a5b4bd/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/c3b722aab83fceb287f3/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/c83f54294cfecc08c9bd/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/deca7d12db750ea99c45/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/page.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/058fa2740dd18472ddc7/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/12065c8cc3481a587ba3/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/126a984626be8bb398cd/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/4642a7af245258ef56ae/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/466c1f37b528d04b679b/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/6d5af0a363540992f280/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/761030449e5e88ceb3fb/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/78a09485dcd622e2a154/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/7912b3080594faedecc6/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/8d18ddc521afc9dc1e93/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/8d53e0dd3a174b67f4da/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/9c5324c37dff8019f42d/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/9c8b1aab9aeb145157b9/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/a1d05d525611d5cb06af/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/acbd3953adb2015f2bce/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/bba2b62ebb14b85f0c16/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/bbb9772fbd1549b12594/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/dae2d65483e0b5d9f0eb/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/dfe1fc00311786d8ef74/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/e54875bdab1a5727d446/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/e8d943e240ae424b216d/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/fb899dbb1ff09d972c92/visual.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/pages.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/report.json
-        new file:   BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/version.json
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/report.json
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline.Report/.platform
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline.Report/StaticResources/SharedResources/BaseThemes/CY21SU11.json
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline.Report/definition.pbir
-        deleted:    BrewDat Prod MAZ Panama/Finanzas/Topline.Report/report.json
-
+nothing to commit, working tree clean
+PS C:\MAZ_wt_finance_topline_fix> git revert --no-edit 693a3f37
+[pbi/finance-topline-fix 39853368] Reapply "Merged PR 100843: Topline Finance: nuevo modelo pbi_pa_finance_topline (historia SharePoint + D... 
+ Date: Tue Dec 1 11:03:07 2026 -0500 
+ 159 files changed, 6513 insertions(+), 117819 deletions(-) 
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/.pbi/editorSettings.json"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/cultures/es-ES.tmdl"
+ create mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/expressions.tmdl"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/relationships.tmdl"
+ create mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Actualizado.tmdl"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_Brand_Filter.tmdl"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_MACO_Drivers_Structure.tmdl"    
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_MACOhl_Month_Structure.tmdl"    
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_MACOhl_YTD_Structure.tmdl"      
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_Month_Performance_Structure.tmdl"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_NRhl_Month_Structure.tmdl"      
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_NRhl_Quarterly_Structure.tmdl"  
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_NRhl_YTD_Structure.tmdl"        
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_NTO_Detail_Structure.tmdl"      
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_VIChl_Month_Structure.tmdl"     
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_VIChl_Quarterly_Structure.tmdl" 
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_VIChl_YTD_Structure.tmdl"       
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_VLChl_Month_Structure.tmdl"     
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_VLChl_YTD_Structure.tmdl"       
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_Volume_Chart_Structure.tmdl"    
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_Waterfall_Structure.tmdl"       
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Beer_YTD_Performance_Structure.tmdl" 
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Brand_Mix_Structure.tmdl"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Calendar_Columns.tmdl"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Channel_Mix_Structure.tmdl"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Combined_VIChl_Month_Structure.tmdl" 
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Combined_VIChl_Quarterly_Structure.tmdl"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Combined_VIChl_YTD_Structure.tmdl"   
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Combined_VLChl_Month_Structure.tmdl" 
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Combined_VLChl_Quarterly_Structure.tmdl"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Combined_VLChl_YTD_Structure.tmdl"   
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Data.tmdl"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/MACO_HL_Waterfall_Structure.tmdl"    
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/MACO_Waterfall_Data_Dynamic.tmdl"    
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/MACO_Waterfall_Stacked.tmdl"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Maco_Overview_Table.tmdl"
+ create mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Medidas.tmdl"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Month_Lookup.tmdl"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Month_Structure.tmdl"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABS_Volume_Chart_Structure.tmdl"    
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABs_MACOhl_Month_Structure.tmdl" 
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABs_MACOhl_YTD_Structure.tmdl"      
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABs_Month_Performance_Structure.tmdl"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABs_NRhl_Month_Structure.tmdl"      
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABs_NRhl_Quarterly_Structure.tmdl"  
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABs_NRhl_YTD_Structure.tmdl"        
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABs_VIChl_Month_Structure.tmdl"     
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABs_VIChl_Quarterly_Structure.tmdl" 
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABs_VIChl_YTD_Structure.tmdl"       
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABs_VLChl_Month_Structure.tmdl"     
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABs_VLChl_Quarterly_Structure.tmdl" 
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABs_VLChl_YTD_Structure.tmdl"       
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABs_Waterfall_Structure.tmdl"       
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NABs_YTD_Performance_Structure.tmdl" 
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NRhl_Calendar_Structure.tmdl"        
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NTO_NABS_Waterfall_Data_Dynamic.tmdl" delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/NTO_Waterfall_Data_Dynamic.tmdl"     
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Nabs_NTO_Detail_Structure.tmdl"      
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Quarter_Structure.tmdl"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Scenario_Structure.tmdl"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Table 2.tmdl"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Table.tmdl"
+ create mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Topline.tmdl"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Topline_Overview_Table.tmdl"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Topline_Overview_Table_2.tmdl"       
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Volume_AC_Formatted.tmdl"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Volume_Calendar_Structure.tmdl"      
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Waterfall_Data_vs_BU.tmdl"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Waterfall_Data_vs_LE.tmdl"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/Waterfall_Data_vs_PY.tmdl"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/tables/topline_le_nto.tmdl"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_topline_pa.SemanticModel/.pbi/editorSettings.json"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_topline_pa.SemanticModel/.platform"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_topline_pa.SemanticModel/definition.pbism"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_topline_pa.SemanticModel/definition/cultures/es-ES.tmdl"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_topline_pa.SemanticModel/definition/database.tmdl"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_topline_pa.SemanticModel/definition/model.tmdl"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_topline_pa.SemanticModel/definition/tables/DateTableTemplate_ff7e138e-7006-4bac-8db3-3cfe8863744b.tmdl"
+ delete mode 100644 "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_topline_pa.SemanticModel/definition/tables/topline_pa.tmdl"
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/1-PEPSI19062961751170038.png
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/2-SQUIRT864101758216709.png
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/3-MALTA_VIGOR7737497042506625.png
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/4-ORANGE_CRUSH8243413001651281.png
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/5-CANADA_DRY47784897092508594.png
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/7Up-Logo-2010-768x432-2016271876464243662.png        
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/BALBOA29837189967199973.png
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/BALBOA40522357430027545.png
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/BALBOA_ICE_v219535710045406074.png
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/BALBOA_ICE_v29621191424904596.png
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/BUDWEISER2980165227823457.png
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/Balboa_dorada25905451149150558.png
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/CORONA2986338407978515.png
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/CORONA6634924280450661.png
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/Custom09092142576263496.json
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/Dashboard_Menu_Main_Updated_v211357798870064939.png  
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/Finance_logo03235375170057686.png
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/Frame_68088750257086563.png
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/ImagenCC7948692174162676.png
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/LOGO_20ATLAS_06159619540351287.png
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/LOGO_20ATLAS_0680569831547865.png
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/LogoCN2969245618696259.png
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/MODELO5409973711576638.png
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/Negra-Modelo-Logo-PNG059106175474367584.png
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/Stella_Artois_current_logo_2018663003783828279.png   
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/becks_logo1282165562288169.png
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/corona_cero_logo6104309938121113.png
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/logos_20atlas_20gloden_1_09572311922864765.png       
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/logos_atlas_gloden_704252343700958783.png
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/michelob_009509224296196794.png
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/RegisteredResources/mirinda12329885887559311.svg
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/SharedResources/BaseThemes/CY18SU07.json
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/SharedResources/BaseThemes/CY25SU12.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/StaticResources/SharedResources/BuiltInThemes/HighContrast.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/page.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/0b6e1952c6012db94212/visual.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/3719b116511d9bef82c2/visual.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/3b592b81f460e056e4c6/visual.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/7931f0a60fd379126d64/visual.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/a96796a4902f1d57418a/visual.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/ac231179bc36ae42dade/visual.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/b23ca1714fb4861b6156/visual.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/be7cd7acf08208a5b4bd/visual.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/c3b722aab83fceb287f3/visual.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/c83f54294cfecc08c9bd/visual.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection156a8c8728abdecd0ebd/visuals/deca7d12db750ea99c45/visual.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/page.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/058fa2740dd18472ddc7/visual.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/12065c8cc3481a587ba3/visual.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/126a984626be8bb398cd/visual.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/4642a7af245258ef56ae/visual.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/466c1f37b528d04b679b/visual.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/6d5af0a363540992f280/visual.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/761030449e5e88ceb3fb/visual.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/78a09485dcd622e2a154/visual.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/7912b3080594faedecc6/visual.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/8d18ddc521afc9dc1e93/visual.json
+on
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/9c8b1aab9aeb145157b9/visual.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/a1d05d525611d5cb06af/visual.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/acbd3953adb2015f2bce/visual.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/bba2b62ebb14b85f0c16/visual.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/bbb9772fbd1549b12594/visual.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/dae2d65483e0b5d9f0eb/visual.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/e54875bdab1a5727d446/visual.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/e8d943e240ae424b216d/visual.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/ReportSection5a8eacd4ab5119541fbc/visuals/fb899dbb1ff09d972c92/visual.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/pages/pages.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/report.json
+ create mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition/version.json
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/report.json
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline.Report/.platform
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline.Report/StaticResources/SharedResources/BaseThemes/CY21SU11.json
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline.Report/definition.pbir
+ delete mode 100644 BrewDat Prod MAZ Panama/Finanzas/Topline.Report/report.json
+PS C:\MAZ_wt_finance_topline_fix> $f = (Get-ChildItem "BrewDat Prod MAZ Panama\Finanzas\Modelos Sem*\pbi_pa_finance_topline.SemanticModel\definition\model.tmdl").FullName  
+PS C:\MAZ_wt_finance_topline_fix> (Get-Content $f -Raw) -creplace '(?m)^\tculture: es-PA', "`tculture: es-ES" | Set-Content $f -NoNewline -Encoding ascii
+PS C:\MAZ_wt_finance_topline_fix> git diff
+diff --git "a/BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/model.tmdl" "b/BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/model.tmdl"
+index 8000d408..ef6d15ed 100644
+--- "a/BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/model.tmdl"
++++ "b/BrewDat Prod MAZ Panama/Finanzas/Modelos Sem\303\241nticos/pbi_pa_finance_topline.SemanticModel/definition/model.tmdl"
+@@ -1,5 +1,5 @@
+ model Model
+-       culture: es-PA
++       culture: es-ES
+        defaultPowerBIDataSourceVersion: powerBI_V3
+        sourceQueryCulture: es-PA
+        dataAccessOptions
+PS C:\MAZ_wt_finance_topline_fix> git add -A "BrewDat Prod MAZ Panama/Finanzas"
+PS C:\MAZ_wt_finance_topline_fix> git diff --cached --stat pbi/finance-topline -- "*opline*"
+ .../pbi_pa_finance_topline.SemanticModel/definition/model.tmdl"         | 2 +- 
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+PS C:\MAZ_wt_finance_topline_fix>  
