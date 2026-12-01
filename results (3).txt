@@ -1,6 +1,3 @@
-SELECT date_since, COUNT(*) AS filas, COUNT(DISTINCT sku) AS skus
-FROM brewdat_uc_delta_maz_prod.slv_maz_masterdata_manual.pa_excise_rules
-WHERE date_since >= '2026-10-01'
-GROUP BY date_since
-ORDER BY date_since;
-
+SELECT *
+FROM brewdat_uc_delta_maz_prod.slv_maz_sales_sap_pr3.copecac_tvfkt
+WHERE fkart = 'ZNO3';
