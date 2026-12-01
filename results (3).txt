@@ -1,51 +1,29 @@
-The repo has exactly what we need, and the model is already inside "Modelos Semánticos", so nothing has to move. I made pbi_pa_finance_topline_v2_repo.zip for this: it has no .platform files, so the existing items keep their identity, and the report already points to the model in "Modelos Semánticos".
+ That error means the model already in the workspace was created in one language and the new definition declares another. Fabric cannot change the language of an existing model. My file declares es-PA; the old model had a cultures/es-ES.tmdl file, so it was most likely es-ES. It is a one-line fix in model.tmdl.
 
-It contains the v2 I sent you. If you changed anything in Power BI Desktop after opening it, tell me before copying.
+1. Confirm the old model's language (read-only):
 
-Step 1. New branch in a worktree
-
-cd "C:\MAZ_Command Center PA"
-git fetch origin
-git worktree add "C:\MAZ_wt_finance_topline" -b pbi/finance-topline origin/main
 cd "C:\MAZ_wt_finance_topline"
+git fetch origin
+git grep -n -i "culture" pbi/finance-topline~1 -- "*pbi_pa_finance_topline.SemanticModel/definition/model.tmdl"
 
-Step 2. Delete the old pair (report "Topline" and model pbi_pa_topline_pa)
+Look at the line that says only culture: xx-XX (not sourceQueryCulture). That is the value we must use.
 
-git rm -r -q "BrewDat Prod MAZ Panama/Finanzas/Topline.Report"
-git rm -r -q "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem*/pbi_pa_topline_pa.SemanticModel"
+2. Fix it on a new branch from the current main. Put the value from step 1 in the first line if it is not es-ES:
 
-Step 3. Empty the two folders we are replacing, keeping only their .platform
+$old = "es-ES"
+git switch -c pbi/finance-topline-culture origin/main
+$f = (Get-ChildItem "BrewDat Prod MAZ Panama\Finanzas\Modelos Sem*\pbi_pa_finance_topline.SemanticModel\definition\model.tmdl").FullName
+(Get-Content $f -Raw) -creplace '(?m)^\tculture: es-PA', "`tculture: $old" | Set-Content $f -NoNewline -Encoding ascii
+git diff
 
-Get-ChildItem -Force "BrewDat Prod MAZ Panama\Finanzas\Modelos Sem*\pbi_pa_finance_topline.SemanticModel\*" | Where-Object Name -ne ".platform" | Remove-Item -Recurse -Force
-Get-ChildItem -Force "BrewDat Prod MAZ Panama\Finanzas\Topline &#124; Finance.Report\*" | Where-Object Name -ne ".platform" | Remove-Item -Recurse -Force
-
-Step 4. Copy the new files by hand (in C:\MAZ_wt_finance_topline\BrewDat Prod MAZ Panama\Finanzas\)
-
-From the zip	Copy its contents into
-1_MODELO_copiar_dentro_de_pbi_pa_finance_topline.SemanticModel	Modelos Semánticos\pbi_pa_finance_topline.SemanticModel
-2_REPORTE_copiar_dentro_de_Topline_Finance.Report	Topline &#124; Finance.Report
-
-Copy what is inside each zip folder, not the folder itself. Afterwards each destination should have its original .platform plus the new files (definition, definition.pbism for the model; definition, StaticResources, definition.pbir for the report).
-
-Step 5. Check, commit, push
+git diff must show exactly one changed line: culture: es-PA replaced by culture: es-ES (or the value you found). If it shows that:
 
 git add -A "BrewDat Prod MAZ Panama/Finanzas"
-git status
+git commit -m "pbi_pa_finance_topline: cultura del modelo igual a la del modelo existente (error Language mismatch)"
+git push -u origin pbi/finance-topline-culture
 
-In git status you should see only: deletions under Topline.Report and pbi_pa_topline_pa.SemanticModel, and changes under Topline &#124; Finance.Report and pbi_pa_finance_topline.SemanticModel. The two .platform files of the kept items must not appear at all. If that is what you see:
+Then a small PR to main and sync the workspace again.
 
-git commit -m "Topline Finance: nuevo modelo pbi_pa_finance_topline (historia SharePoint + Databricks desde nov-2026); se elimina Topline / pbi_pa_topline_pa"
-git push -u origin pbi/finance-topline
+This only changes the language label of the model. The queries, numbers and date handling are not affected, because the code sets its own formats explicitly.
 
-Then open the PR to main in Azure DevOps as usual.
-
-Step 6. After the PR is merged, in the workspace
-
-Sync the workspace from Git (update all). "Topline" and pbi_pa_topline_pa disappear; "Topline | Finance" and pbi_pa_finance_topline update in place.
-In the settings of pbi_pa_finance_topline, set the credentials for Databricks and SharePoint, with privacy level Organizational on both.
-Refresh the model and open "Topline | Finance".
-
-Two effects to be aware of
-
-The report "Topline" will stop existing, so anyone with a link or bookmark to it loses it.
-"Topline | Finance" keeps its name and link but shows the two new pages (Topline and Resumen) instead of the old ones.
+If the team prefers not to wait for a second PR, the alternative is to delete the pbi_pa_finance_topline model in the workspace and sync again, which creates it new with es-PA. That works too, but the model gets a new ID and loses its current settings and permissions, so I'd use the PR.
