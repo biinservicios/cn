@@ -1,26 +1,51 @@
-nothing to commit, working tree clean
-PS C:\MAZ_Command Center PA> git -c core.quotepath=false grep -n -i -e 'displayName' -e 'logicalId' -e 'byPath' -e 'path' origin/main -- '*.platform' '*definition.pbir' | findstr /i "topline"
-origin/main:BrewDat Prod MAZ Panama/Command Center/DTC Topline_new.Report/.platform:5:    "displayName": "DTC Topline_new"
-origin/main:BrewDat Prod MAZ Panama/Command Center/DTC Topline_new.Report/.platform:9:    "logicalId": "75d64335-bc30-4f04-9c10-ea0d99926586"
-origin/main:BrewDat Prod MAZ Panama/Command Center/DTC Topline_new.Report/definition.pbir:5:    "byPath": {
-origin/main:BrewDat Prod MAZ Panama/Command Center/DTC Topline_new.Report/definition.pbir:6:      "path": "../pbi_pa_dtc_new.SemanticModel"
-origin/main:BrewDat Prod MAZ Panama/Finanzas/DTC Topline.Report/.platform:5:    "displayName": "DTC Topline"
-origin/main:BrewDat Prod MAZ Panama/Finanzas/DTC Topline.Report/.platform:9:    "logicalId": "6a56c2f3-4076-ac23-40df-5ca850327635"
-origin/main:BrewDat Prod MAZ Panama/Finanzas/DTC Topline.Report/definition.pbir:5:    "byPath": {
-origin/main:BrewDat Prod MAZ Panama/Finanzas/DTC Topline.Report/definition.pbir:6:      "path": "../../Command Center/pbi_pa_dtc_new.SemanticModel"
-origin/main:BrewDat Prod MAZ Panama/Finanzas/Modelos Sem??nticos/pbi_pa_finance_topline.SemanticModel/.platform:5:    "displayName": "pbi_pa_finance_topline"
-origin/main:BrewDat Prod MAZ Panama/Finanzas/Modelos Sem??nticos/pbi_pa_finance_topline.SemanticModel/.platform:9:    "logicalId": "782b7f34-3e0e-bde3-451f-410135782c4f"   
-origin/main:BrewDat Prod MAZ Panama/Finanzas/Modelos Sem??nticos/pbi_pa_topline_pa.SemanticModel/.platform:5:    "displayName": "pbi_pa_topline_pa"
-origin/main:BrewDat Prod MAZ Panama/Finanzas/Modelos Sem??nticos/pbi_pa_topline_pa.SemanticModel/.platform:9:    "logicalId": "bd24e123-8de7-89d1-44af-b215a03748d7"        
-origin/main:BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/.platform:5:    "displayName": "Topline | Finance"
-origin/main:BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/.platform:9:    "logicalId": "746d5c43-61ad-8d4e-421a-e9ea0e63479d"
-origin/main:BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition.pbir:5:    "byPath": {
-origin/main:BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition.pbir:6:      "path": "../Modelos Sem??nticos/pbi_pa_finance_topline.SemanticModel"    
-origin/main:BrewDat Prod MAZ Panama/Finanzas/Topline.Report/.platform:5:    "displayName": "Topline"
-origin/main:BrewDat Prod MAZ Panama/Finanzas/Topline.Report/.platform:9:    "logicalId": "90c692ef-4578-8734-4e38-ac5babfa2bf0"
-origin/main:BrewDat Prod MAZ Panama/Finanzas/Topline.Report/definition.pbir:5:    "byPath": {
-origin/main:BrewDat Prod MAZ Panama/Finanzas/Topline.Report/definition.pbir:6:      "path": "../Modelos Sem??nticos/pbi_pa_topline_pa.SemanticModel"
-origin/main:BrewDat Prod MAZ Panama/Legacy/Finanzas/DTC Topline (Legacy).Report/.platform:5:    "displayName": "DTC Topline (Legacy)"
-origin/main:BrewDat Prod MAZ Panama/Legacy/Finanzas/DTC Topline (Legacy).Report/.platform:9:    "logicalId": "9a144686-7af2-4db3-8bb6-55c704b76a5f"
-origin/main:BrewDat Prod MAZ Panama/Legacy/Finanzas/DTC Topline (Legacy).Report/definition.pbir:5:    "byPath": {
-origin/main:BrewDat Prod MAZ Panama/Legacy/Finanzas/DTC Topline (Legacy).Report/definition.pbir:6:      "path": "../../../Finanzas/Modelos Sem??nticos/pbi_pa_dtc.SemanticModel"
+The repo has exactly what we need, and the model is already inside "Modelos Semánticos", so nothing has to move. I made pbi_pa_finance_topline_v2_repo.zip for this: it has no .platform files, so the existing items keep their identity, and the report already points to the model in "Modelos Semánticos".
+
+It contains the v2 I sent you. If you changed anything in Power BI Desktop after opening it, tell me before copying.
+
+Step 1. New branch in a worktree
+
+cd "C:\MAZ_Command Center PA"
+git fetch origin
+git worktree add "C:\MAZ_wt_finance_topline" -b pbi/finance-topline origin/main
+cd "C:\MAZ_wt_finance_topline"
+
+Step 2. Delete the old pair (report "Topline" and model pbi_pa_topline_pa)
+
+git rm -r -q "BrewDat Prod MAZ Panama/Finanzas/Topline.Report"
+git rm -r -q "BrewDat Prod MAZ Panama/Finanzas/Modelos Sem*/pbi_pa_topline_pa.SemanticModel"
+
+Step 3. Empty the two folders we are replacing, keeping only their .platform
+
+Get-ChildItem -Force "BrewDat Prod MAZ Panama\Finanzas\Modelos Sem*\pbi_pa_finance_topline.SemanticModel\*" | Where-Object Name -ne ".platform" | Remove-Item -Recurse -Force
+Get-ChildItem -Force "BrewDat Prod MAZ Panama\Finanzas\Topline &#124; Finance.Report\*" | Where-Object Name -ne ".platform" | Remove-Item -Recurse -Force
+
+Step 4. Copy the new files by hand (in C:\MAZ_wt_finance_topline\BrewDat Prod MAZ Panama\Finanzas\)
+
+From the zip	Copy its contents into
+1_MODELO_copiar_dentro_de_pbi_pa_finance_topline.SemanticModel	Modelos Semánticos\pbi_pa_finance_topline.SemanticModel
+2_REPORTE_copiar_dentro_de_Topline_Finance.Report	Topline &#124; Finance.Report
+
+Copy what is inside each zip folder, not the folder itself. Afterwards each destination should have its original .platform plus the new files (definition, definition.pbism for the model; definition, StaticResources, definition.pbir for the report).
+
+Step 5. Check, commit, push
+
+git add -A "BrewDat Prod MAZ Panama/Finanzas"
+git status
+
+In git status you should see only: deletions under Topline.Report and pbi_pa_topline_pa.SemanticModel, and changes under Topline &#124; Finance.Report and pbi_pa_finance_topline.SemanticModel. The two .platform files of the kept items must not appear at all. If that is what you see:
+
+git commit -m "Topline Finance: nuevo modelo pbi_pa_finance_topline (historia SharePoint + Databricks desde nov-2026); se elimina Topline / pbi_pa_topline_pa"
+git push -u origin pbi/finance-topline
+
+Then open the PR to main in Azure DevOps as usual.
+
+Step 6. After the PR is merged, in the workspace
+
+Sync the workspace from Git (update all). "Topline" and pbi_pa_topline_pa disappear; "Topline | Finance" and pbi_pa_finance_topline update in place.
+In the settings of pbi_pa_finance_topline, set the credentials for Databricks and SharePoint, with privacy level Organizational on both.
+Refresh the model and open "Topline | Finance".
+
+Two effects to be aware of
+
+The report "Topline" will stop existing, so anyone with a link or bookmark to it loses it.
+"Topline | Finance" keeps its name and link but shows the two new pages (Topline and Resumen) instead of the old ones.
