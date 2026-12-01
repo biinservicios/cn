@@ -1,50 +1,6 @@
--- 1. Control totals by month
-SELECT [year], [month], COUNT(*) AS filas, COUNT(DISTINCT [Factura]) AS facturas,
-       SUM(CASE WHEN ISNULL([Desc_Concesiones], 0) <> 0 THEN 1 ELSE 0 END) AS filas_off_invoice,
-       SUM(CASE WHEN ISNULL([NumeroPedido_2], '') <> '' THEN 1 ELSE 0 END) AS filas_ajustes,
-       ROUND(SUM([GSI]), 2) AS gsi, ROUND(SUM([NTO]), 2) AS nto, ROUND(SUM([Excise]), 2) AS excise,
-       ROUND(SUM([Sales Volume (HL) - BIL]), 2) AS hl, ROUND(SUM([HL_BTL_TOTAL]), 2) AS hl_btl,
-       ROUND(SUM([Desc_Trade]), 2) AS desc_trade, ROUND(SUM([Desc_Precio]), 2) AS desc_precio,
-       ROUND(SUM([Desc_Rewards]), 2) AS desc_rewards, ROUND(SUM([Desc_NCr]), 2) AS desc_ncr,
-       ROUND(SUM([Desc_regalias]), 2) AS desc_regalias, ROUND(SUM([Desc_Concesiones]), 2) AS desc_concesiones
-FROM WarehousePanama.dbo.topline_pa
-GROUP BY [year], [month]
-ORDER BY CAST([year] AS int), CAST([month] AS int);
-
--- 2. October 2026 by account: which accounts carry which amounts, and with what sign
-SELECT [Cuenta], COUNT(*) AS filas,
-       ROUND(SUM([GSI]), 2) AS gsi, ROUND(SUM([NTO]), 2) AS nto, ROUND(SUM([Excise]), 2) AS excise,
-       ROUND(SUM([Sales Volume (HL) - BIL]), 2) AS hl, ROUND(SUM([HL_BTL_TOTAL]), 2) AS hl_btl,
-       ROUND(SUM([Desc_Trade]), 2) AS desc_trade, ROUND(SUM([Desc_Precio]), 2) AS desc_precio,
-       ROUND(SUM([Desc_Rewards]), 2) AS desc_rewards, ROUND(SUM([Desc_NCr]), 2) AS desc_ncr,
-       ROUND(SUM([Desc_regalias]), 2) AS desc_regalias, ROUND(SUM([Desc_Concesiones]), 2) AS desc_concesiones
-FROM WarehousePanama.dbo.topline_pa
-WHERE [year] = '2026' AND [month] = '10'
-GROUP BY [Cuenta]
-ORDER BY [Cuenta];
-
--- 3. Examples of the rows that are not invoices
-SELECT TOP 20 * FROM WarehousePanama.dbo.topline_pa WHERE ISNULL([Desc_Concesiones], 0) <> 0 AND [year] = '2026';
-SELECT TOP 20 * FROM WarehousePanama.dbo.topline_pa WHERE ISNULL([NumeroPedido_2], '') <> '';
-
--- 4. One complete invoice that posts to several accounts
-SELECT * FROM WarehousePanama.dbo.topline_pa
-WHERE [Factura] = (SELECT TOP 1 [Factura] FROM WarehousePanama.dbo.topline_pa
-                   WHERE [year] = '2026' AND [month] = '10' AND [ClFac] = 'ZNP1'
-                   GROUP BY [Factura] ORDER BY COUNT(DISTINCT [Cuenta]) DESC, COUNT(*) DESC)
-ORDER BY [Material], [Cuenta];
-
-
-
--- Manual adjustments: columns and content (it's a small table)
-DESCRIBE TABLE brewdat_uc_maz_prod.slv_maz_sales_manual.pa_sales_adjustment_distributors;
-SELECT * FROM brewdat_uc_maz_prod.slv_maz_sales_manual.pa_sales_adjustment_distributors;
-
--- Customers: I need the columns for Ce. (center code, like DC09) and Denominación
-DESCRIBE TABLE brewdat_uc_delta_maz_prod.gld_maz_masterdata_sales.pa_customer;
-
--- Accounting documents for the off-invoice rows: how they're partitioned
-DESCRIBE DETAIL brewdat_uc_delta_maz_prod.slv_maz_finance_sap_pr3.copecac_bseg;
-DESCRIBE DETAIL brewdat_uc_delta_maz_prod.slv_maz_finance_sap_pr3.copecac_bkpf;
-SHOW PARTITIONS brewdat_uc_delta_maz_prod.slv_maz_finance_sap_pr3.copecac_bkpf;
+SELECT date_since, COUNT(*) AS filas, COUNT(DISTINCT sku) AS skus
+FROM brewdat_uc_delta_maz_prod.slv_maz_masterdata_manual.pa_excise_rules
+WHERE date_since >= '2026-10-01'
+GROUP BY date_since
+ORDER BY date_since;
 
