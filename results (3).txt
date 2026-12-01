@@ -1,3 +1,4 @@
-SELECT *
-FROM brewdat_uc_delta_maz_prod.slv_maz_sales_sap_pr3.copecac_tvfkt
-WHERE fkart = 'ZNO3';
+SELECT table_catalog, table_schema, table_name
+FROM system.information_schema.tables
+WHERE lower(table_name) LIKE '%tvfk%'
+ORDER BY 1, 2, 3;
