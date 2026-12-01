@@ -1,4 +1,4 @@
-SELECT table_catalog, table_schema, table_name
-FROM system.information_schema.tables
-WHERE lower(table_name) LIKE '%tvfk%'
-ORDER BY 1, 2, 3;
+cd "C:\MAZ_Command Center PA"
+git fetch origin
+git status
+git -c core.quotepath=false grep -n -i -e "displayName" -e "logicalId" -e "\"path\"" origin/main -- "*.platform" "*definition.pbir" | findstr /i "topline"
