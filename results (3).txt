@@ -1,1 +1,26 @@
-git -c core.quotepath=false grep -n -i -e 'displayName' -e 'logicalId' -e 'byPath' -e 'path' origin/main -- '*.platform' '*definition.pbir' | findstr /i "topline"
+nothing to commit, working tree clean
+PS C:\MAZ_Command Center PA> git -c core.quotepath=false grep -n -i -e 'displayName' -e 'logicalId' -e 'byPath' -e 'path' origin/main -- '*.platform' '*definition.pbir' | findstr /i "topline"
+origin/main:BrewDat Prod MAZ Panama/Command Center/DTC Topline_new.Report/.platform:5:    "displayName": "DTC Topline_new"
+origin/main:BrewDat Prod MAZ Panama/Command Center/DTC Topline_new.Report/.platform:9:    "logicalId": "75d64335-bc30-4f04-9c10-ea0d99926586"
+origin/main:BrewDat Prod MAZ Panama/Command Center/DTC Topline_new.Report/definition.pbir:5:    "byPath": {
+origin/main:BrewDat Prod MAZ Panama/Command Center/DTC Topline_new.Report/definition.pbir:6:      "path": "../pbi_pa_dtc_new.SemanticModel"
+origin/main:BrewDat Prod MAZ Panama/Finanzas/DTC Topline.Report/.platform:5:    "displayName": "DTC Topline"
+origin/main:BrewDat Prod MAZ Panama/Finanzas/DTC Topline.Report/.platform:9:    "logicalId": "6a56c2f3-4076-ac23-40df-5ca850327635"
+origin/main:BrewDat Prod MAZ Panama/Finanzas/DTC Topline.Report/definition.pbir:5:    "byPath": {
+origin/main:BrewDat Prod MAZ Panama/Finanzas/DTC Topline.Report/definition.pbir:6:      "path": "../../Command Center/pbi_pa_dtc_new.SemanticModel"
+origin/main:BrewDat Prod MAZ Panama/Finanzas/Modelos Sem??nticos/pbi_pa_finance_topline.SemanticModel/.platform:5:    "displayName": "pbi_pa_finance_topline"
+origin/main:BrewDat Prod MAZ Panama/Finanzas/Modelos Sem??nticos/pbi_pa_finance_topline.SemanticModel/.platform:9:    "logicalId": "782b7f34-3e0e-bde3-451f-410135782c4f"   
+origin/main:BrewDat Prod MAZ Panama/Finanzas/Modelos Sem??nticos/pbi_pa_topline_pa.SemanticModel/.platform:5:    "displayName": "pbi_pa_topline_pa"
+origin/main:BrewDat Prod MAZ Panama/Finanzas/Modelos Sem??nticos/pbi_pa_topline_pa.SemanticModel/.platform:9:    "logicalId": "bd24e123-8de7-89d1-44af-b215a03748d7"        
+origin/main:BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/.platform:5:    "displayName": "Topline | Finance"
+origin/main:BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/.platform:9:    "logicalId": "746d5c43-61ad-8d4e-421a-e9ea0e63479d"
+origin/main:BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition.pbir:5:    "byPath": {
+origin/main:BrewDat Prod MAZ Panama/Finanzas/Topline &#124; Finance.Report/definition.pbir:6:      "path": "../Modelos Sem??nticos/pbi_pa_finance_topline.SemanticModel"    
+origin/main:BrewDat Prod MAZ Panama/Finanzas/Topline.Report/.platform:5:    "displayName": "Topline"
+origin/main:BrewDat Prod MAZ Panama/Finanzas/Topline.Report/.platform:9:    "logicalId": "90c692ef-4578-8734-4e38-ac5babfa2bf0"
+origin/main:BrewDat Prod MAZ Panama/Finanzas/Topline.Report/definition.pbir:5:    "byPath": {
+origin/main:BrewDat Prod MAZ Panama/Finanzas/Topline.Report/definition.pbir:6:      "path": "../Modelos Sem??nticos/pbi_pa_topline_pa.SemanticModel"
+origin/main:BrewDat Prod MAZ Panama/Legacy/Finanzas/DTC Topline (Legacy).Report/.platform:5:    "displayName": "DTC Topline (Legacy)"
+origin/main:BrewDat Prod MAZ Panama/Legacy/Finanzas/DTC Topline (Legacy).Report/.platform:9:    "logicalId": "9a144686-7af2-4db3-8bb6-55c704b76a5f"
+origin/main:BrewDat Prod MAZ Panama/Legacy/Finanzas/DTC Topline (Legacy).Report/definition.pbir:5:    "byPath": {
+origin/main:BrewDat Prod MAZ Panama/Legacy/Finanzas/DTC Topline (Legacy).Report/definition.pbir:6:      "path": "../../../Finanzas/Modelos Sem??nticos/pbi_pa_dtc.SemanticModel"
