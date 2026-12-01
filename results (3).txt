@@ -1,4 +1,1 @@
-cd "C:\MAZ_Command Center PA"
-git fetch origin
-git status
-git -c core.quotepath=false grep -n -i -e "displayName" -e "logicalId" -e "\"path\"" origin/main -- "*.platform" "*definition.pbir" | findstr /i "topline"
+git -c core.quotepath=false grep -n -i -e 'displayName' -e 'logicalId' -e 'byPath' -e 'path' origin/main -- '*.platform' '*definition.pbir' | findstr /i "topline"
