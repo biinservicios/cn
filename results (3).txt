@@ -1,11 +1,7 @@
-SELECT 'vttk' AS tabla, MIN(__partition_column) AS minimo, MAX(__partition_column) AS maximo
-FROM brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_vttk
-UNION ALL
-SELECT 'likp', MIN(__partition_column), MAX(__partition_column)
-FROM brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_likp
-UNION ALL
-SELECT 'lips', MIN(__partition_column), MAX(__partition_column)
-FROM brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_lips
-UNION ALL
-SELECT 'vbfa', MIN(__partition_column), MAX(__partition_column)
-FROM brewdat_uc_delta_maz_prod.slv_maz_sales_sap_pr3.copecac_vbfa;
+DESCRIBE DETAIL brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_vttk;
+
+DESCRIBE DETAIL brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_likp;
+
+DESCRIBE DETAIL brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_lips;
+
+DESCRIBE DETAIL brewdat_uc_delta_maz_prod.slv_maz_sales_sap_pr3.copecac_vbfa;
