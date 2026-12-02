@@ -1,39 +1,50 @@
-clase_entrega	clase_factura	utilizacion	cuenta	facturas	hl
-ZNO3	ZNO3		null	549	2972.7
-ZNO3	ZNO3	DA	null	856	0.0
-ZNO3	ZNO3	DA	S411505AT0	427	832.9
-ZNO3	ZNO3	DA	S411505ATI	12	7.5
-ZNO3	ZNO3	DA	S411505CT0	1	0.1
-ZNO3	ZNO3	DA	S411505FT0	424	238.9
-ZNO3	ZNO3	DA	S431105BT0	427	832.9
-ZNO3	ZNO3	DA	S431105CT0	12	7.5
-ZNO3	ZNO3	DA	S431105ET0	1	0.1
-ZNO3	ZNO3	DA	S431105FT0	424	238.9
-ZNO3	ZNO3	DA	S5313011TP	432	840.5
-ZNO3	ZNS6		null	14	41.1
-ZNO3	ZNS6	DA	null	16	0.0
-ZNO3	ZNS6	DA	S411505AT0	7	11.4
-ZNO3	ZNS6	DA	S411505ATI	1	0.5
-ZNO3	ZNS6	DA	S411505FT0	9	2.4
-ZNO3	ZNS6	DA	S431105BT0	7	11.4
-ZNO3	ZNS6	DA	S431105CT0	1	0.5
-ZNO3	ZNS6	DA	S431105FT0	9	2.4
-ZNO3	ZNS6	DA	S5313011TP	7	12.0
-ZNO5	ZNO5	R4	null	2213	0.0
-ZNO5	ZNO5	R4	S431109QT0	42	3.8
-ZNO5	ZNO5	R4	S431109ST0	41	0.1
-ZNO5	ZNO5	R4	S431109ZT0	62	0.9
-ZNO5	ZNO5	R4	S431119ET0	603	161.9
-ZNO5	ZNO5	R4	S431119HT0	225	2.0
-ZNO5	ZNO5	R4	S432101AT1	743	115.1
-ZNO5	ZNO5	R4	S432101CT1	321	26.1
-ZNO5	ZNO5	R4	S432101FT1	528	50.3
-ZNO5	ZNS6	R4	null	107	0.0
-ZNO5	ZNS6	R4	S431109QT0	7	0.5
-ZNO5	ZNS6	R4	S431109ST0	3	0.0
-ZNO5	ZNS6	R4	S431109ZT0	1	0.0
-ZNO5	ZNS6	R4	S431119ET0	20	5.6
-ZNO5	ZNS6	R4	S431119HT0	12	0.2
-ZNO5	ZNS6	R4	S432101AT1	45	6.3
-ZNO5	ZNS6	R4	S432101CT1	11	0.7
-ZNO5	ZNS6	R4	S432101FT1	21	2.1
+-- =====================================================================================
+-- Concilia Pedidos - entregas ZNO3 (regalias): que son las lineas de factura sin utilizacion y sin cuenta
+-- Databricks, warehouse de Panama. Solo lectura. Entregas ZNO3 creadas desde el 1-nov-2026.
+-- Objetivo: confirmar que el volumen que Concilia tomaria como pendiente (posiciones 900000-999999 de la entrega)
+--   es el mismo volumen de regalias que luego entra a la venta (lineas de factura con utilizacion DA).
+-- =====================================================================================
+
+-- A. Lineas de FACTURA de esas entregas, por utilizacion y rango de posicion
+WITH d AS (
+    SELECT DISTINCT vbeln
+    FROM brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_likp
+    WHERE erdat >= '2026-11-01' AND TRIM(lfart) = 'ZNO3'
+      AND UPPER(TRIM(COALESCE(op_ind, ''))) NOT IN ('D', 'DELETE')
+),
+p AS (
+    SELECT DISTINCT vbeln, posnr, matnr, volum, TRIM(COALESCE(vkaus, '')) AS util
+    FROM brewdat_uc_delta_maz_prod.slv_maz_sales_sap_pr3.copecac_vbrp
+    WHERE __partition_column >= '20261101' AND erdat >= '2026-11-01'
+      AND vgbel IN (SELECT vbeln FROM d)
+      AND UPPER(TRIM(COALESCE(op_ind, ''))) NOT IN ('D', 'DELETE')
+)
+SELECT 'FACTURA' AS origen, util AS utilizacion,
+       CASE WHEN try_cast(posnr AS INT) BETWEEN 900000 AND 999999 THEN '900000-999999' ELSE 'otras' END AS posiciones,
+       COUNT(*) AS lineas, COUNT(DISTINCT regexp_replace(matnr, '^0+', '')) AS materiales,
+       MIN(regexp_replace(matnr, '^0+', '')) AS material_ejemplo_min, MAX(regexp_replace(matnr, '^0+', '')) AS material_ejemplo_max,
+       ROUND(SUM(volum) / 100000, 1) AS hl
+FROM p
+GROUP BY 2, 3
+ORDER BY 2, 3;
+
+-- B. Lineas de la ENTREGA (lo que usa Concilia para el volumen de transporte), por rango de posicion
+WITH d AS (
+    SELECT DISTINCT vbeln
+    FROM brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_likp
+    WHERE erdat >= '2026-11-01' AND TRIM(lfart) = 'ZNO3'
+      AND UPPER(TRIM(COALESCE(op_ind, ''))) NOT IN ('D', 'DELETE')
+),
+l AS (
+    SELECT DISTINCT vbeln, posnr, matnr, volum
+    FROM brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_lips
+    WHERE erdat >= '2026-11-01' AND vbeln IN (SELECT vbeln FROM d)
+      AND UPPER(TRIM(COALESCE(op_ind, ''))) NOT IN ('D', 'DELETE')
+)
+SELECT 'ENTREGA' AS origen,
+       CASE WHEN try_cast(posnr AS INT) BETWEEN 900000 AND 999999 THEN '900000-999999' ELSE 'otras' END AS posiciones,
+       COUNT(*) AS lineas, COUNT(DISTINCT regexp_replace(matnr, '^0+', '')) AS materiales,
+       ROUND(SUM(volum) / 100000, 1) AS hl
+FROM l
+GROUP BY 2
+ORDER BY 2;
