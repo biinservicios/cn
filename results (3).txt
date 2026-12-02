@@ -1,12 +1,159 @@
-SELECT [Material],
-       SUM([Sales Volume (HL) - BIL]) AS hl_reportado,
-       SUM([HL_Trade])                AS hl_trade,
-       SUM([HL_BTL_TOTAL])            AS hl_btl,
-       SUM([HL_Rewards])              AS hl_rewards,
-       SUM([GSI])                     AS gsi,
-       SUM([gsi_btl])                 AS gsi_btl,
-       SUM([excise])                  AS excise
-FROM WarehousePanama.dbo.[2018_Mes_D_Fact2_REG]
-WHERE [Calendar Day] >= '2026-11-01' AND [Calendar Day] < '2026-12-01'
-GROUP BY [Material]
-ORDER BY [Material];
+-- =====================================================================================
+-- Concilia Pedidos - validacion de transportes pendientes (doble conteo y estatus 2 a 5)
+-- Databricks, warehouse de Panama. Solo lectura.
+-- Usa la MISMA regla de transporte del modelo pbi_pa_comercial_concilia_pedidos (v4):
+--   camiones VTTK clases ZDPA / ZDPC, puestos DC02-DC11, fecha prevista (DPTBG) = dia,
+--   entregas por VBFA, posiciones 900000-999999 de LIPS, HL = volum / 100000.
+-- IMPORTANTE: silver no guarda el historial del estatus. Estas consultas muestran la foto
+--   del momento en que se corren; no reconstruyen la foto de las 11:08 del 1-dic.
+--   Correrlas para HOY y anotar la hora (y la hora del ultimo refresh de Concilia).
+-- Cambiar la fecha en la linea "SELECT DATE'...' AS dia" de cada consulta.
+-- Columnas que no he visto en estas tablas y tomo del documento del equipo:
+--   VBRP.vgbel (entrega de la factura), VBRK.erzet y VBRK.__insert_gmt_ts.
+--   pa_excise_rules.macro_category (Beer). Si alguna falla, avisame cual.
+-- =====================================================================================
+
+-- Q1. Foto del dia por estatus + clase de entrega + si la entrega ya tiene factura en silver.
+--     Es la tabla 4.4 del documento. Lo que cuenta hoy Concilia como pendiente: estatus 1, ZNP1 / ZNO1.
+--     Doble conteo  = filas estatus 1, ZNP1 / ZNO1, con_factura = 'SI'.
+--     Hueco 2 a 5   = filas estatus 2 a 5 con con_factura = 'NO' (no estan en Ventas ni en pendientes).
+WITH p AS ( SELECT DATE'2026-12-02' AS dia ),
+cam AS (
+    SELECT tknum, TRIM(CAST(sttrg AS STRING)) AS sttrg,
+           CASE WHEN CAST(dptbg AS STRING) RLIKE '^[0-9]{8}'
+                THEN try_cast(concat(substr(CAST(dptbg AS STRING), 1, 4), '-', substr(CAST(dptbg AS STRING), 5, 2), '-', substr(CAST(dptbg AS STRING), 7, 2)) AS DATE)
+                ELSE try_cast(replace(substr(CAST(dptbg AS STRING), 1, 10), '.', '-') AS DATE) END AS fecha_prevista
+    FROM brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_vttk
+    WHERE shtyp IN ('ZDPA', 'ZDPC') AND tplst BETWEEN 'DC02' AND 'DC11'
+      AND UPPER(TRIM(COALESCE(op_ind, ''))) NOT IN ('D', 'DELETE')
+),
+camv AS ( SELECT c.* FROM cam c JOIN p ON c.fecha_prevista = p.dia ),
+flujo AS (
+    SELECT DISTINCT vbelv AS entrega, vbeln AS tknum
+    FROM brewdat_uc_delta_maz_prod.slv_maz_sales_sap_pr3.copecac_vbfa
+    WHERE vbtyp_n = '8' AND erdat >= date_sub((SELECT dia FROM p), 60)
+      AND vbeln IN (SELECT tknum FROM camv)
+      AND UPPER(TRIM(COALESCE(op_ind, ''))) NOT IN ('D', 'DELETE')
+),
+lk AS (
+    SELECT vbeln, TRIM(lfart) AS lfart
+    FROM brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_likp
+    WHERE erdat >= date_sub((SELECT dia FROM p), 60) AND vbeln IN (SELECT entrega FROM flujo)
+      AND UPPER(TRIM(COALESCE(op_ind, ''))) NOT IN ('D', 'DELETE')
+),
+lp AS (
+    SELECT vbeln, regexp_replace(matnr, '^0+', '') AS material, volum
+    FROM brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_lips
+    WHERE erdat >= date_sub((SELECT dia FROM p), 60) AND vbeln IN (SELECT entrega FROM flujo)
+      AND try_cast(posnr AS INT) BETWEEN 900000 AND 999999 AND TRIM(COALESCE(matnr, '')) <> ''
+      AND UPPER(TRIM(COALESCE(op_ind, ''))) NOT IN ('D', 'DELETE')
+),
+fac AS (
+    SELECT DISTINCT vgbel AS entrega
+    FROM brewdat_uc_delta_maz_prod.slv_maz_sales_sap_pr3.copecac_vbrp
+    WHERE erdat >= date_sub((SELECT dia FROM p), 10) AND vgbel IN (SELECT entrega FROM flujo)
+      AND UPPER(TRIM(COALESCE(op_ind, ''))) NOT IN ('D', 'DELETE')
+),
+beer AS (
+    SELECT DISTINCT regexp_replace(sku, '^0+', '') AS material
+    FROM brewdat_uc_delta_maz_prod.slv_maz_masterdata_manual.pa_excise_rules
+    WHERE CAST(date_since AS DATE) = CAST(date_trunc('MONTH', (SELECT dia FROM p)) AS DATE) AND macro_category = 'Beer'
+)
+SELECT c.sttrg AS estatus, k.lfart AS clase_entrega,
+       CASE WHEN f.entrega IS NOT NULL THEN 'SI' ELSE 'NO' END AS con_factura,
+       COUNT(DISTINCT x.entrega) AS entregas,
+       ROUND(SUM(l.volum) / 100000, 1) AS hl_total,
+       ROUND(SUM(CASE WHEN b.material IS NOT NULL THEN l.volum ELSE 0 END) / 100000, 1) AS hl_beer,
+       current_timestamp() AS hora_consulta_utc
+FROM flujo x
+JOIN camv c ON c.tknum = x.tknum
+JOIN lk k ON k.vbeln = x.entrega
+JOIN lp l ON l.vbeln = x.entrega
+LEFT JOIN fac f ON f.entrega = x.entrega
+LEFT JOIN beer b ON b.material = l.material
+GROUP BY c.sttrg, k.lfart, CASE WHEN f.entrega IS NOT NULL THEN 'SI' ELSE 'NO' END
+ORDER BY 1, 2, 3;
+
+-- Q2. Detalle del doble conteo: entregas en estatus 1 (ZNP1 / ZNO1) del dia que YA tienen factura,
+--     con la factura, su clase, cuando se creo en SAP y cuando llego a silver.
+WITH p AS ( SELECT DATE'2026-12-02' AS dia ),
+cam AS (
+    SELECT tknum, TRIM(CAST(sttrg AS STRING)) AS sttrg,
+           CASE WHEN CAST(dptbg AS STRING) RLIKE '^[0-9]{8}'
+                THEN try_cast(concat(substr(CAST(dptbg AS STRING), 1, 4), '-', substr(CAST(dptbg AS STRING), 5, 2), '-', substr(CAST(dptbg AS STRING), 7, 2)) AS DATE)
+                ELSE try_cast(replace(substr(CAST(dptbg AS STRING), 1, 10), '.', '-') AS DATE) END AS fecha_prevista
+    FROM brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_vttk
+    WHERE shtyp IN ('ZDPA', 'ZDPC') AND tplst BETWEEN 'DC02' AND 'DC11'
+      AND UPPER(TRIM(COALESCE(op_ind, ''))) NOT IN ('D', 'DELETE')
+),
+camv AS ( SELECT c.* FROM cam c JOIN p ON c.fecha_prevista = p.dia WHERE c.sttrg = '1' ),
+flujo AS (
+    SELECT DISTINCT vbelv AS entrega, vbeln AS tknum
+    FROM brewdat_uc_delta_maz_prod.slv_maz_sales_sap_pr3.copecac_vbfa
+    WHERE vbtyp_n = '8' AND erdat >= date_sub((SELECT dia FROM p), 60)
+      AND vbeln IN (SELECT tknum FROM camv)
+      AND UPPER(TRIM(COALESCE(op_ind, ''))) NOT IN ('D', 'DELETE')
+),
+lk AS (
+    SELECT vbeln, TRIM(lfart) AS lfart
+    FROM brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_likp
+    WHERE erdat >= date_sub((SELECT dia FROM p), 60) AND vbeln IN (SELECT entrega FROM flujo)
+      AND TRIM(lfart) IN ('ZNP1', 'ZNO1')
+      AND UPPER(TRIM(COALESCE(op_ind, ''))) NOT IN ('D', 'DELETE')
+),
+lp AS (
+    SELECT vbeln, SUM(volum) / 100000 AS hl
+    FROM brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_lips
+    WHERE erdat >= date_sub((SELECT dia FROM p), 60) AND vbeln IN (SELECT entrega FROM flujo)
+      AND try_cast(posnr AS INT) BETWEEN 900000 AND 999999 AND TRIM(COALESCE(matnr, '')) <> ''
+      AND UPPER(TRIM(COALESCE(op_ind, ''))) NOT IN ('D', 'DELETE')
+    GROUP BY vbeln
+),
+fac AS (
+    SELECT DISTINCT vgbel AS entrega, vbeln AS factura
+    FROM brewdat_uc_delta_maz_prod.slv_maz_sales_sap_pr3.copecac_vbrp
+    WHERE erdat >= date_sub((SELECT dia FROM p), 10) AND vgbel IN (SELECT entrega FROM flujo)
+      AND UPPER(TRIM(COALESCE(op_ind, ''))) NOT IN ('D', 'DELETE')
+),
+vk AS (
+    SELECT vbeln, fkart, fkdat, erdat, erzet, MIN(__insert_gmt_ts) AS llegada_silver_utc
+    FROM brewdat_uc_delta_maz_prod.slv_maz_sales_sap_pr3.copecac_vbrk
+    WHERE vbeln IN (SELECT factura FROM fac)
+    GROUP BY vbeln, fkart, fkdat, erdat, erzet
+)
+SELECT x.tknum AS transporte, x.entrega, k.lfart AS clase_entrega, ROUND(l.hl, 2) AS hl,
+       f.factura, v.fkart AS clase_factura, v.fkdat AS fecha_factura,
+       v.erdat AS creada_sap_fecha, v.erzet AS creada_sap_hora, v.llegada_silver_utc
+FROM flujo x
+JOIN lk k ON k.vbeln = x.entrega
+JOIN lp l ON l.vbeln = x.entrega
+JOIN fac f ON f.entrega = x.entrega
+LEFT JOIN vk v ON v.vbeln = f.factura
+ORDER BY x.tknum, x.entrega, f.factura;
+
+-- Q3. Estatus que existen en los camiones del dia (el Alteryx oficial cuenta como pendiente el estatus 1 y tambien el 0;
+--     el modelo nuevo solo lee estatus 1 a 7). Sirve para ver si hay camiones en estatus 0 o vacio.
+WITH p AS ( SELECT DATE'2026-12-02' AS dia )
+SELECT TRIM(CAST(sttrg AS STRING)) AS estatus, COUNT(*) AS camiones
+FROM brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_vttk
+WHERE shtyp IN ('ZDPA', 'ZDPC') AND tplst BETWEEN 'DC02' AND 'DC11'
+  AND UPPER(TRIM(COALESCE(op_ind, ''))) NOT IN ('D', 'DELETE')
+  AND CASE WHEN CAST(dptbg AS STRING) RLIKE '^[0-9]{8}'
+           THEN try_cast(concat(substr(CAST(dptbg AS STRING), 1, 4), '-', substr(CAST(dptbg AS STRING), 5, 2), '-', substr(CAST(dptbg AS STRING), 7, 2)) AS DATE)
+           ELSE try_cast(replace(substr(CAST(dptbg AS STRING), 1, 10), '.', '-') AS DATE) END = (SELECT dia FROM p)
+GROUP BY 1 ORDER BY 1;
+
+-- =====================================================================================
+-- Q4. SQL SERVER (no Databricks): la misma foto en la tabla que usa el Alteryx oficial.
+--     Correr a la misma hora que Q1. Regla del workflow: ClEnt ZNP1 / ZNO1; pendiente = G en ('1','0').
+--     Supuestos tomados del workflow (no he visto los datos): InPlanTran es texto tipo 2026.12.02 o 2026-12-02,
+--     y Volumen es texto con comas de miles. Si falla, avisame como vienen esos dos campos.
+-- =====================================================================================
+-- SELECT G AS estatus, ClEnt AS clase_entrega, COUNT(DISTINCT Entrega) AS entregas,
+--        ROUND(SUM(TRY_CAST(REPLACE(LTRIM(RTRIM(Volumen)), ',', '') AS float)) / 100000, 1) AS hl_total,
+--        GETDATE() AS hora_consulta
+-- FROM ( SELECT DISTINCT * FROM WarehousePanama.dbo.Transporte ) t
+-- WHERE REPLACE(REPLACE(InPlanTran, '.', ''), '-', '') = '20261202'
+--   AND LTRIM(RTRIM(Material)) <> '' AND Material <> 'Material'
+-- GROUP BY G, ClEnt
+-- ORDER BY 1, 2;
