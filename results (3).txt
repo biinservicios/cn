@@ -1,63 +1,24 @@
-EVALUATE
-SUMMARIZECOLUMNS(
-    Transportes[estatus_g],
-    Transportes[clase_entrega],
-    Transportes[con_factura],
-    Transportes[es_pendiente],
-    TREATAS( { dt"2026-12-02" }, Transportes[fecha_prevista] ),
-    "Entregas", DISTINCTCOUNT( Transportes[entrega] ),
-    "HL", SUM( Transportes[volume_hl] )
+WITH r AS (
+    SELECT 'likp' AS tabla, __partition_column AS p, MIN(erdat) AS e1, MAX(erdat) AS e2, COUNT(*) AS n
+    FROM brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_likp
+    WHERE __partition_column >= '202611' GROUP BY __partition_column
+    UNION ALL
+    SELECT 'lips', __partition_column, MIN(erdat), MAX(erdat), COUNT(*)
+    FROM brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_lips
+    WHERE __partition_column >= '202611' GROUP BY __partition_column
+    UNION ALL
+    SELECT 'vbfa', __partition_column, MIN(erdat), MAX(erdat), COUNT(*)
+    FROM brewdat_uc_delta_maz_prod.slv_maz_sales_sap_pr3.copecac_vbfa
+    WHERE __partition_column >= '202611' GROUP BY __partition_column
+),
+t AS (
+    SELECT r.*,
+           COUNT(*) OVER (PARTITION BY tabla) AS particiones,
+           ROW_NUMBER() OVER (PARTITION BY tabla ORDER BY p) AS rn_asc,
+           ROW_NUMBER() OVER (PARTITION BY tabla ORDER BY p DESC) AS rn_desc
+    FROM r
 )
-ORDER BY Transportes[estatus_g], Transportes[clase_entrega]
-
-
-
-EVALUATE
-SUMMARIZECOLUMNS(
-    Estatus[sales_document_type_code],
-    Estatus[order_status],
-    TREATAS( { "ZNO3", "ZNO5" }, Estatus[sales_document_type_code] ),
-    "Pedidos", DISTINCTCOUNT( Estatus[sales_document_number] ),
-    "HL", SUM( Estatus[volume_hl] )
-)
-ORDER BY Estatus[sales_document_type_code], Estatus[order_status]
-
-
-
-EVALUATE
-SUMMARIZECOLUMNS(
-    Ventas[invoice_type_code],
-    "HL", SUM( Ventas[hl] )
-)
-ORDER BY [HL] DESC
-
-
-
-EVALUATE
-SUMMARIZECOLUMNS(
-    Estatus[fecha_dsr],
-    Estatus[sales_document_type_code],
-    TREATAS( { dt"2026-11-30", dt"2026-12-01", dt"2026-12-02" }, Estatus[fecha_dsr] ),
-    "HL tomado", SUM( Estatus[hl_tomado] )
-)
-ORDER BY Estatus[fecha_dsr], Estatus[sales_document_type_code]
-
-
-
-SELECT 'likp' AS tabla, __partition_column, MIN(erdat) AS erdat_min, MAX(erdat) AS erdat_max, COUNT(*) AS filas
-FROM brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_likp
-WHERE __partition_column >= '202611'
-GROUP BY __partition_column
-UNION ALL
-SELECT 'lips', __partition_column, MIN(erdat), MAX(erdat), COUNT(*)
-FROM brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_lips
-WHERE __partition_column >= '202611'
-GROUP BY __partition_column
-UNION ALL
-SELECT 'vbfa', __partition_column, MIN(erdat), MAX(erdat), COUNT(*)
-FROM brewdat_uc_delta_maz_prod.slv_maz_sales_sap_pr3.copecac_vbfa
-WHERE __partition_column >= '202611'
-GROUP BY __partition_column
-ORDER BY 1, 2;
-
-
+SELECT tabla, particiones, p AS particion, LENGTH(p) AS largo, e1 AS erdat_min, e2 AS erdat_max, n AS filas
+FROM t
+WHERE rn_asc <= 5 OR rn_desc <= 5
+ORDER BY tabla, p;
