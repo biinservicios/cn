@@ -1,26 +1,11 @@
--- Clase de pedido detras de las entregas ZNO3 (regalias) y ZNO5 (rewards), desde el 1-nov-2026
-WITH d AS (
-    SELECT DISTINCT vbeln, TRIM(lfart) AS lfart
-    FROM brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_likp
-    WHERE erdat >= '2026-11-01' AND TRIM(lfart) IN ('ZNO3', 'ZNO5')
-      AND UPPER(TRIM(COALESCE(op_ind, ''))) NOT IN ('D', 'DELETE')
-),
-p AS (
-    SELECT DISTINCT vgbel, aubel
-    FROM brewdat_uc_delta_maz_prod.slv_maz_sales_sap_pr3.copecac_vbrp
-    WHERE __partition_column >= '20261101' AND erdat >= '2026-11-01'
-      AND vgbel IN (SELECT vbeln FROM d)
-      AND UPPER(TRIM(COALESCE(op_ind, ''))) NOT IN ('D', 'DELETE')
-),
-k AS (
-    SELECT DISTINCT vbeln, TRIM(auart) AS auart, vkorg, vtweg, spart
-    FROM brewdat_uc_delta_maz_prod.slv_maz_sales_sap_pr3.copecac_vbak
-    WHERE __partition_column >= '202609' AND vbeln IN (SELECT aubel FROM p)
-)
-SELECT d.lfart AS clase_entrega, k.auart AS clase_pedido, k.vkorg, k.vtweg, k.spart,
-       COUNT(DISTINCT p.aubel) AS pedidos
-FROM d
-JOIN p ON p.vgbel = d.vbeln
-LEFT JOIN k ON k.vbeln = p.aubel
-GROUP BY d.lfart, k.auart, k.vkorg, k.vtweg, k.spart
-ORDER BY 1, 2;
+SELECT 'vttk' AS tabla, MIN(__partition_column) AS minimo, MAX(__partition_column) AS maximo
+FROM brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_vttk
+UNION ALL
+SELECT 'likp', MIN(__partition_column), MAX(__partition_column)
+FROM brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_likp
+UNION ALL
+SELECT 'lips', MIN(__partition_column), MAX(__partition_column)
+FROM brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_lips
+UNION ALL
+SELECT 'vbfa', MIN(__partition_column), MAX(__partition_column)
+FROM brewdat_uc_delta_maz_prod.slv_maz_sales_sap_pr3.copecac_vbfa;
