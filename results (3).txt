@@ -1,7 +1,15 @@
-DESCRIBE DETAIL brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_vttk;
+format	id	name	description	location	createdAt	lastModified	partitionColumns	clusteringColumns	numFiles	sizeInBytes	properties	minReaderVersion	minWriterVersion	tableFeatures	statistics	clusterByAuto
+delta	4879af17-33db-4dfd-a932-224e3cb6e064	brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_vttk	null	abfss://silver@brewdatmazslvgldp.dfs.core.windows.net/data/maz/logistics/sap_pr3/copecac_vttk	2025-07-09T14:00:29.240+00:00	2026-12-02T18:22:45.000+00:00	[]	[]	54	1478701616	{"delta.deletedFileRetentionDuration":"interval 30 days","delta.logRetentionDuration":"interval 30 days","delta.enableChangeDataFeed":"true"}	1	4	["appendOnly","changeDataFeed","checkConstraints","generatedColumns","invariants"]	{}	false
 
-DESCRIBE DETAIL brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_likp;
 
-DESCRIBE DETAIL brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_lips;
 
-DESCRIBE DETAIL brewdat_uc_delta_maz_prod.slv_maz_sales_sap_pr3.copecac_vbfa;
+format	id	name	description	location	createdAt	lastModified	partitionColumns	clusteringColumns	numFiles	sizeInBytes	properties	minReaderVersion	minWriterVersion	tableFeatures	statistics	clusterByAuto
+delta	38a08f08-7124-4ad0-97d5-26f8231a7b3d	brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_likp	null	abfss://silver@brewdatmazslvgldp.dfs.core.windows.net/data/maz/logistics/sap_pr3/copecac_likp	2024-07-09T00:56:38.949+00:00	2026-12-02T18:29:15.000+00:00	["__partition_column"]	[]	758	98969454757	{"delta.enableChangeDataFeed":"true","delta.deletedFileRetentionDuration":"interval 30 days","delta.logRetentionDuration":"interval 30 days"}	1	4	["appendOnly","changeDataFeed","checkConstraints","generatedColumns","invariants"]	{}	false
+
+
+format	id	name	description	location	createdAt	lastModified	partitionColumns	clusteringColumns	numFiles	sizeInBytes	properties	minReaderVersion	minWriterVersion	tableFeatures	statistics	clusterByAuto
+delta	57fcd589-5232-4a92-bd15-76b9d03da567	brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_lips	null	abfss://silver@brewdatmazslvgldp.dfs.core.windows.net/data/maz/logistics/sap_pr3/copecac_lips	2024-07-05T00:00:39.160+00:00	2026-12-02T17:47:17.000+00:00	["__partition_column"]	[]	59350	418213966616	{"delta.enableChangeDataFeed":"true","delta.deletedFileRetentionDuration":"interval 30 days","delta.logRetentionDuration":"interval 30 days"}	1	4	["appendOnly","changeDataFeed","checkConstraints","generatedColumns","invariants"]	{}	false
+
+
+format	id	name	description	location	createdAt	lastModified	partitionColumns	clusteringColumns	numFiles	sizeInBytes	properties	minReaderVersion	minWriterVersion	tableFeatures	statistics	clusterByAuto
+delta	b23a9461-afa1-472a-ba1c-774bf56abf8a	brewdat_uc_delta_maz_prod.slv_maz_sales_sap_pr3.copecac_vbfa	null	abfss://silver@brewdatmazslvgldp.dfs.core.windows.net/data/maz/sales/sap_pr3/copecac_vbfa	2024-07-10T22:32:51.796+00:00	2026-12-02T16:45:21.000+00:00	["__partition_column"]	[]	101467	652486554077	{"delta.enableChangeDataFeed":"true","delta.deletedFileRetentionDuration":"interval 30 days","delta.logRetentionDuration":"interval 30 days"}	1	4	["appendOnly","changeDataFeed","checkConstraints","generatedColumns","invariants"]	{}	false
