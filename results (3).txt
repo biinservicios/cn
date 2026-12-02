@@ -42,3 +42,22 @@ SUMMARIZECOLUMNS(
 )
 ORDER BY Estatus[fecha_dsr], Estatus[sales_document_type_code]
 
+
+
+SELECT 'likp' AS tabla, __partition_column, MIN(erdat) AS erdat_min, MAX(erdat) AS erdat_max, COUNT(*) AS filas
+FROM brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_likp
+WHERE __partition_column >= '202611'
+GROUP BY __partition_column
+UNION ALL
+SELECT 'lips', __partition_column, MIN(erdat), MAX(erdat), COUNT(*)
+FROM brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_lips
+WHERE __partition_column >= '202611'
+GROUP BY __partition_column
+UNION ALL
+SELECT 'vbfa', __partition_column, MIN(erdat), MAX(erdat), COUNT(*)
+FROM brewdat_uc_delta_maz_prod.slv_maz_sales_sap_pr3.copecac_vbfa
+WHERE __partition_column >= '202611'
+GROUP BY __partition_column
+ORDER BY 1, 2;
+
+
