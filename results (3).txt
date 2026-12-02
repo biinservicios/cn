@@ -1,50 +1,26 @@
--- =====================================================================================
--- Concilia Pedidos - entregas ZNO3 (regalias): que son las lineas de factura sin utilizacion y sin cuenta
--- Databricks, warehouse de Panama. Solo lectura. Entregas ZNO3 creadas desde el 1-nov-2026.
--- Objetivo: confirmar que el volumen que Concilia tomaria como pendiente (posiciones 900000-999999 de la entrega)
---   es el mismo volumen de regalias que luego entra a la venta (lineas de factura con utilizacion DA).
--- =====================================================================================
-
--- A. Lineas de FACTURA de esas entregas, por utilizacion y rango de posicion
+-- Clase de pedido detras de las entregas ZNO3 (regalias) y ZNO5 (rewards), desde el 1-nov-2026
 WITH d AS (
-    SELECT DISTINCT vbeln
+    SELECT DISTINCT vbeln, TRIM(lfart) AS lfart
     FROM brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_likp
-    WHERE erdat >= '2026-11-01' AND TRIM(lfart) = 'ZNO3'
+    WHERE erdat >= '2026-11-01' AND TRIM(lfart) IN ('ZNO3', 'ZNO5')
       AND UPPER(TRIM(COALESCE(op_ind, ''))) NOT IN ('D', 'DELETE')
 ),
 p AS (
-    SELECT DISTINCT vbeln, posnr, matnr, volum, TRIM(COALESCE(vkaus, '')) AS util
+    SELECT DISTINCT vgbel, aubel
     FROM brewdat_uc_delta_maz_prod.slv_maz_sales_sap_pr3.copecac_vbrp
     WHERE __partition_column >= '20261101' AND erdat >= '2026-11-01'
       AND vgbel IN (SELECT vbeln FROM d)
       AND UPPER(TRIM(COALESCE(op_ind, ''))) NOT IN ('D', 'DELETE')
-)
-SELECT 'FACTURA' AS origen, util AS utilizacion,
-       CASE WHEN try_cast(posnr AS INT) BETWEEN 900000 AND 999999 THEN '900000-999999' ELSE 'otras' END AS posiciones,
-       COUNT(*) AS lineas, COUNT(DISTINCT regexp_replace(matnr, '^0+', '')) AS materiales,
-       MIN(regexp_replace(matnr, '^0+', '')) AS material_ejemplo_min, MAX(regexp_replace(matnr, '^0+', '')) AS material_ejemplo_max,
-       ROUND(SUM(volum) / 100000, 1) AS hl
-FROM p
-GROUP BY 2, 3
-ORDER BY 2, 3;
-
--- B. Lineas de la ENTREGA (lo que usa Concilia para el volumen de transporte), por rango de posicion
-WITH d AS (
-    SELECT DISTINCT vbeln
-    FROM brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_likp
-    WHERE erdat >= '2026-11-01' AND TRIM(lfart) = 'ZNO3'
-      AND UPPER(TRIM(COALESCE(op_ind, ''))) NOT IN ('D', 'DELETE')
 ),
-l AS (
-    SELECT DISTINCT vbeln, posnr, matnr, volum
-    FROM brewdat_uc_delta_maz_prod.slv_maz_logistics_sap_pr3.copecac_lips
-    WHERE erdat >= '2026-11-01' AND vbeln IN (SELECT vbeln FROM d)
-      AND UPPER(TRIM(COALESCE(op_ind, ''))) NOT IN ('D', 'DELETE')
+k AS (
+    SELECT DISTINCT vbeln, TRIM(auart) AS auart, vkorg, vtweg, spart
+    FROM brewdat_uc_delta_maz_prod.slv_maz_sales_sap_pr3.copecac_vbak
+    WHERE __partition_column >= '202609' AND vbeln IN (SELECT aubel FROM p)
 )
-SELECT 'ENTREGA' AS origen,
-       CASE WHEN try_cast(posnr AS INT) BETWEEN 900000 AND 999999 THEN '900000-999999' ELSE 'otras' END AS posiciones,
-       COUNT(*) AS lineas, COUNT(DISTINCT regexp_replace(matnr, '^0+', '')) AS materiales,
-       ROUND(SUM(volum) / 100000, 1) AS hl
-FROM l
-GROUP BY 2
-ORDER BY 2;
+SELECT d.lfart AS clase_entrega, k.auart AS clase_pedido, k.vkorg, k.vtweg, k.spart,
+       COUNT(DISTINCT p.aubel) AS pedidos
+FROM d
+JOIN p ON p.vgbel = d.vbeln
+LEFT JOIN k ON k.vbeln = p.aubel
+GROUP BY d.lfart, k.auart, k.vkorg, k.vtweg, k.spart
+ORDER BY 1, 2;
