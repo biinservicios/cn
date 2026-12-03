@@ -1,6 +1,6 @@
-cd /d "D:\Finanzas_Reportes - Copy"
-type status.json
-dir running.lock
-If running.lock exists: delete it with del running.lock. Otherwise the scheduler will refuse new runs for up to 45 minutes.
-If status.json still says RUNNING: the Excel panel only thinks it's running because nothing updated the file. Reset it:
+del running.lock
 echo {"status": "CANCELLED", "message": "Cancelled by user", "progress": 0} > status.json
+
+See what stopped it:
+
+powershell -Command "Get-Content scheduler_log.txt -Tail 30"
