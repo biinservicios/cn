@@ -1,66 +1,14 @@
-Here are the steps, in PowerShell. I'm assuming the repo currently has the DSR version from the 23-Nov PR (v14) under the name pbi_pa_comercial_dsr; step 3 confirms where it is, since I don't know the exact folder path.
+powershell -Command "Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | Select-Object ProcessId, CommandLine | Format-List"
+Note the ProcessId of the line that shows run_itbms.py (or run_compras.py / run_retencion.py, whichever is running). You may also see report_scheduler.py; that one waits for the report to finish.
 
-Use the version you finish validating (v16, or v17 once you've refreshed it). The steps are the same for either.
+2. Kill it, together with its child processes:
 
-1. Update and create a worktree for this change
+taskkill /PID 1234 /T /F
+Replace 1234 with the ProcessId from step 1. The /T matters if you ran a month range like 1-3, because each month runs as a child process.
 
-powershell
-cd 'C:\MAZ_Command Center PA'
-git fetch origin
-git worktree add 'C:\MAZ_wt_comercial_dsr_regalias' -b pbi/comercial-dsr-regalias origin/main
-cd 'C:\MAZ_wt_comercial_dsr_regalias'
+3. Clean up so the next run starts fresh:
 
-2. Find the DSR folder in the repo
-
-powershell
-git ls-files '*pbi_pa_comercial_dsr.SemanticModel/definition/expressions.tmdl'
-
-It prints the path of the model's definition folder. That is where you copy.
-
-3. Copy four files by hand
-
-Only four files changed between the repo version and the new one, all inside pbi_pa_comercial_dsr.SemanticModel\definition in the zip. Copy them over the same files in the repo:
-
-expressions.tmdl
-model.tmdl
-tables\Pedidos.tmdl
-tables\Ventas Mes.tmdl
-
-Don't copy anything else. The report folder and the .platform files stay as they are in the repo.
-
-4. Check what git sees
-
-powershell
-git status --short
-git diff --stat
-
-You should see exactly those four files. If more appear, or a file shows every line changed, stop and send me the output before committing.
-
-5. Commit and push
-
-powershell
-git add -A
-git commit -m 'pbi_pa_comercial_dsr: regalias con la regla del cierre de noviembre, pedidos de regalias (ZNO3) y filtros de particion'
-git push -u origin pbi/comercial-dsr-regalias
-
-If you go with v16, drop "y filtros de particion" from the message, since the partition filters are only in v17.
-
-6. Open the PR in Azure DevOps, from pbi/comercial-dsr-regalias to main. Suggested description for the team:
-
-pbi_pa_comercial_dsr - regalías y pedidos de regalías
-
-- Regalías en ventas con la regla validada contra el cierre oficial de noviembre:
-  volumen de las cuentas de descuento S431105*, con devoluciones ZNS6 netas.
-- La cuenta S624100ZT0 (Red Bull / Market Place gratis) sigue vigente, solo volumen.
-- Hls Pedidos incluye los pedidos de regalías (clase ZNO3).
-- Parámetro nuevo IncluirParcheRegaliasNuevas (true): agrega las regalías de los meses
-  cerrados desde nov-2026 mientras pa_invoice no las traiga.
-- Cambios solo en el modelo semántico (4 archivos). El reporte no cambia.
-
-7. After the merge, remove the worktree:
-
-powershell
-cd 'C:\MAZ_Command Center PA'
-git worktree remove 'C:\MAZ_wt_comercial_dsr_regalias'
-
-One reminder for after it syncs to the workspace: the new parameter IncluirParcheRegaliasNuevas arrives set to true. Before relying on the year-to-date, run V2 from pbi_pa_comercial_dsr_v15_validacion_regalias.sql to confirm pa_invoice still lacks the November royalties; if it already has them, the parameter must be false or they count twice.
+cd /d "D:\Finanzas_Reportes - Copy"
+del running.lock
+del request.json
+echo {"status": "CANCELLED", "message": "Cancelled by user", "progress": 0} > status.json
