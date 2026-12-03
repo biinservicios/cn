@@ -1,14 +1,13 @@
-powershell -Command "Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | Select-Object ProcessId, CommandLine | Format-List"
-Note the ProcessId of the line that shows run_itbms.py (or run_compras.py / run_retencion.py, whichever is running). You may also see report_scheduler.py; that one waits for the report to finish.
+tasklist /V /FI "IMAGENAME eq python.exe"
 
-2. Kill it, together with its child processes:
+Any python.exe whose PID is not 9180, 40868, 36384 or 30752 is the report. Kill it with its child processes:
 
-taskkill /PID 1234 /T /F
-Replace 1234 with the ProcessId from step 1. The /T matters if you ran a month range like 1-3, because each month runs as a child process.
+taskkill /PID <that PID> /T /F
 
-3. Clean up so the next run starts fresh:
+If taskkill answers "Access denied", the process belongs to the scheduler's account. Open the command window with "Run as administrator" and run the same taskkill there.
+
+If no other python.exe shows up, the report isn't running anymore. Check what it left behind:
 
 cd /d "D:\Finanzas_Reportes - Copy"
-del running.lock
-del request.json
-echo {"status": "CANCELLED", "message": "Cancelled by user", "progress": 0} > status.json
+type status.json
+dir running.lock
