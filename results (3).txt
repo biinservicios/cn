@@ -1,13 +1,6 @@
-tasklist /V /FI "IMAGENAME eq python.exe"
-
-Any python.exe whose PID is not 9180, 40868, 36384 or 30752 is the report. Kill it with its child processes:
-
-taskkill /PID <that PID> /T /F
-
-If taskkill answers "Access denied", the process belongs to the scheduler's account. Open the command window with "Run as administrator" and run the same taskkill there.
-
-If no other python.exe shows up, the report isn't running anymore. Check what it left behind:
-
 cd /d "D:\Finanzas_Reportes - Copy"
 type status.json
 dir running.lock
+If running.lock exists: delete it with del running.lock. Otherwise the scheduler will refuse new runs for up to 45 minutes.
+If status.json still says RUNNING: the Excel panel only thinks it's running because nothing updated the file. Reset it:
+echo {"status": "CANCELLED", "message": "Cancelled by user", "progress": 0} > status.json
