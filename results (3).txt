@@ -1,71 +1,43 @@
-Description
-Qué cambia
-Parche temporal de regalías sobre pa_invoice (decisión del 2026-12-04), apagable con el parámetro ParcheRegalias en cada modelo (ene-2027 o cuando se decida). Desde el 2026-11-01:
- 
-Se quitan las ZNO1/ZNOB de regalías anteriores (cuentas S6241000T0 y S624102HT0, decisión por cuenta vía GLPCA, posición de factura) y las ZNS6 que las anulan (VBRK.sfakn). Facturas del día sin GLPCA: respaldo por material Red Bull.
-La cuenta S624100ZT0 (Red Bull, incluye Suerox) sigue contando hasta nuevo aviso; su volumen se toma de VBRP porque pa_invoice lo trae en 0.
-Se unen las regalías nuevas desde silver (cuentas S431105*, facturas ZNO3 y sus ZNS6, sin PAC), con la regla del DSR v15: descuento 0, bill-to = solicitante, cajas = HL / factor. Solo posiciones que no están en pa_invoice (no duplica cuando la tabla las traiga).
- 
-Modelos (un commit por modelo): madre pbi_pa_pivot_ventas_new (Fac_Sales), Daily (Daily y Daily Cierre), K02, Compensación Variable, One_Page_New, DSR (Ventas Mes y bloque de facturas del día), Concilia (bloque de facturas del día), Ranking Comercial DBX, DTC, KPIs por día y Planning GH. Finanzas Topline: fnToplineVentasSql pasa a la regla v15 (permanente, no es parche). Trade Marketing revisado: sin cambio. Ficha Cliente sin parche (lee de otro workspace).
- 
-Validación realizada (conciliación, TOM o apertura en Desktop): TOM deserializa los 12 modelos; el SQL de cada modelo ejecutado en Databricks da noviembre igual al legacy (Beer 123.698,14 / NABs 31.101,53 / Market Place 4.986,43 HL) y 1-3 dic igual al DSR (18.146,82 HL). Falta refresh en Desktop de cada model
- 
- 
-Efecto en Fabric
-Cambian 12 modelos: pbi_pa_pivot_ventas_new, pbi_pa_sales_weekly_regionales_dbx, pbi_pa_cognos_k02_new, pbi_pa_comercial_compensacion_variable_dbx, One_Page_New, pbi_pa_comercial_dsr, pbi_pa_comercial_concilia_pedidos, pbi_pa_finance_topline, pbi_pa_comercial_ranking_comercial_dbx, pbi_pa_dtc_new, pbi_pa_kpis_por_dia y pbi_pa_planning_gh. Tras el merge: Actualizar todo y refresh de todos (el madre primero; los compuestos que leen Fac_Sales por DirectQuery toman el cambio al refrescar el madre). KPIs por día y Planning GH pueden tardar unos minutos más.
- 
-Concilia Pedidos: cómo cambia el volumen de regalías
-1. Cómo cuenta Concilia el volumen
-Concilia no lee pa_invoice. Arma las ventas del mes desde SAP (silver) por dos vías, y cada factura pasa por una sola:
-Vía	Cuándo se usa	Cómo decide qué suma
-A. Por cuenta contable	La factura ya está contabilizada en GLPCA (se carga unas 5 veces al día)	Mira la cuenta de cada línea contable
-B. Facturas del día	La factura está en VBRK/VBRP pero aún no en GLPCA	Mira la clase de factura, porque todavía no hay cuenta
-En cuanto GLPCA carga la factura, sale de la vía B y pasa a la A. Nunca está en las dos.
-2. Antes y después
-Vía A: por cuenta contable
-Concepto	Antes (hasta el 2-dic)	Después (PR 101092, 3-dic)
-Regalías anteriores S6241000T0 y S624102HT0 (ZNO1/ZNOB)	Contaban hasta el 31-oct	Igual: hasta el 31-oct
-Regalías de Red Bull S624100ZT0	Se cortaban el 31-oct	Siguen contando hasta nuevo aviso
-Regalías nuevas ZNO3	Se sumaban con signo las 9 cuentas: ingreso (S411505*), descuento (S431105*) e ITBMS (S5313011TP). Ingreso y descuento se anulaban y
-solo quedaba la línea de ITBMS: 833 HL en noviembre. Los productos exentos de ITBMS, como la malta, sumaban 0	Solo las 4 cuentas de descuento S431105:* 1.070,20 HL en noviembre. Los exentos sí cuentan
-ZNS6 sobre regalías nuevas	No se consideraban	Restan, junto con las ZNO3
-Vendido, trade (E5) y Rewards (R4)	Sin cambio	Sin cambio
-El efecto de la vía A fue +262 HL en noviembre, y Concilia quedó igual al DSR y al cierre oficial.
-Vía B: facturas del día
-Clase	Antes	Después (PR 101172, 4-dic)
-ZNP1, ZNO5, ZNS2, ZNS4	Suman	Igual
-ZND2, ZND4, ZNDB, ZNNE, ZNSD	Restan	Igual
-ZNO1 / ZNOB	Sumaban todas	Desde noviembre solo suman si el material es Red Bull
-ZNO3	0: aparecía cuando GLPCA la cargaba	Suma el mismo día
-ZNS6	Restaban todas	Restan, salvo las que anulan una ZNO1/ZNOB que no es Red Bull, que van en 0
-En la vía B no hay cuenta, así que el material Red Bull reemplaza a la cuenta S624100ZT0. Cuando GLPCA carga la factura, manda la cuenta.
-Otros cambios del 3-dic (no son de volumen de ventas)
-Pedidos ZNO3: antes no entraban en Pedidos del día, Órdenes Tomadas, Pendientes, Post Fechados, Rechazos ni Entregado; ahora entran. Ejemplo: Órdenes Tomadas del 30-nov subió 15,8 HL.
-Ruta "No Data": antes solo la ruta vacía; ahora también las cinco rutas comodín (PAM4LZ, PAT451, 950004, PAM151, PAM374) y los clientes eventeros (169 clientes más), como el madre.
-3. Por qué ZNS6 entra solo en parte
-ZNS6 no es un tipo de regalía. Es la anulación de una factura sin cargo, sea cual sea esa factura. Para saber qué anula hay que mirar la factura original (en SAP, el campo VBRK.sfakn de la ZNS6).
-Cuando SAP contabiliza una ZNS6, usa la misma cuenta que la factura que anula, con el signo contrario. Por eso la ZNS6 hereda la regla de la factura original:
-si la factura original cuenta, su anulación también (resta);
-si la factura original ya no cuenta, su anulación tampoco.
-Si sumáramos todas las ZNS6, restaríamos anulaciones de facturas que ya no sumamos, y el volumen quedaría por debajo.
-Noviembre 2026, todas las ZNS6 según lo que anulan:
-La ZNS6 anula…	Cuenta	HL	¿Cuenta la original?	¿Cuenta la ZNS6?
-ZNO5 (Rewards)	Rewards (R4)	−16,15	Sí	Sí
-ZNO3 (regalías nuevas)	S431105*	−13,39	Sí	Sí
-ZNO1 de Red Bull	S624100ZT0	−2,40	Sí	Sí
-ZNO1 de regalías anteriores	S6241000T0	−2,46	No (desde 1-nov)	No
-Total ZNS6	 	−34,40	 	−31,94 cuentan
-Esos −31,94 HL son exactamente lo que da el legacy.
-El mismo caso en tu tabla de Beer del 1 al 3 de diciembre:
-El legacy dio −0,53 y el madre sin parche −0,87.
-Los −0,53 anulan ZNO5 (Rewards) y están en los dos.
-Los −0,34 restantes anulan una ZNO1 de regalías anteriores. El legacy ya no los cuenta; pa_invoice sí, porque no tiene la regla.
-Para explicarlo en una frase:
-"La ZNS6 sigue a la factura que anula: si la original cuenta, su anulación resta; si la original ya no cuenta, su anulación tampoco."
-En Concilia esto sale solo en la vía A, porque la ZNS6 se contabiliza en la misma cuenta que la original y la regla de cada cuenta ya decide. En la vía B (facturas del día) no hay cuenta todavía, así que se busca la factura original y su material para decidir.
-4. Preguntas que te pueden hacer
-¿Se cuenta doble una ZNO3 entre las dos vías? No. Mientras no está en GLPCA, cuenta en la vía B; en cuanto aparece una línea de la factura en GLPCA, sale de la B y cuenta por la A. Las dos vías dan el mismo volumen (1.070,20 HL en noviembre).
-¿Por qué la decisión es por cuenta y no por clase de factura? Porque la misma clase (ZNO1, ZNS6) mezcla casos que cuentan y que no. La cuenta es lo que usa Finanzas para el cierre.
-¿Y en enero? Concilia ya calcula por cuenta, así que no depende de que se corrija pa_invoice. El cambio en la vía B es permanente; no lleva el parámetro de apagado de los modelos que leen pa_invoice.
-¿Coincide con el DSR? Sí. Desde el 3-dic, Concilia y el DSR usan la misma regla y dan lo mismo día por día.
+1. Get the latest version into a separate folder
+
+powershell
+cd 'C:\MAZ_Command Center PA'
+git fetch origin
+git worktree add 'C:\MAZ_wt_revision_regalias' -b revision/regalias-equipo origin/main
+cd 'C:\MAZ_wt_revision_regalias'
+
+2. Save the list of recent changes to the two models
+
+powershell
+git log -12 --date=short --pretty='%h %ad %s' -- '*pbi_pa_comercial_dsr.SemanticModel*' '*pbi_pa_comercial_concilia_pedidos.SemanticModel*' > 'C:\MAZ_revision_historial.txt'
+
+3. Pack the two models into one zip
+
+powershell
+$archivos = git ls-files '*pbi_pa_comercial_dsr.SemanticModel/definition/expressions.tmdl' '*pbi_pa_comercial_concilia_pedidos.SemanticModel/definition/expressions.tmdl'
+$modelos = $archivos | ForEach-Object { Split-Path (Split-Path $_ -Parent) -Parent }
+$modelos
+Compress-Archive -Path $modelos -DestinationPath 'C:\MAZ_revision_modelos.zip' -Force
+
+The line $modelos on its own prints the two folders it found. You should see two lines, one ending in pbi_pa_comercial_dsr.SemanticModel and one in pbi_pa_comercial_concilia_pedidos.SemanticModel. If you see only one or none, stop and tell me what it printed.
+
+4. Send me these two files
+
+C:\MAZ_revision_modelos.zip
+C:\MAZ_revision_historial.txt
+
+With those I'll check, rule by rule:
+
+Route A: the account rules, including Red Bull kept after 1-Nov and the discount accounts for new royalties.
+Route B: ZNO3 added the same day, ZNO1 / ZNOB only for Red Bull, and the ZNS6 rule by original invoice.
+Whether Suerox is covered and what happens when the original invoice is not found.
+The truck rule in Concilia, so I can tell you if it says 0 to 5 or 1 to 5 today.
+
+Then I'll tell you plainly whether anything is missing. If nothing is, we leave both reports as they are, apart from the 1 to 5 change if it is still needed.
+
+When we're done, this removes the folder:
+
+powershell
+cd 'C:\MAZ_Command Center PA'
+git worktree remove 'C:\MAZ_wt_revision_regalias'
  
