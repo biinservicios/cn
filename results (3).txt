@@ -1,43 +1,424 @@
-1. Get the latest version into a separate folder
+JVM max heap: -Xmx6g
+  [OK] [1/11] SKAT: 46296 records
+  [OK] [2/11] BSIS_C: 2243 records
+  [OK] [3/11] BSAK: 1153 records
+  [OK] [4/11] BSIK: 1232 records
+  [OK] [5/11] BSAS: 9914 records
+  [OK] [6/11] BSIS_B: 5806 records
+  [OK] [7/11] LFA1: 199180 records
+  [OK] [8/11] BKPF: 12836 records
+  [OK] [9/11] BSIS_A: 18558 records
+  [OK] [10/11] BSIS_D: 27147 records
+  [OK] [11/11] EKKO: 375399 records
+BSIS (4 cortes unidos): 53754 records
+BSET (batched, mes): 3302 records in 4s (43 batches; errors: 0)
+EKKO: 375399 POs available for vendor resolution
+BSAK + BSIK raw total: 2385 records
+  (Databricks reference: BSAK=960, BSIK=1330, combined deduped=1693)
+Parallel SAP downloads completed in 233.9s
+MARA (Mezcladores): 7 records
+VBRK: 609 records
+VBRP: querying 609 VBELNs in 3 batches of 300
+  VBRP progress: 3/3 batches (1s elapsed)
+VBRP (Mezcladores): 3 records in 1s
+BSET filtered to current month: 3302 -> 3302 rows
+BSEG universe: 12836 unique BELNRs to query
+BSEG: 1 batch done sync, queueing 42 more batches in parallel (3 workers)
+  BSEG progress: 20/43 batches (2s elapsed)
+  BSEG progress: 40/43 batches (4s elapsed)
+  BSEG progress: 43/43 batches (4s elapsed)
+BSEG: 63668 records downloaded in 4s (43 batches; errors: 0)
+RSEG: 12574 unique AWKEY BELNRs to query
+RSEG: 43 records downloaded in 1s (42 batches)
+Converting data types...
+Data type conversions complete.
+Date format converted. Date range: 2026-11-01 to 2026-11-30
+All data type conversions complete in 1s
 
-powershell
-cd 'C:\MAZ_Command Center PA'
-git fetch origin
-git worktree add 'C:\MAZ_wt_revision_regalias' -b revision/regalias-equipo origin/main
-cd 'C:\MAZ_wt_revision_regalias'
+Generating F.01 - G/L Account Balances...
+F.01: 464 records
 
-2. Save the list of recent changes to the two models
+Generating Cuentas_ITBMS...
+Cuentas_ITBMS: 1015 records
 
-powershell
-git log -12 --date=short --pretty='%h %ad %s' -- '*pbi_pa_comercial_dsr.SemanticModel*' '*pbi_pa_comercial_concilia_pedidos.SemanticModel*' > 'C:\MAZ_revision_historial.txt'
+Generating Cuentas_ITBMS_2...
+Cuentas_ITBMS_2: 596 records
 
-3. Pack the two models into one zip
+Generating Resumen_Cuentas_ITBMS...
+Resumen: 5 accounts
 
-powershell
-$archivos = git ls-files '*pbi_pa_comercial_dsr.SemanticModel/definition/expressions.tmdl' '*pbi_pa_comercial_concilia_pedidos.SemanticModel/definition/expressions.tmdl'
-$modelos = $archivos | ForEach-Object { Split-Path (Split-Path $_ -Parent) -Parent }
-$modelos
-Compress-Archive -Path $modelos -DestinationPath 'C:\MAZ_revision_modelos.zip' -Force
+======================================================================
+GENERATING INFORME_COMPRAS (v4.8 Databricks Logic)
+======================================================================
+Vendor items raw (deduped): 2385 records
+Building tax data priority cascade (v4.8)...
+Tax data combined: 1622 records
+data_source
+BSET    1622
+dtype: int64
+Getting ITBMS from accounts (for 4000* docs)...
+Getting alternative vendors for Tesoro Nacional...
+Preparing document lines and headers...
 
-The line $modelos on its own prints the two folders it found. You should see two lines, one ending in pbi_pa_comercial_dsr.SemanticModel and one in pbi_pa_comercial_concilia_pedidos.SemanticModel. If you see only one or none, stop and tell me what it printed.
+--- TESORO NACIONAL DIAGNOSTIC ---
+LIFNR '0000901756' in vendor_items_raw: True
+LIFNR '0000901756' in vendor_lifnrs: True
+LIFNR '0000901756' in lfa1: True
+LIFNR '0000901756' in vendor_master: True
+LIFNR contains '901756' in vendor_items_raw: True
+LIFNR contains '901756' in lfa1: True
+LIFNR values containing '901756' in vendor_items_raw: <StringArray>
+['0000901756']
+Length: 1, dtype: str
+LIFNR/NAME1 containing '901756' in LFA1:             LIFNR                           NAME1
+43796  0000901756  TESORO NACIONAL 15564119722016
+LFA1 records with NAME1 containing 'TESORO':              LIFNR                                NAME1
+2517    0000901675   TESORO NACIONAL RUC 15564119722016
+2519    0000901681           TESORO MUNICIPAL DE BUGABA
+16610   0000901674                      TESORO NACIONAL
+16611   0000901676   TESORO NACIONAL 3 102 260 INMUEBLE
+19246   0000901672    TESORO MUNICIPAL DE SAN MIGUELITO
+19247   0000901677  TESORO NACIONAL RUC 39974.46.277687
+24799   0000901803      TESORO NAL RUC3117766961 ADUANA
+24804   0000901823       TESORO NACIONAL RUC 3117766961
+30189   0000901760   TESORO NACIONAL RUC39974.46.277687
+32655   0000901752         CUENTA UNICA TESORO NACIONAL
+32664   0000901804    TESORO NAL RUC3997446277687ADUANA
+33197   0000903679  DIRECCION GENERAL DE TESORO PUBLICO
+37533   0000902057           TESORO MUNICIPAL DE ALANJE
+38446   0000901805   TESORO NACIONAL RUC 52879.1.371490
+43796   0000901756       TESORO NACIONAL 15564119722016
+54176   0000903055    TESORO NACIONAL RUC15564119722016
+55941   0000482230       TESORO MUNICIPAL DE LAS TABLAS
+60557   0000901673   TESORO NACIONAL 15564119722016 ADU
+70619   0000902195          TESORO MUNICIPAL DE GUALACA
+78873   0000901861          TESORO NACIONAL RUC 8252212
+94552   0000904296           TESORO MUNICIPAL DE CAPIRA
+110475  0000901859     TESORO NACIONAL 1137080.1.568667
+119277  0000429121                    TESORO TOURS LTDA
+167061  0000901684         TESORO MUNICIPAL DE BOQUERON
+175934  0000901824       TESORO NACIONAL RUC 3117766961
+179183  0000902260       TESORO MUNICIPAL DE LA PINTADA
+199041  0000464537  PERU TESORO ESCONDIDO SOCIEDAD ANON
+--- END DIAGNOSTIC ---
 
-4. Send me these two files
+Building base report (v4.8)...
+Docs with LIFNR=0000901756 in base: 0
+  LIFNR null count in base: 0
+  LIFNR unique count: 217
+  Doc 3900000086: NOT FOUND in base
+  Doc 3900000090: NOT FOUND in base
+  Doc 3900000091: NOT FOUND in base
+  Doc 3900000103: NOT FOUND in base
+Tesoro Nacional LIFNRs from LFA1: 14
+Documents with Tesoro Nacional vendor line: 326
+  Tesoro docs in tax_data_normal: 119
+  Tesoro docs in base: 119
+  Tesoro 3900*/2000*/020* docs total: 206
+  Tesoro 3900*/2000*/020* in base: 119
+  Tesoro 3900*/2000*/020* NOT in base: 87
+  Missing 3900* samples: ['3900015532', '3900015132', '3900014006', '3900014737', '3900015257', '3900015245', '3900014563', '3900015247', '3900014543', '3900015269']
+  Of those missing: not in tax_data at all: 87
+  Of those missing: not in vendor_items_raw: 0
+  Of those missing: not in BSET: 87
+  Sample 3900* docs in tesoro_doc_set: ['3900014007', '3900014008', '3900014005', '3900014006', '3900014064']
+    3900014007 in tesoro_doc_set: [{'BUKRS': 'NP00', 'BELNR': '3900014007', 'GJAHR': '2027'}]
+    3900014007 in base:           [{'BUKRS': 'NP00', 'BELNR': '3900014007', 'GJAHR': '2027'}]
+    3900014008 in tesoro_doc_set: [{'BUKRS': 'NP00', 'BELNR': '3900014008', 'GJAHR': '2027'}]
+    3900014008 in base:           []
+    3900014005 in tesoro_doc_set: [{'BUKRS': 'NP00', 'BELNR': '3900014005', 'GJAHR': '2027'}]
+    3900014005 in base:           [{'BUKRS': 'NP00', 'BELNR': '3900014005', 'GJAHR': '2027'}]
+    3900014006 in tesoro_doc_set: [{'BUKRS': 'NP00', 'BELNR': '3900014006', 'GJAHR': '2027'}]
+    3900014006 in base:           []
+    3900014064 in tesoro_doc_set: [{'BUKRS': 'NP00', 'BELNR': '3900014064', 'GJAHR': '2027'}]
+    3900014064 in base:           [{'BUKRS': 'NP00', 'BELNR': '3900014064', 'GJAHR': '2027'}]
+  _is_tesoro_doc True after merge: 119
+  Flagged docs total: 119, of which 3900*/2000*/020*: 119
+is_tesoro_nacional True count: 119
+is_tesoro_3900_2000 True count: 119
+Base report (pre-estado): 1618 records
+Applying Estado_Transaccion logic (v4.8)...
+Detecting reversal patterns...
+Detecting Tesoro Nacional compensation patterns (v4.4)...
+Tesoro Nacional compensation pairs: 2
+Applying final Estado_Transaccion rules (v4.5)...
+Datos normales: 1618 records
 
-C:\MAZ_revision_modelos.zip
-C:\MAZ_revision_historial.txt
+Estado_Transaccion distribution (pre-counterpart-check):
+Estado_Transaccion
+INCLUIR                      1523
+EXCLUIR                        37
+Incluir_Multiple_Tax           35
+Nota_de_Credito                 9
+Excluir?                        8
+EXCLUIR_ANULACION               2
+Excluir_2000_compensacion       2
+Manual_4000_Incluir?            1
+Tarjeta_Credito                 1
+Name: count, dtype: int64
 
-With those I'll check, rule by rule:
+Applying 02/200 counterpart-detection rule (1-to-1 pairing)...
+  Candidate 02/200 rows: 9
+  02/200 rows WITH partner (paired 1-to-1) -> Excluir_tiene_contraparte: 12
+  02/200 rows WITHOUT partner -> Incluir?_no_contraparte: 3
+  02/200 broker pairs KEPT (override) -> stay in current state: 0
 
-Route A: the account rules, including Red Bull kept after 1-Nov and the discount accounts for new royalties.
-Route B: ZNO3 added the same day, ZNO1 / ZNOB only for Red Bull, and the ZNS6 rule by original invoice.
-Whether Suerox is covered and what happens when the original invoice is not found.
-The truck rule in Concilia, so I can tell you if it says 0 to 5 or 1 to 5 today.
+Estado_Transaccion distribution (post-counterpart-check):
+Estado_Transaccion
+INCLUIR                      1521
+EXCLUIR                        37
+Incluir_Multiple_Tax           35
+Excluir_tiene_contraparte      12
+Nota_de_Credito                 5
+Incluir?_no_contraparte         3
+Excluir?                        3
+Manual_4000_Incluir?            1
+Tarjeta_Credito                 1
+Name: count, dtype: int64
 
-Then I'll tell you plainly whether anything is missing. If nothing is, we leave both reports as they are, apart from the 1 to 5 change if it is still needed.
+Applying Rule 11: Rescue 3900* negatives stuck in Excluir?...
+  Rule 11: rescued 1 negative 3900* docs from Excluir? -> Incluir_Negativo_Rescatado
 
-When we're done, this removes the folder:
+Applying Rule 12: Anulación de SEGUROS...
+  Candidate SEGUROS rows: 1
+  Rule 12: no SEGUROS cancellation pairs found
 
-powershell
-cd 'C:\MAZ_Command Center PA'
-git worktree remove 'C:\MAZ_wt_revision_regalias'
- 
+Estado_Transaccion distribution (post Rule 11 + 12):
+Estado_Transaccion
+INCLUIR                       1521
+EXCLUIR                         37
+Incluir_Multiple_Tax            35
+Excluir_tiene_contraparte       12
+Nota_de_Credito                  5
+Incluir?_no_contraparte          3
+Excluir?                         2
+Manual_4000_Incluir?             1
+Incluir_Negativo_Rescatado       1
+Tarjeta_Credito                  1
+Name: count, dtype: int64
+
+Processing 4300* documents...
+Found 313 4300* docs with BSET data
+  WARNING 4300* 4300004265: multi-vendor with ITBMS=88.41, no line matches target 1351.41. Vendor amounts: [1057.16, 294.25, 380.0, 120.0, 999.5]. ITBMS placed on first line, marked I0.
+  4300* allocation: 0 gravada (I2), 9 exenta/no-itbms (I0)
+4300* records: 9
+df_data_original (combined): 1627 records
+
+Processing Creditos Fiscales (S2556401TP) - v4.1 logic...
+Creditos_Fiscales EKKO fallback: resolved 90 additional LIFNRs from POs
+Creditos_Fiscales rate detection: 0 rows @ 10%, 91 rows @ 7%
+Creditos Fiscales total: 91
+  Creditos_Fiscales: 88
+  Excluir: 3
+Added 91 Creditos Fiscales records to df_data_original
+
+Loading proveedores: D:\Finanzas_Reportes - Copy\config\Proveedores.xlsx
+Proveedores: 2149, Indicadores: 27
+Creating Combinado_1...
+Tesoro Nacional renamed to Jaime Sevillano: 117 records
+Manual 4xxx INDICADOR override: 0 -> I2 (7%), 0 -> IA (10%)
+Combinado_1 (after exclusions): 1666 records
+Estado_Transaccion breakdown:
+Estado_Transaccion
+INCLUIR                       1521
+Creditos_Fiscales               88
+Incluir_Multiple_Tax            35
+Nota_de_Credito                  5
+Manual_4300_Incluir              5
+Incluir?_no_contraparte          3
+Manual_4300_Incluir?             3
+Tarjeta_Credito                  2
+Excluir?                         2
+Manual_4000_Incluir?             1
+Incluir_Negativo_Rescatado       1
+Name: count, dtype: int64
+Creating txt (final filtered data)...
+txt records: 1664
+Estado_Transaccion breakdown:
+Estado_Transaccion
+INCLUIR                       1521
+Creditos_Fiscales               88
+Incluir_Multiple_Tax            35
+Nota_de_Credito                  5
+Manual_4300_Incluir              5
+Incluir?_no_contraparte          3
+Manual_4300_Incluir?             3
+Tarjeta_Credito                  2
+Manual_4000_Incluir?             1
+Incluir_Negativo_Rescatado       1
+Name: count, dtype: int64
+Creating Informe_Compras...
+Informe_Compras (from txt): 1664 records
+Cuentas_ITBMS I3 rows total: 335
+Cuentas_ITBMS I3 rows NOT in Informe_Compras: 20
+Added 10 Cuentas_ITBMS I3 rows to Informe_Compras (agrupadas por texto)
+Informe_Compras (final): 1674 records
+
+Pivot by INDICADOR:
+INDICADOR  Sum_of_MONTO  Sum_of_ITBMS
+           2.506418e+06     175449.24
+       I0  2.855161e+06         88.41
+       I1  3.335824e+06          0.00
+       I2  3.621001e+05      25347.08
+       I3  2.021387e+06     141497.38
+       IA  2.019547e+06          0.00
+       IC  1.346884e+06      94281.83
+
+Calculating Mezcladores (VBRP/VBRK/MARA)...
+Mezcladores result: 1 rows, Valor_Neto=62,548.72
+
+Generating Excel file...
+
+Generating Conciliacion_ITBMS...
+Conciliacion ITBMS credito: contabilizado 437,395.95 | informe 436,663.94 | POS/MPOS 0.00 | GAP 732.01
+  Docs: 914 conciliados | 98 lineas abiertas | 1 solo-informe | 0 dif-monto | CF dif 0.00
+Conciliacion_ITBMS: hoja generada (1049 filas)
+
+Adding hidden trace sheets...
+  _Data_Original: 1627 records (hidden)
+  _Data_Creditos_Fiscales: 91 records (hidden)
+  _Combinado_1: 1718 records (hidden)
+  _Informe_Compras_PreI3: 1664 records (hidden)
+
+======================================================================
+REPORTE GENERADO EXITOSAMENTE
+======================================================================
+Archivo: D:\Finanzas_Reportes - Copy\output\ITBMS_Noviembre_NP00_2026.xlsx
+File exists: True
+File size: 859.9 KB
+======================================================================
+======================================================================
+FINAL REPORT SUMMARY
+======================================================================
+Company: NP00
+Period: Noviembre 2026
+Fiscal Year: 2027
+======================================================================
+
+WORKSHEETS:
+  1. ITBMS_CN (Formulario DGI con formulas - FULL TEMPLATE)
+  2. F.01:        464 records
+  3. Resumen_Cuentas_ITBMS (with SUMIFS formulas)
+  4. Cuentas_ITBMS:       1015 records
+  5. Cuentas_ITBMS_2:        596 records
+  6. Informe_Compras (v4.8):       1674 records
+  7. Documentacion
+  8. Preguntas_Dudas
+======================================================================
+
+VALIDATION:
+  MONTO total:        14,447,320.62
+  ITBMS total:           436,663.94
+
+By ITBMS Account:
+  S2556401TP:            0.00
+  S2561010TP:            0.00
+  S2562010TP:            0.00
+  S2563010TP:            0.00
+  S2563050T0:      -53,170.74
+
+By INDICADOR:
+  : MONTO=   2,506,417.71, ITBMS=  175,449.24
+  I0: MONTO=   2,855,160.63, ITBMS=       88.41
+  I1: MONTO=   3,335,823.96, ITBMS=        0.00
+  I2: MONTO=     362,100.07, ITBMS=   25,347.08
+  I3: MONTO=   2,021,386.84, ITBMS=  141,497.38
+  IA: MONTO=   2,019,547.28, ITBMS=        0.00
+  IC: MONTO=   1,346,884.13, ITBMS=   94,281.83
+
+
+{"status": "COMPLETE", "message": "ITBMS completado en 290s", "progress": 100, "timestamp": "2026-12-04 15:59:50"}
+
+
+[2026-12-04 11:26:00] ============================================================
+[2026-12-04 11:26:00] REQUEST DETECTED  (buzon: D:\Finanzas_Reportes - Copy)
+[2026-12-04 11:26:00] Report: ITBMS
+[2026-12-04 11:26:00] Parameters: {
+  "report": "ITBMS",
+  "report_year": 2026,
+  "report_month": 12,
+  "company_code": "DC00",
+  "fiscal_year": 2027
+}
+[2026-12-04 11:26:00] request.json deleted
+[2026-12-04 11:26:00] params.json -> D:\Finanzas_Reportes - Copy\params.json  ::  {"report_year": 2026, "report_month": 12, "company_code": "DC00", "fiscal_year": 2027}
+[2026-12-04 11:26:00] Using config Python: C:\Program Files\Python311\python.exe
+[2026-12-04 11:26:00] Running: C:\Program Files\Python311\python.exe D:\Finanzas_Reportes - Copy\run_itbms.py  (cwd=D:\Finanzas_Reportes - Copy)
+[2026-12-04 11:36:34] SUCCESS: ITBMS en 633s
+[2026-12-04 11:36:34] Lock removido
+[2026-12-04 11:36:34] ============================================================
+[2026-12-04 11:38:00] ============================================================
+[2026-12-04 11:38:00] REQUEST DETECTED  (buzon: D:\Finanzas_Reportes - Copy)
+[2026-12-04 11:38:00] Report: COMPENSACION
+[2026-12-04 11:38:00] Parameters: {
+  "report": "COMPENSACION",
+  "company_code": [
+    "DC00",
+    "NP00"
+  ],
+  "run_date": "2026-12-04",
+  "fiscal_year": "2027",
+  "tolerance_small": 1,
+  "tolerance_large": 50,
+  "dry_run": false,
+  "requested_by": "PA408294",
+  "timestamp": "2026-12-04T11:37:37"
+}
+[2026-12-04 11:38:00] request.json deleted
+[2026-12-04 11:38:00] params.json -> D:\CompensacionBancaria\params.json  ::  {"company_code": ["DC00", "NP00"], "run_date": "2026-12-04", "fiscal_year": "2027", "tolerance_small": 1, "tolerance_large": 50, "dry_run": false, "requested_by": "PA408294", "timestamp": "2026-12-04T11:37:37"}
+[2026-12-04 11:38:00] Using config Python: C:\Program Files\Python311\python.exe
+[2026-12-04 11:38:00] Running: C:\Program Files\Python311\python.exe D:\CompensacionBancaria\run_compensacion.py  (cwd=D:\CompensacionBancaria)
+[2026-12-04 11:47:21] SUCCESS: COMPENSACION en 560s
+[2026-12-04 11:47:21] Lock removido
+[2026-12-04 11:47:21] ============================================================
+[2026-12-04 11:59:00] ============================================================
+[2026-12-04 11:59:00] REQUEST DETECTED  (buzon: D:\Finanzas_Reportes - Copy)
+[2026-12-04 11:59:00] Report: ITBMS
+[2026-12-04 11:59:00] Parameters: {
+  "report": "ITBMS",
+  "report_year": 2026,
+  "report_month": 11,
+  "company_code": "DC00",
+  "fiscal_year": 2027
+}
+[2026-12-04 11:59:00] request.json deleted
+[2026-12-04 11:59:00] params.json -> D:\Finanzas_Reportes - Copy\params.json  ::  {"report_year": 2026, "report_month": 11, "company_code": "DC00", "fiscal_year": 2027}
+[2026-12-04 11:59:00] Using config Python: C:\Program Files\Python311\python.exe
+[2026-12-04 11:59:00] Running: C:\Program Files\Python311\python.exe D:\Finanzas_Reportes - Copy\run_itbms.py  (cwd=D:\Finanzas_Reportes - Copy)
+[2026-12-04 12:12:13] SUCCESS: ITBMS en 793s
+[2026-12-04 12:12:23] Lock removido
+[2026-12-04 12:12:23] ============================================================
+[2026-12-04 12:13:00] ============================================================
+[2026-12-04 12:13:00] REQUEST DETECTED  (buzon: D:\Finanzas_Reportes - Copy)
+[2026-12-04 12:13:00] Report: ITBMS
+[2026-12-04 12:13:00] Parameters: {
+  "report": "ITBMS",
+  "report_year": 2026,
+  "report_month": 11,
+  "company_code": "DC00",
+  "fiscal_year": 2027
+}
+[2026-12-04 12:13:00] request.json deleted
+[2026-12-04 12:13:00] params.json -> D:\Finanzas_Reportes - Copy\params.json  ::  {"report_year": 2026, "report_month": 11, "company_code": "DC00", "fiscal_year": 2027}
+[2026-12-04 12:13:00] Using config Python: C:\Program Files\Python311\python.exe
+[2026-12-04 12:13:00] Running: C:\Program Files\Python311\python.exe D:\Finanzas_Reportes - Copy\run_itbms.py  (cwd=D:\Finanzas_Reportes - Copy)
+[2026-12-04 12:22:13] FAILED: ITBMS tras 552s :: Unknown error
+[2026-12-04 12:22:13] Lock removido
+[2026-12-04 12:22:13] ============================================================
+[2026-12-04 15:55:00] ============================================================
+[2026-12-04 15:55:00] REQUEST DETECTED  (buzon: D:\Finanzas_Reportes - Copy)
+[2026-12-04 15:55:00] Report: ITBMS
+[2026-12-04 15:55:00] Parameters: {
+  "report": "ITBMS",
+  "report_year": 2026,
+  "report_month": 11,
+  "company_code": "NP00",
+  "fiscal_year": 2027
+}
+[2026-12-04 15:55:00] request.json deleted
+[2026-12-04 15:55:00] params.json -> D:\Finanzas_Reportes - Copy\params.json  ::  {"report_year": 2026, "report_month": 11, "company_code": "NP00", "fiscal_year": 2027}
+[2026-12-04 15:55:00] Using config Python: C:\Program Files\Python311\python.exe
+[2026-12-04 15:55:00] Running: C:\Program Files\Python311\python.exe D:\Finanzas_Reportes - Copy\run_itbms.py  (cwd=D:\Finanzas_Reportes - Copy)
+[2026-12-04 15:59:50] SUCCESS: ITBMS en 290s
+[2026-12-04 15:59:50] Lock removido
+[2026-12-04 15:59:50] ============================================================
