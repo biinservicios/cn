@@ -1,6 +1,27 @@
-del running.lock
-echo {"status": "CANCELLED", "message": "Cancelled by user", "progress": 0} > status.json
+sql
+DESCRIBE HISTORY brewdat_uc_delta_maz_prod.slv_maz_sales_sap_pr3.copecac_vbrp LIMIT 40;
 
-See what stopped it:
+Look at the timestamp and operation columns: each row is one load. The times are in UTC, so subtract 5 hours for Panama. Forty rows should cover the last few days and show the pattern.
 
-powershell -Command "Get-Content scheduler_log.txt -Tail 30"
+If you'd rather see it by when the invoice lines arrived, this gives the count per hour in Panama time for the last three days (I checked that it parses but could not run it, and it assumes VBRP has the same arrival column the team used on VBRK):
+
+sql
+SELECT date_format(from_utc_timestamp(__insert_gmt_ts, 'America/Panama'), 'yyyy-MM-dd HH') AS hora_panama,
+       COUNT(*) AS lineas
+FROM brewdat_uc_delta_maz_prod.slv_maz_sales_sap_pr3.copecac_vbrp
+WHERE __partition_column >= '20261202'
+GROUP BY 1
+ORDER BY 1;
+
+
+sql
+SELECT current_timezone() AS zona, current_timestamp() AS ahora;
+
+Compare ahora with your clock. If it is 5 hours ahead of Panama, the session is in UTC. That is what I expect: the results you pasted on Wednesday ended in +00:00, which is UTC.
+
+2. Make the session show Panama time
+
+Run this first, in the same query tab:
+
+sql
+SET TIME ZONE 'America/Panama';
