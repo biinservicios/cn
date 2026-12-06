@@ -1,0 +1,1384 @@
+<?xml version="1.0"?>
+<AlteryxDocument yxmdVer="2026.3" RunE2="T">
+  <Nodes>
+    <Node ToolID="14">
+      <GuiSettings Plugin="AlteryxGuiToolkit.TextBox.TextBox">
+        <Position x="834" y="114" width="132" height="84" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Text>Actualizar todos los meses con el mes actual</Text>
+          <Font name="Segoe UI" size="8.25" style="0" />
+          <TextColor name="Black" />
+          <FillColor name="Yellow" />
+          <Shape shape="0" />
+          <Justification Justification="4" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+    </Node>
+    <Node ToolID="1">
+      <GuiSettings Plugin="LockInGui.LockInInput.LockInInput">
+        <Position x="54" y="210" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Connection>DOM</Connection>
+          <Query>"WarehousePanama"."dbo"."Pedidos"</Query>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>Source=DOM
+Query="WarehousePanama"."dbo"."Ped...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInInput" />
+    </Node>
+    <Node ToolID="2">
+      <GuiSettings Plugin="LockInGui.LockInSelect.LockInSelect">
+        <Position x="174" y="210" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <OrderChanged value="False" />
+          <CommaDecimal value="False" />
+          <SelectFields>
+            <SelectField field="Creado_el" selected="True" rename="Creadoel" />
+            <SelectField field="Doc._venta" selected="True" rename="Doc.venta" />
+            <SelectField field="ClVt" selected="True" />
+            <SelectField field="Solic." selected="True" />
+            <SelectField field="Material" selected="True" />
+            <SelectField field="Denominación" selected="True" />
+            <SelectField field="Cantidad_de_pedido" selected="True" rename="Cantidaddepedido" />
+            <SelectField field="UM" selected="True" />
+            <SelectField field="Volumen" selected="True" />
+            <SelectField field="UV" selected="True" />
+            <SelectField field="Util." selected="True" />
+            <SelectField field="FePrefEnt._1" selected="True" />
+            <SelectField field="Referencia" selected="True" />
+            <SelectField field="MR" selected="True" />
+            <SelectField field="SG" selected="True" />
+            <SelectField field="CreadoPor" selected="True" />
+            <SelectField field="Mon" selected="True" />
+            <SelectField field="GVen" selected="True" />
+            <SelectField field="FePrefEnt." selected="True" />
+            <SelectField field="ValorNeto" selected="True" />
+            <SelectField field="ClPed" selected="True" />
+            <SelectField field="Num_Pedido" selected="True" />
+            <SelectField field="*Unknown" selected="False" />
+          </SelectFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInSelect" />
+    </Node>
+    <Node ToolID="3">
+      <GuiSettings Plugin="LockInGui.LockInFilter.LockInFilter">
+        <Position x="258" y="210" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Mode>Simple</Mode>
+          <Simple>
+            <Field>Creadoel</Field>
+            <Operator>&lt;&gt;</Operator>
+            <Operands>
+              <Operand>ClVt</Operand>
+            </Operands>
+          </Simple>
+          <ValidateBeforeRun value="True" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>"Creadoel" &lt;&gt; 'ClVt'</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInFilter" />
+    </Node>
+    <Node ToolID="4">
+      <GuiSettings Plugin="LockInGui.LockInSelect.LockInSelect">
+        <Position x="342" y="198" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <OrderChanged value="False" />
+          <CommaDecimal value="False" />
+          <SelectFields>
+            <SelectField field="MR" selected="True" rename="Motivo de Rechazo" />
+            <SelectField field="SG" selected="True" rename="Status" />
+            <SelectField field="*Unknown" selected="True" />
+          </SelectFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInSelect" />
+    </Node>
+    <Node ToolID="5">
+      <GuiSettings Plugin="LockInGui.LockInFormula.LockInFormula">
+        <Position x="426" y="198" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <ValidateBeforeRun value="True" />
+          <FormulaFields>
+            <FormulaField field="Volumen" type="V_String" expression="Replace(ltrim(rtrim(&quot;Volumen&quot;)),',','')" />
+            <FormulaField field="Cantidaddepedido" type="V_String" expression="Replace(ltrim(rtrim(&quot;Cantidaddepedido&quot;)),',','')" />
+            <FormulaField field="FePrefEnt." type="V_String" expression="ltrim(rtrim(&quot;FePrefEnt.&quot;))" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>Volumen=Replace(ltrim(rtrim("Volumen")),',','')
+Cantidaddepedido=Replace(ltrim(rtrim("Cantidaddepedido")),','...
+FePrefEnt.=ltrim(rtrim("FePrefEnt."))</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInFormula" />
+    </Node>
+    <Node ToolID="6">
+      <GuiSettings Plugin="LockInGui.LockInBrowse.LockInBrowse">
+        <Position x="426" y="138" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <CurrentTempFile>C:\ProgramData\Alteryx\Engine\Engine2_33864_51a52e7be4f50248811822aaad7f1343_\Engine_9536_7f04296a4b244c35a7b31e1b01733925_._AlteryxInDBBrowseCache_54d49f5ec7bb8f09b9f96c43babf04d3.yxdb</CurrentTempFile>
+          <TempFileDataProfiling />
+          <Layout>
+            <ViewMode>Single</ViewMode>
+            <ViewSize value="100" />
+            <View1>
+              <DefaultTab>Profile</DefaultTab>
+              <Hints>
+                <Table />
+              </Hints>
+            </View1>
+            <View2 />
+          </Layout>
+          <FirstNRecords>100000</FirstNRecords>
+          <UseCache value="False" />
+          <DataFromCache>False</DataFromCache>
+          <CacheKey>54d49f5ec7bb8f09b9f96c43babf04d3</CacheKey>
+          <TempFile>C:\ProgramData\Alteryx\Engine\Engine_9536_._AlteryxInDBBrowseCache_54d49f5ec7bb8f09b9f96c43babf04d3.yxdb</TempFile>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText><![CDATA[First 100000 records
+]]></DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInBrowse" />
+    </Node>
+    <Node ToolID="7">
+      <GuiSettings Plugin="LockInGui.LockInFormula.LockInFormula">
+        <Position x="714" y="186" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <ValidateBeforeRun value="True" />
+          <FormulaFields>
+            <FormulaField field="Doc.venta1" type="Int64" expression="CAST(&quot;Doc.venta&quot; as bigint)" />
+            <FormulaField field="Solic.1" type="Int32" expression="CAST(&quot;Solic.&quot; as bigint)" />
+            <FormulaField field="Material1" type="Int16" expression="CAST(&quot;Material&quot; as bigint)" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>Doc.venta1=CAST("Doc.venta" as bigint)
+Solic.1=CAST("Solic." as bigint)
+Material1=CAST("Material" as bigint)</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInFormula" />
+    </Node>
+    <Node ToolID="8">
+      <GuiSettings Plugin="LockInGui.LockInBrowse.LockInBrowse">
+        <Position x="810" y="138" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <CurrentTempFile>C:\ProgramData\Alteryx\Engine\Engine2_33864_51a52e7be4f50248811822aaad7f1343_\Engine_9536_d033f7462cb540ce9c4d8e230f206cfb_._AlteryxInDBBrowseCache_f4a422d9695c6641cdac5c19b81a090e.yxdb</CurrentTempFile>
+          <TempFileDataProfiling />
+          <Layout>
+            <ViewMode>Single</ViewMode>
+            <ViewSize value="100" />
+            <View1>
+              <DefaultTab>Profile</DefaultTab>
+              <Hints>
+                <Table />
+              </Hints>
+            </View1>
+            <View2 />
+          </Layout>
+          <FirstNRecords>100000</FirstNRecords>
+          <UseCache value="False" />
+          <DataFromCache>False</DataFromCache>
+          <CacheKey>f4a422d9695c6641cdac5c19b81a090e</CacheKey>
+          <TempFile>C:\ProgramData\Alteryx\Engine\Engine_9536_._AlteryxInDBBrowseCache_f4a422d9695c6641cdac5c19b81a090e.yxdb</TempFile>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText><![CDATA[First 100000 records
+]]></DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInBrowse" />
+    </Node>
+    <Node ToolID="9">
+      <GuiSettings Plugin="LockInGui.LockInSelect.LockInSelect">
+        <Position x="810" y="186" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <OrderChanged value="False" />
+          <CommaDecimal value="False" />
+          <SelectFields>
+            <SelectField field="*Unknown" selected="True" />
+          </SelectFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInSelect" />
+    </Node>
+    <Node ToolID="10">
+      <GuiSettings Plugin="LockInGui.LockInFormula.LockInFormula">
+        <Position x="906" y="186" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <ValidateBeforeRun value="True" />
+          <FormulaFields>
+            <FormulaField field="Fecha" type="V_String" expression="Right(&quot;Creadoel&quot;, 2) +'-'+Substring(&quot;Creadoel&quot;,6,2)+'-'+Left(&quot;Creadoel&quot;, 4)" />
+            <FormulaField field="Fecha de Entrega" type="V_String" expression="Right(&quot;FePrefEnt.&quot;, 2) +'-'+Substring(&quot;FePrefEnt.&quot;,6,2)+'-'+Left(&quot;FePrefEnt.&quot;, 4)" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>Fecha=Right("Creadoel", 2) +'-'+Substring("Creadoel",6,2)+'-'...
+Fecha de Entrega=Right("FePrefEnt.", 2) +'-'+Substring("FePre...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInFormula" />
+    </Node>
+    <Node ToolID="11">
+      <GuiSettings Plugin="LockInGui.LockInBrowse.LockInBrowse">
+        <Position x="1002" y="150" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <CurrentTempFile>C:\ProgramData\Alteryx\Engine\Engine2_33864_51a52e7be4f50248811822aaad7f1343_\Engine_9536_7fd740bf65bf4981b81fb9cc9c86eec1_._AlteryxInDBBrowseCache_080c2becc69482b4cdf21ac8032fb734.yxdb</CurrentTempFile>
+          <TempFileDataProfiling />
+          <Layout>
+            <ViewMode>Single</ViewMode>
+            <ViewSize value="100" />
+            <View1>
+              <DefaultTab>Profile</DefaultTab>
+              <Hints>
+                <Table />
+              </Hints>
+            </View1>
+            <View2 />
+          </Layout>
+          <FirstNRecords>100</FirstNRecords>
+          <UseCache value="True" />
+          <DataFromCache>False</DataFromCache>
+          <CacheKey>080c2becc69482b4cdf21ac8032fb734</CacheKey>
+          <TempFile>C:\ProgramData\Alteryx\Engine\Engine_9536_._AlteryxInDBBrowseCache_080c2becc69482b4cdf21ac8032fb734.yxdb</TempFile>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>First 100 records
+Caching enabled</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInBrowse" />
+    </Node>
+    <Node ToolID="12">
+      <GuiSettings Plugin="LockInGui.LockInFormula.LockInFormula">
+        <Position x="1002" y="186" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <ValidateBeforeRun value="True" />
+          <FormulaFields>
+            <FormulaField field="Fecha de Pedido" type="Date" expression="convert(date, &quot;Fecha&quot;, 105)" />
+            <FormulaField field="Fecha de Entrega_date" type="Double" expression="convert(date, &quot;Fecha de Entrega&quot;, 105)" />
+            <FormulaField field="Month" type="Double" expression="12" />
+            <FormulaField field="Year" type="Double" expression="2026" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>Fecha de Pedido=convert(date, "Fecha", 105)
+Fecha de Entrega_date=convert(date, "Fecha de Entrega", 105)
+Month=12
+...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInFormula" />
+    </Node>
+    <Node ToolID="13">
+      <GuiSettings Plugin="LockInGui.LockInBrowse.LockInBrowse">
+        <Position x="1098" y="150" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <CurrentTempFile>C:\ProgramData\Alteryx\Engine\Engine2_33864_51a52e7be4f50248811822aaad7f1343_\Engine_9536_55d4b88b59a94fe3bddd3724c4ea4172_._AlteryxInDBBrowseCache_6db911fd1de5a670e4bd4b8943dda762.yxdb</CurrentTempFile>
+          <TempFileDataProfiling />
+          <Layout>
+            <ViewMode>Single</ViewMode>
+            <ViewSize value="100" />
+            <View1>
+              <DefaultTab>Profile</DefaultTab>
+              <Hints>
+                <Table />
+              </Hints>
+            </View1>
+            <View2 />
+          </Layout>
+          <FirstNRecords>100</FirstNRecords>
+          <UseCache value="True" />
+          <DataFromCache>False</DataFromCache>
+          <CacheKey>6db911fd1de5a670e4bd4b8943dda762</CacheKey>
+          <TempFile>C:\ProgramData\Alteryx\Engine\Engine_9536_._AlteryxInDBBrowseCache_6db911fd1de5a670e4bd4b8943dda762.yxdb</TempFile>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>First 100 records
+Caching enabled</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInBrowse" />
+    </Node>
+    <Node ToolID="15">
+      <GuiSettings Plugin="LockInGui.LockInInput.LockInInput">
+        <Position x="54" y="354" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Connection>DOM</Connection>
+          <Query>"WarehousePanama"."dbo"."ClasesDePedidos"</Query>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>Source=DOM
+Query="WarehousePanama"."dbo"."Cla...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInInput" />
+    </Node>
+    <Node ToolID="16">
+      <GuiSettings Plugin="LockInGui.LockInBrowse.LockInBrowse">
+        <Position x="54" y="306" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <CurrentTempFile>C:\ProgramData\Alteryx\Engine\Engine2_33864_51a52e7be4f50248811822aaad7f1343_\Engine_9536_50b2f5752f234d759b3a78c8a4d958fa_._AlteryxInDBBrowseCache_207a04fffdabc67158d18cfe3cefd809.yxdb</CurrentTempFile>
+          <TempFileDataProfiling />
+          <Layout>
+            <ViewMode>Single</ViewMode>
+            <ViewSize value="100" />
+            <View1>
+              <DefaultTab>Profile</DefaultTab>
+              <Hints>
+                <Table />
+              </Hints>
+            </View1>
+            <View2 />
+          </Layout>
+          <FirstNRecords>100</FirstNRecords>
+          <UseCache value="True" />
+          <DataFromCache>False</DataFromCache>
+          <CacheKey>207a04fffdabc67158d18cfe3cefd809</CacheKey>
+          <TempFile>C:\ProgramData\Alteryx\Engine\Engine_9536_._AlteryxInDBBrowseCache_207a04fffdabc67158d18cfe3cefd809.yxdb</TempFile>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>First 100 records
+Caching enabled</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInBrowse" />
+    </Node>
+    <Node ToolID="17">
+      <GuiSettings Plugin="LockInGui.LockInJoin.LockInJoin">
+        <Position x="1098" y="234" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <JoinMode>LEFT</JoinMode>
+          <JoinFields>
+            <JoinInfo connection="Left">
+              <Field field="ClVt" />
+            </JoinInfo>
+            <JoinInfo connection="Right">
+              <Field field="Clase doc.ventas" />
+            </JoinInfo>
+          </JoinFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>Left Outer Join</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInJoin" />
+    </Node>
+    <Node ToolID="18">
+      <GuiSettings Plugin="LockInGui.LockInBrowse.LockInBrowse">
+        <Position x="1194" y="174" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <CurrentTempFile>C:\ProgramData\Alteryx\Engine\Engine2_33864_51a52e7be4f50248811822aaad7f1343_\Engine_9536_68c6ad41c9134d749a084fc537f58ebf_._AlteryxInDBBrowseCache_1085ce2f9659b58aa7fc77d8f84aa172.yxdb</CurrentTempFile>
+          <TempFileDataProfiling />
+          <Layout>
+            <ViewMode>Single</ViewMode>
+            <ViewSize value="100" />
+            <View1>
+              <DefaultTab>Profile</DefaultTab>
+              <Hints>
+                <Table />
+              </Hints>
+            </View1>
+            <View2 />
+          </Layout>
+          <FirstNRecords>100</FirstNRecords>
+          <UseCache value="False" />
+          <DataFromCache>False</DataFromCache>
+          <CacheKey>1085ce2f9659b58aa7fc77d8f84aa172</CacheKey>
+          <TempFile>C:\ProgramData\Alteryx\Engine\Engine_9536_._AlteryxInDBBrowseCache_1085ce2f9659b58aa7fc77d8f84aa172.yxdb</TempFile>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText><![CDATA[First 100 records
+]]></DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInBrowse" />
+    </Node>
+    <Node ToolID="19">
+      <GuiSettings Plugin="LockInGui.LockInFormula.LockInFormula">
+        <Position x="1206" y="234" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <ValidateBeforeRun value="True" />
+          <FormulaFields>
+            <FormulaField field="fecha mas 1" type="Date" expression="dateadd(day, 1, &quot;Fecha de Pedido&quot;)" />
+            <FormulaField field="Hls" type="Double" expression="(&quot;Volumen1&quot;/100000)*&quot;Signo&quot;" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>fecha mas 1=dateadd(day, 1, "Fecha de Pedido")
+Hls=("Volumen1"/100000)*"Signo"</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInFormula" />
+    </Node>
+    <Node ToolID="20">
+      <GuiSettings Plugin="LockInGui.LockInBrowse.LockInBrowse">
+        <Position x="1182" y="186" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <CurrentTempFile>C:\ProgramData\Alteryx\Engine\Engine2_33864_51a52e7be4f50248811822aaad7f1343_\Engine_9536_024687260d2548678ba253f97a5a8850_._AlteryxInDBBrowseCache_f1dfb0d59684c120ad9e54dcb5a155af.yxdb</CurrentTempFile>
+          <TempFileDataProfiling />
+          <Layout>
+            <ViewMode>Single</ViewMode>
+            <ViewSize value="100" />
+            <View1>
+              <DefaultTab>Profile</DefaultTab>
+              <Hints>
+                <Table />
+              </Hints>
+            </View1>
+            <View2 />
+          </Layout>
+          <FirstNRecords>100000</FirstNRecords>
+          <UseCache value="False" />
+          <DataFromCache>False</DataFromCache>
+          <CacheKey>f1dfb0d59684c120ad9e54dcb5a155af</CacheKey>
+          <TempFile>C:\ProgramData\Alteryx\Engine\Engine_9536_._AlteryxInDBBrowseCache_f1dfb0d59684c120ad9e54dcb5a155af.yxdb</TempFile>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText><![CDATA[First 100000 records
+]]></DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInBrowse" />
+    </Node>
+    <Node ToolID="22">
+      <GuiSettings Plugin="LockInGui.LockInFormula.LockInFormula">
+        <Position x="618" y="186" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <ValidateBeforeRun value="True" />
+          <FormulaFields>
+            <FormulaField field="Volumen1" type="V_String" expression="cast(&quot;Volumen&quot; as decimal(15, 4))" />
+            <FormulaField field="Cantidaddepedido1" type="V_String" expression="cast(&quot;Cantidaddepedido&quot; as decimal(15, 4))" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>Volumen1=cast("Volumen" as decimal(15, 4))
+Cantidaddepedido1=cast("Cantidaddepedido" as decimal(15, 4))</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInFormula" />
+    </Node>
+    <Node ToolID="23">
+      <GuiSettings Plugin="LockInGui.LockInInput.LockInInput">
+        <Position x="54" y="450" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Connection>DOM</Connection>
+          <Query>"WarehousePanama"."dbo"."EliminarMiller"</Query>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>Source=DOM
+Query="WarehousePanama"."dbo"."Eli...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInInput" />
+    </Node>
+    <Node ToolID="24">
+      <GuiSettings Plugin="LockInGui.LockInJoin.LockInJoin">
+        <Position x="1398" y="306" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <JoinMode>LEFT</JoinMode>
+          <JoinFields>
+            <JoinInfo connection="Left">
+              <Field field="Material" />
+            </JoinInfo>
+            <JoinInfo connection="Right">
+              <Field field="Material" />
+            </JoinInfo>
+          </JoinFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>Left Outer Join</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInJoin" />
+    </Node>
+    <Node ToolID="25">
+      <GuiSettings Plugin="LockInGui.LockInBrowse.LockInBrowse">
+        <Position x="1398" y="150" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <CurrentTempFile>C:\ProgramData\Alteryx\Engine\Engine2_33864_51a52e7be4f50248811822aaad7f1343_\Engine_9536_a6be655a987a4a9283b83a6a6d7c8ae0_._AlteryxInDBBrowseCache_76e8f6fe41bf61e61c47166e92af61dd.yxdb</CurrentTempFile>
+          <TempFileDataProfiling />
+          <Layout>
+            <ViewMode>Single</ViewMode>
+            <ViewSize value="100" />
+            <View1>
+              <DefaultTab>Profile</DefaultTab>
+              <Hints>
+                <Table />
+              </Hints>
+            </View1>
+            <View2 />
+          </Layout>
+          <FirstNRecords>100</FirstNRecords>
+          <UseCache value="False" />
+          <DataFromCache>False</DataFromCache>
+          <CacheKey>76e8f6fe41bf61e61c47166e92af61dd</CacheKey>
+          <TempFile>C:\ProgramData\Alteryx\Engine\Engine_9536_._AlteryxInDBBrowseCache_76e8f6fe41bf61e61c47166e92af61dd.yxdb</TempFile>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText><![CDATA[First 100 records
+]]></DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInBrowse" />
+    </Node>
+    <Node ToolID="26">
+      <GuiSettings Plugin="LockInGui.LockInFilter.LockInFilter">
+        <Position x="1494" y="306" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Mode>Custom</Mode>
+          <Expression>"ClVt" = 'ZNRP' or "ClVt" = 'ZNE1'</Expression>
+          <ValidateBeforeRun value="True" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>"ClVt" = 'ZNRP' or "ClVt" = 'ZNE1'</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInFilter" />
+    </Node>
+    <Node ToolID="27">
+      <GuiSettings Plugin="LockInGui.LockInSummarize.LockInSummarize">
+        <Position x="1710" y="414" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <SummarizeFields>
+            <SummarizeField field="Fecha de Pedido" action="GroupBy" rename="Fecha de Pedido" />
+            <SummarizeField field="Fecha DSR" action="GroupBy" rename="Fecha DSR" />
+            <SummarizeField field="Solic.1" action="GroupBy" rename="Solic" />
+            <SummarizeField field="Material1" action="GroupBy" rename="Material" />
+            <SummarizeField field="Hls" action="Sum" rename="Sum_Hls" />
+          </SummarizeFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInSummarize" />
+    </Node>
+    <Node ToolID="28">
+      <GuiSettings Plugin="LockInGui.LockInSelect.LockInSelect">
+        <Position x="1302" y="258" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <OrderChanged value="False" />
+          <CommaDecimal value="False" />
+          <SelectFields>
+            <SelectField field="fecha mas 1" selected="True" rename="Fecha DSR" />
+            <SelectField field="*Unknown" selected="True" />
+          </SelectFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInSelect" />
+    </Node>
+    <Node ToolID="29">
+      <GuiSettings Plugin="LockInGui.LockInBrowse.LockInBrowse">
+        <Position x="1722" y="342" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <CurrentTempFile>C:\ProgramData\Alteryx\Engine\Engine2_33864_51a52e7be4f50248811822aaad7f1343_\Engine_9536_a4ad98aad36a4a6faf7f0c2803582f1e_._AlteryxInDBBrowseCache_43ab7119beadf1c207c74a0ba45f4552.yxdb</CurrentTempFile>
+          <TempFileDataProfiling />
+          <Layout>
+            <View1>
+              <Hints>
+                <Table />
+              </Hints>
+            </View1>
+          </Layout>
+          <FirstNRecords>100</FirstNRecords>
+          <UseCache value="False" />
+          <DataFromCache>False</DataFromCache>
+          <CacheKey>43ab7119beadf1c207c74a0ba45f4552</CacheKey>
+          <TempFile>C:\ProgramData\Alteryx\Engine\Engine_9536_._AlteryxInDBBrowseCache_43ab7119beadf1c207c74a0ba45f4552.yxdb</TempFile>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText><![CDATA[First 100 records
+]]></DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInBrowse" />
+    </Node>
+    <Node ToolID="30">
+      <GuiSettings Plugin="LockInGui.LockInOutput.LockInOutput">
+        <Position x="1830" y="390" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FormatSpecificOptions />
+          <PreSQL />
+          <PostSQL />
+          <Table>dbo.Pedidos_M_2018</Table>
+          <CreateMode>Overwrite</CreateMode>
+          <NotMatchSelected value="False" />
+          <MatchSelected value="True" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>Table=dbo.Pedidos_M_2018</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInOutput" />
+    </Node>
+    <Node ToolID="31">
+      <GuiSettings Plugin="LockInGui.LockInSummarize.LockInSummarize">
+        <Position x="1806" y="282" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <SummarizeFields>
+            <SummarizeField field="Sum_Hls" action="Sum" rename="Sum_Sum_Hls" />
+            <SummarizeField field="Fecha de Pedido" action="GroupBy" rename="Fecha de Pedido" />
+            <SummarizeField field="Fecha DSR" action="GroupBy" rename="Fecha DSR" />
+          </SummarizeFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInSummarize" />
+    </Node>
+    <Node ToolID="33">
+      <GuiSettings Plugin="LockInGui.LockInSummarize.LockInSummarize">
+        <Position x="1590" y="162" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <SummarizeFields>
+            <SummarizeField field="Fecha de Pedido" action="GroupBy" rename="Fecha de Pedido" />
+            <SummarizeField field="Fecha de Entrega_date" action="GroupBy" rename="Fecha de Entrega_date" />
+            <SummarizeField field="Doc.venta" action="GroupBy" rename="Doc.venta" />
+            <SummarizeField field="Status" action="GroupBy" rename="Status" />
+            <SummarizeField field="ClPed" action="GroupBy" rename="ClPed" />
+            <SummarizeField field="CreadoPor" action="GroupBy" rename="CreadoPor" />
+            <SummarizeField field="Solic." action="GroupBy" rename="Solic." />
+            <SummarizeField field="Material" action="GroupBy" rename="Material" />
+            <SummarizeField field="Hls" action="Sum" rename="Sum_Hls" />
+          </SummarizeFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInSummarize" />
+    </Node>
+    <Node ToolID="34">
+      <GuiSettings Plugin="LockInGui.LockInBrowse.LockInBrowse">
+        <Position x="1590" y="114" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <CurrentTempFile>C:\ProgramData\Alteryx\Engine\Engine2_33864_51a52e7be4f50248811822aaad7f1343_\Engine_9536_e9566fcf6bfe44f790f494c0261806cc_._AlteryxInDBBrowseCache_1ecac4d510d3d55aa6467b4458440a92.yxdb</CurrentTempFile>
+          <TempFileDataProfiling />
+          <Layout>
+            <ViewMode>Single</ViewMode>
+            <ViewSize value="100" />
+            <View1>
+              <DefaultTab>Profile</DefaultTab>
+              <Hints>
+                <Table />
+              </Hints>
+            </View1>
+            <View2 />
+          </Layout>
+          <FirstNRecords>100</FirstNRecords>
+          <UseCache value="False" />
+          <DataFromCache>False</DataFromCache>
+          <CacheKey>1ecac4d510d3d55aa6467b4458440a92</CacheKey>
+          <TempFile>C:\ProgramData\Alteryx\Engine\Engine_9536_._AlteryxInDBBrowseCache_1ecac4d510d3d55aa6467b4458440a92.yxdb</TempFile>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText><![CDATA[First 100 records
+]]></DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInBrowse" />
+    </Node>
+    <Node ToolID="35">
+      <GuiSettings Plugin="LockInGui.LockInOutput.LockInOutput">
+        <Position x="1710" y="162" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FormatSpecificOptions />
+          <PreSQL />
+          <PostSQL />
+          <Table>dbo.Pedidos_Num_M_2020</Table>
+          <CreateMode>Overwrite</CreateMode>
+          <NotMatchSelected value="False" />
+          <MatchSelected value="True" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>Table=dbo.Pedidos_Num_M_2020</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInOutput" />
+    </Node>
+    <Node ToolID="36">
+      <GuiSettings Plugin="LockInGui.LockInBrowse.LockInBrowse">
+        <Position x="318" y="114" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <CurrentTempFile>C:\ProgramData\Alteryx\Engine\Engine2_33864_51a52e7be4f50248811822aaad7f1343_\Engine_9536_490d7bfcdcb64ae8a4ddc2d369fdc204_._AlteryxInDBBrowseCache_b8dd6d24fd80129172cb5874d524ed3c.yxdb</CurrentTempFile>
+          <TempFileDataProfiling />
+          <Layout>
+            <ViewMode>Single</ViewMode>
+            <ViewSize value="100" />
+            <View1>
+              <DefaultTab>Profile</DefaultTab>
+              <Hints>
+                <Table />
+              </Hints>
+            </View1>
+            <View2 />
+          </Layout>
+          <FirstNRecords>100000</FirstNRecords>
+          <UseCache value="False" />
+          <DataFromCache>False</DataFromCache>
+          <CacheKey>b8dd6d24fd80129172cb5874d524ed3c</CacheKey>
+          <TempFile>C:\ProgramData\Alteryx\Engine\Engine_9536_._AlteryxInDBBrowseCache_b8dd6d24fd80129172cb5874d524ed3c.yxdb</TempFile>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText><![CDATA[First 100000 records
+]]></DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInBrowse" />
+    </Node>
+    <Node ToolID="37">
+      <GuiSettings Plugin="LockInGui.LockInFormula.LockInFormula">
+        <Position x="438" y="54" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <ValidateBeforeRun value="True" />
+          <FormulaFields>
+            <FormulaField field="Volumen" type="V_String" expression="Replace(ltrim(&quot;Volumen&quot;),',','')" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>Volumen=Replace(ltrim("Volumen"),',','')</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInFormula" />
+    </Node>
+    <Node ToolID="38">
+      <GuiSettings Plugin="LockInGui.LockInBrowse.LockInBrowse">
+        <Position x="606" y="66" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <CurrentTempFile>C:\ProgramData\Alteryx\Engine\Engine2_33864_51a52e7be4f50248811822aaad7f1343_\Engine_9536_5f5f42f9cf0143b68a87d17399c883a4_._AlteryxInDBBrowseCache_9a44439974e31ce45ba2d571af617811.yxdb</CurrentTempFile>
+          <TempFileDataProfiling />
+          <Layout>
+            <View1>
+              <Hints>
+                <Table />
+              </Hints>
+            </View1>
+          </Layout>
+          <FirstNRecords>100</FirstNRecords>
+          <UseCache value="True" />
+          <DataFromCache>False</DataFromCache>
+          <CacheKey>9a44439974e31ce45ba2d571af617811</CacheKey>
+          <TempFile>C:\ProgramData\Alteryx\Engine\Engine_9536_._AlteryxInDBBrowseCache_9a44439974e31ce45ba2d571af617811.yxdb</TempFile>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>First 100 records
+Caching enabled</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInBrowse" />
+    </Node>
+    <Node ToolID="40">
+      <GuiSettings Plugin="LockInGui.LockInBrowse.LockInBrowse">
+        <Position x="1890" y="270" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <CurrentTempFile>C:\ProgramData\Alteryx\Engine\Engine2_33864_51a52e7be4f50248811822aaad7f1343_\Engine_9536_5e86b22338e04a54ad3200536d5e15a7_._AlteryxInDBBrowseCache_dacc3d9bd96fbcfa6219ec3b46775e3c.yxdb</CurrentTempFile>
+          <TempFileDataProfiling />
+          <Layout>
+            <ViewMode>Single</ViewMode>
+            <ViewSize value="100" />
+            <View1>
+              <DefaultTab>Profile</DefaultTab>
+              <Hints>
+                <Table />
+              </Hints>
+            </View1>
+            <View2 />
+          </Layout>
+          <FirstNRecords>100</FirstNRecords>
+          <UseCache value="False" />
+          <DataFromCache>False</DataFromCache>
+          <CacheKey>dacc3d9bd96fbcfa6219ec3b46775e3c</CacheKey>
+          <TempFile>C:\ProgramData\Alteryx\Engine\Engine_9536_._AlteryxInDBBrowseCache_dacc3d9bd96fbcfa6219ec3b46775e3c.yxdb</TempFile>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText><![CDATA[First 100 records
+]]></DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInBrowse" />
+    </Node>
+    <Node ToolID="41">
+      <GuiSettings Plugin="LockInGui.LockInBrowse.LockInBrowse">
+        <Position x="1554" y="414" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <CurrentTempFile>C:\ProgramData\Alteryx\Engine\Engine2_33864_51a52e7be4f50248811822aaad7f1343_\Engine_9536_d1f3f7ceda2c46919f204423f311b2be_._AlteryxInDBBrowseCache_1e4b5ba6c14571086bdb10e6a07e0f8a.yxdb</CurrentTempFile>
+          <TempFileDataProfiling />
+          <Layout>
+            <ViewMode>Single</ViewMode>
+            <ViewSize value="100" />
+            <View1>
+              <DefaultTab>Profile</DefaultTab>
+              <Hints>
+                <Table />
+              </Hints>
+            </View1>
+            <View2 />
+          </Layout>
+          <FirstNRecords>100000</FirstNRecords>
+          <UseCache value="False" />
+          <DataFromCache>False</DataFromCache>
+          <CacheKey>1e4b5ba6c14571086bdb10e6a07e0f8a</CacheKey>
+          <TempFile>C:\ProgramData\Alteryx\Engine\Engine_9536_._AlteryxInDBBrowseCache_1e4b5ba6c14571086bdb10e6a07e0f8a.yxdb</TempFile>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText><![CDATA[First 100000 records
+]]></DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInBrowse" />
+    </Node>
+    <Node ToolID="42">
+      <GuiSettings Plugin="LockInGui.LockInFilter.LockInFilter">
+        <Position x="1602" y="330" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Mode>Simple</Mode>
+          <Simple>
+            <Field>Hls</Field>
+            <Operator>IS NOT NULL</Operator>
+            <Operands />
+          </Simple>
+          <ValidateBeforeRun value="True" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>"Hls" IS NOT NULL</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInFilter" />
+    </Node>
+    <Node ToolID="44">
+      <GuiSettings Plugin="LockInGui.LockInSummarize.LockInSummarize">
+        <Position x="1266" y="126" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <SummarizeFields>
+            <SummarizeField field="Hls" action="Sum" rename="Sum_Hls" />
+          </SummarizeFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInSummarize" />
+    </Node>
+    <Node ToolID="45">
+      <GuiSettings Plugin="LockInGui.LockInBrowse.LockInBrowse">
+        <Position x="1326" y="102" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <CurrentTempFile>C:\ProgramData\Alteryx\Engine\Engine2_33864_51a52e7be4f50248811822aaad7f1343_\Engine_9536_f93d7e74b1244b579d243dda713ff17b_._AlteryxInDBBrowseCache_8504f8853faf6aea79dec292152d0b78.yxdb</CurrentTempFile>
+          <Layout>
+            <View1>
+              <Hints>
+                <Table />
+              </Hints>
+            </View1>
+          </Layout>
+          <FirstNRecords>100</FirstNRecords>
+          <UseCache value="False" />
+          <DataFromCache>False</DataFromCache>
+          <CacheKey>8504f8853faf6aea79dec292152d0b78</CacheKey>
+          <TempFile>C:\ProgramData\Alteryx\Engine\Engine_9536_._AlteryxInDBBrowseCache_8504f8853faf6aea79dec292152d0b78.yxdb</TempFile>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText><![CDATA[First 100 records
+]]></DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInBrowse" />
+    </Node>
+    <Node ToolID="46">
+      <GuiSettings Plugin="LockInGui.LockInBrowse.LockInBrowse">
+        <Position x="714" y="138" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <CurrentTempFile>C:\ProgramData\Alteryx\Engine\Engine2_33864_51a52e7be4f50248811822aaad7f1343_\Engine_9536_1162cef2d41249529cce79c1377c6dff_._AlteryxInDBBrowseCache_ea4fca89def9fce1a8fba2c40b86f4f9.yxdb</CurrentTempFile>
+          <TempFileDataProfiling />
+          <Layout>
+            <ViewMode>Single</ViewMode>
+            <ViewSize value="100" />
+            <View1>
+              <DefaultTab>Profile</DefaultTab>
+              <Hints>
+                <Table />
+              </Hints>
+            </View1>
+            <View2 />
+          </Layout>
+          <FirstNRecords>100000</FirstNRecords>
+          <UseCache value="False" />
+          <DataFromCache>False</DataFromCache>
+          <CacheKey>ea4fca89def9fce1a8fba2c40b86f4f9</CacheKey>
+          <TempFile>C:\ProgramData\Alteryx\Engine\Engine_9536_._AlteryxInDBBrowseCache_ea4fca89def9fce1a8fba2c40b86f4f9.yxdb</TempFile>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText><![CDATA[First 100000 records
+]]></DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInBrowse" />
+    </Node>
+    <Node ToolID="47">
+      <GuiSettings Plugin="LockInGui.LockInFilter.LockInFilter">
+        <Position x="522" y="198" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Mode>Simple</Mode>
+          <Simple>
+            <Field>FePrefEnt.</Field>
+            <Operator>IS NOT NULL</Operator>
+            <Operands />
+          </Simple>
+          <ValidateBeforeRun value="True" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>"FePrefEnt." IS NOT NULL</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInFilter" />
+    </Node>
+    <Node ToolID="48">
+      <GuiSettings Plugin="LockInGui.LockInBrowse.LockInBrowse">
+        <Position x="582" y="270" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <CurrentTempFile>C:\ProgramData\Alteryx\Engine\Engine2_33864_51a52e7be4f50248811822aaad7f1343_\Engine_9536_20d0c063353f47a49a742ae29e44bc02_._AlteryxInDBBrowseCache_5dbda04091c31e0921628a11a749b52f.yxdb</CurrentTempFile>
+          <TempFileDataProfiling />
+          <Layout>
+            <ViewMode>Single</ViewMode>
+            <ViewSize value="100" />
+            <View1>
+              <DefaultTab>Profile</DefaultTab>
+              <Hints>
+                <Table />
+              </Hints>
+            </View1>
+            <View2 />
+          </Layout>
+          <FirstNRecords>100</FirstNRecords>
+          <UseCache value="True" />
+          <DataFromCache>False</DataFromCache>
+          <CacheKey>5dbda04091c31e0921628a11a749b52f</CacheKey>
+          <TempFile>C:\ProgramData\Alteryx\Engine\Engine_9536_._AlteryxInDBBrowseCache_5dbda04091c31e0921628a11a749b52f.yxdb</TempFile>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>First 100 records
+Caching enabled</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="LockInEngine.dll" EngineDllEntryPoint="AlteryxLockInBrowse" />
+    </Node>
+  </Nodes>
+  <Connections>
+    <Connection>
+      <Origin ToolID="1" Connection="Output" />
+      <Destination ToolID="2" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="2" Connection="Output" />
+      <Destination ToolID="3" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="3" Connection="True" />
+      <Destination ToolID="4" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="3" Connection="True" />
+      <Destination ToolID="36" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="4" Connection="Output" />
+      <Destination ToolID="5" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="4" Connection="Output" />
+      <Destination ToolID="37" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="5" Connection="Output" />
+      <Destination ToolID="6" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="5" Connection="Output" />
+      <Destination ToolID="47" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="7" Connection="Output" />
+      <Destination ToolID="8" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="7" Connection="Output" />
+      <Destination ToolID="9" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="9" Connection="Output" />
+      <Destination ToolID="10" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="10" Connection="Output" />
+      <Destination ToolID="11" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="10" Connection="Output" />
+      <Destination ToolID="12" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="12" Connection="Output" />
+      <Destination ToolID="13" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="12" Connection="Output" />
+      <Destination ToolID="17" Connection="Left" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="15" Connection="Output" />
+      <Destination ToolID="17" Connection="Right" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="15" Connection="Output" />
+      <Destination ToolID="16" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="17" Connection="Output" />
+      <Destination ToolID="18" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="17" Connection="Output" />
+      <Destination ToolID="19" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="19" Connection="Output" />
+      <Destination ToolID="20" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="19" Connection="Output" />
+      <Destination ToolID="28" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="19" Connection="Output" />
+      <Destination ToolID="44" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="22" Connection="Output" />
+      <Destination ToolID="7" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="22" Connection="Output" />
+      <Destination ToolID="46" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="23" Connection="Output" />
+      <Destination ToolID="24" Connection="Right" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="28" Connection="Output" />
+      <Destination ToolID="24" Connection="Left" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="24" Connection="Output" />
+      <Destination ToolID="25" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="24" Connection="Output" />
+      <Destination ToolID="26" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="26" Connection="False" />
+      <Destination ToolID="33" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="26" Connection="False" />
+      <Destination ToolID="41" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="26" Connection="False" />
+      <Destination ToolID="42" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="27" Connection="Output" />
+      <Destination ToolID="29" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="27" Connection="Output" />
+      <Destination ToolID="30" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="30" Connection="Output" />
+      <Destination ToolID="31" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="31" Connection="Output" />
+      <Destination ToolID="40" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="33" Connection="Output" />
+      <Destination ToolID="34" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="33" Connection="Output" />
+      <Destination ToolID="35" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="37" Connection="Output" />
+      <Destination ToolID="38" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="42" Connection="True" />
+      <Destination ToolID="27" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="44" Connection="Output" />
+      <Destination ToolID="45" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="47" Connection="True" />
+      <Destination ToolID="22" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="47" Connection="False" />
+      <Destination ToolID="48" Connection="Input" />
+    </Connection>
+  </Connections>
+  <Properties>
+    <Memory default="True" />
+    <GlobalRecordLimit value="0" />
+    <TempFiles default="True" />
+    <Annotation on="True" includeToolName="False" />
+    <ConvErrorLimit value="10" />
+    <ConvErrorLimit_Stop value="False" />
+    <CancelOnError value="False" />
+    <DisableBrowse value="True" />
+    <EnablePerformanceProfiling value="False" />
+    <RunWithE2 value="True" />
+    <DefaultTZ value="Local" />
+    <PredictiveToolsCodePage value="1252" />
+    <DisableAllOutput value="False" />
+    <ShowAllMacroMessages value="False" />
+    <ShowConnectionStatusIsOn value="True" />
+    <ShowConnectionStatusOnlyWhenRunning value="True" />
+    <ZoomLevel value="0" />
+    <LayoutType>Horizontal</LayoutType>
+    <IsTemplate value="False" />
+    <MetaInfo>
+      <NameIsFileName value="True" />
+      <Name>Pedidos_Alterno_Nuevo2</Name>
+      <Description />
+      <RootToolName />
+      <ToolVersion />
+      <ToolInDb value="False" />
+      <CategoryName />
+      <SearchTags />
+      <Author />
+      <Company />
+      <Copyright />
+      <DescriptionLink actual="" displayed="" />
+      <Example>
+        <Description />
+        <File />
+      </Example>
+      <WorkflowId value="08b4f11c-0f3a-4c45-ab45-02673a5fe4e7" />
+      <Telemetry>
+        <PreviousWorkflowId value="c1c67e9f-ea91-4a93-beec-fb23007c4b18" />
+        <OriginWorkflowId value="c1c67e9f-ea91-4a93-beec-fb23007c4b18" />
+      </Telemetry>
+      <PlatformWorkflowId value="" />
+    </MetaInfo>
+    <Events>
+      <Enabled value="True" />
+    </Events>
+  </Properties>
+</AlteryxDocument>
