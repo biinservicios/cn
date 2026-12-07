@@ -1,6 +1,10 @@
 -- ============================================================================
 -- VENTAS CIERRE + FACT + PEDIDOS - Traduccion a SQL de 3 workflows de Alteryx
--- VERSION v1 (06-dic-2026)
+-- VERSION v1 PRUEBA (07-dic-2026)
+--
+-- VERSION DE PRUEBA: todas las tablas de salida llevan el sufijo _PRUEBA
+-- para comparar contra las tablas que genera Alteryx. No toca las tablas
+-- de produccion. La Parte 2 lee 2018_Mes_D_Fact2_PRUEBA.
 --
 -- Workflows traducidos:
 --   1. Vol_Ingreso_Descuentos_EFICIENTE_2018_1_Nuevo_CIERRE_New_Regalias
@@ -306,7 +310,7 @@ CROSS APPLY (
 -- ----------------------------------------------------------------------------
 -- 1.7 Salida 2018_Mes_D: por dia, cliente y material (88, 149, 89, 142, 143, 152)
 -- ----------------------------------------------------------------------------
-IF OBJECT_ID('dbo.[2018_Mes_D]', 'U') IS NOT NULL DROP TABLE dbo.[2018_Mes_D];
+IF OBJECT_ID('dbo.[2018_Mes_D_PRUEBA]', 'U') IS NOT NULL DROP TABLE dbo.[2018_Mes_D_PRUEBA];
 
 SELECT
     [CodCliente]                 AS [Customer Code],
@@ -323,14 +327,14 @@ SELECT
     SUM([HL_Rewards])            AS [HL_Rewards],
     SUM([Desc_NCr])              AS [Desc_NCr],
     CAST(REPLACE([Fecha], '.', '-') AS DATE) AS [Calendar Day]
-INTO [dbo].[2018_Mes_D]
+INTO [dbo].[2018_Mes_D_PRUEBA]
 FROM #detalle
 GROUP BY [Fecha], [CodCliente], [Material];
 
 -- ----------------------------------------------------------------------------
 -- 1.8 Salida 2018_Mes: por mes, material y cliente (146, 153, 154)
 -- ----------------------------------------------------------------------------
-IF OBJECT_ID('dbo.[2018_Mes]', 'U') IS NOT NULL DROP TABLE dbo.[2018_Mes];
+IF OBJECT_ID('dbo.[2018_Mes_PRUEBA]', 'U') IS NOT NULL DROP TABLE dbo.[2018_Mes_PRUEBA];
 
 SELECT
     [Calendar Month],
@@ -347,7 +351,7 @@ SELECT
     SUM([Desc_Rewards])          AS [Desc_Rewards],
     SUM([HL_Rewards])            AS [HL_Rewards],
     SUM([Desc_NCr])              AS [Desc_NCr]
-INTO [dbo].[2018_Mes]
+INTO [dbo].[2018_Mes_PRUEBA]
 FROM #detalle
 GROUP BY [Calendar Month], [Material], [CodCliente];
 
@@ -355,7 +359,7 @@ GROUP BY [Calendar Month], [Material], [CodCliente];
 -- 1.9 Salida 2018_Mes_BTL: por mes con detalle BTL en dolares (162, 165)
 --     Los nombres de columna son los del Summarize, sin renombrar.
 -- ----------------------------------------------------------------------------
-IF OBJECT_ID('dbo.[2018_Mes_BTL]', 'U') IS NOT NULL DROP TABLE dbo.[2018_Mes_BTL];
+IF OBJECT_ID('dbo.[2018_Mes_BTL_PRUEBA]', 'U') IS NOT NULL DROP TABLE dbo.[2018_Mes_BTL_PRUEBA];
 
 SELECT
     [Calendar Month],
@@ -377,14 +381,14 @@ SELECT
     SUM([Desc_Rewards])          AS [Sum_Desc_Rewards],
     SUM([HL_Rewards])            AS [Sum_HL_Rewards],
     SUM([Desc_NCr])              AS [Sum_Desc_NCr]
-INTO [dbo].[2018_Mes_BTL]
+INTO [dbo].[2018_Mes_BTL_PRUEBA]
 FROM #detalle
 GROUP BY [Calendar Month], [Material], [CodCliente];
 
 -- ----------------------------------------------------------------------------
 -- 1.10 Salida 2018_Mes_BTL_2: por dia con detalle BTL en dolares (277, 278, 279)
 -- ----------------------------------------------------------------------------
-IF OBJECT_ID('dbo.[2018_Mes_BTL_2]', 'U') IS NOT NULL DROP TABLE dbo.[2018_Mes_BTL_2];
+IF OBJECT_ID('dbo.[2018_Mes_BTL_2_PRUEBA]', 'U') IS NOT NULL DROP TABLE dbo.[2018_Mes_BTL_2_PRUEBA];
 
 SELECT
     [Fecha],
@@ -407,7 +411,7 @@ SELECT
     SUM([Desc_NCr])              AS [Desc_NCr],
     SUM([Desc_Rewards])          AS [Desc_Rewards],
     SUM([HL_Rewards])            AS [HL_Rewards]
-INTO [dbo].[2018_Mes_BTL_2]
+INTO [dbo].[2018_Mes_BTL_2_PRUEBA]
 FROM #detalle
 GROUP BY [Fecha], [Calendar Month], [CodCliente], [Material];
 
@@ -415,7 +419,7 @@ GROUP BY [Fecha], [Calendar Month], [CodCliente], [Material];
 -- 1.11 Salida 2018_Mes_D_Fact2: por documento y factura, con clase de pedido
 --      (179, 173, 168, 169, 175, 221-223, 224, 225, 177)
 -- ----------------------------------------------------------------------------
-IF OBJECT_ID('dbo.[2018_Mes_D_Fact2]', 'U') IS NOT NULL DROP TABLE dbo.[2018_Mes_D_Fact2];
+IF OBJECT_ID('dbo.[2018_Mes_D_Fact2_PRUEBA]', 'U') IS NOT NULL DROP TABLE dbo.[2018_Mes_D_Fact2_PRUEBA];
 
 SELECT
     g.[Doc.ventas]               AS [Doc.venta],
@@ -438,7 +442,7 @@ SELECT
     CAST(REPLACE(g.[Fecha], '.', '-') AS DATE) AS [Calendar Day],
     pc.[Doc._venta],
     pc.[ClPed]
-INTO [dbo].[2018_Mes_D_Fact2]
+INTO [dbo].[2018_Mes_D_Fact2_PRUEBA]
 FROM (
     SELECT
         [Doc.ventas], [Fecha], [Factura], [CodCliente], [Material], [ClFac], [NumeroPedido],
@@ -466,7 +470,7 @@ LEFT JOIN (
 -- 1.12 Salida 2018_Mes_D_Fact2_REG: igual a la anterior mas gsi_btl,
 --      descuento_btl y excise (328, 320-327)
 -- ----------------------------------------------------------------------------
-IF OBJECT_ID('dbo.[2018_Mes_D_Fact2_REG]', 'U') IS NOT NULL DROP TABLE dbo.[2018_Mes_D_Fact2_REG];
+IF OBJECT_ID('dbo.[2018_Mes_D_Fact2_REG_PRUEBA]', 'U') IS NOT NULL DROP TABLE dbo.[2018_Mes_D_Fact2_REG_PRUEBA];
 
 SELECT
     g.[Doc.ventas]               AS [Doc.venta],
@@ -492,7 +496,7 @@ SELECT
     CAST(REPLACE(g.[Fecha], '.', '-') AS DATE) AS [Calendar Day],
     pc.[Doc._venta],
     pc.[ClPed]
-INTO [dbo].[2018_Mes_D_Fact2_REG]
+INTO [dbo].[2018_Mes_D_Fact2_REG_PRUEBA]
 FROM (
     SELECT
         [Doc.ventas], [Fecha], [Factura], [CodCliente], [Material], [ClFac], [NumeroPedido],
@@ -526,7 +530,7 @@ LEFT JOIN (
 --   Los nombres de columna son los que genera el Join de Alteryx: la columna
 --   Doc._venta que ya traia 2018_Mes_D_Fact2 queda como R_Doc._venta.
 -- ============================================================================
-IF OBJECT_ID('dbo.[2018_Mes_D_Fact]', 'U') IS NOT NULL DROP TABLE dbo.[2018_Mes_D_Fact];
+IF OBJECT_ID('dbo.[2018_Mes_D_Fact_PRUEBA]', 'U') IS NOT NULL DROP TABLE dbo.[2018_Mes_D_Fact_PRUEBA];
 
 SELECT
     cp.[Doc._venta],
@@ -551,14 +555,14 @@ SELECT
     f.[Calendar Day],
     f.[Doc._venta]               AS [R_Doc._venta],
     f.[ClPed]
-INTO [dbo].[2018_Mes_D_Fact]
+INTO [dbo].[2018_Mes_D_Fact_PRUEBA]
 FROM (
     SELECT [Doc._venta], [CreadoPor]
     FROM [dbo].[Pedidos]
     WHERE [CreadoPor] IS NOT NULL
     GROUP BY [Doc._venta], [CreadoPor]
 ) cp
-RIGHT JOIN [dbo].[2018_Mes_D_Fact2] f ON cp.[Doc._venta] = f.[Doc.venta];
+RIGHT JOIN [dbo].[2018_Mes_D_Fact2_PRUEBA] f ON cp.[Doc._venta] = f.[Doc.venta];
 
 -- ============================================================================
 -- PARTE 3: Pedidos_Alterno_Nuevo2 - Salidas Pedidos_Num_M_2020 y Pedidos_M_2018
@@ -617,7 +621,7 @@ WHERE NOT (p.[ClVt] = 'ZNRP' OR p.[ClVt] = 'ZNE1');
 -- ----------------------------------------------------------------------------
 -- 3.3 Salida Pedidos_Num_M_2020: por pedido (33, 35)
 -- ----------------------------------------------------------------------------
-IF OBJECT_ID('dbo.[Pedidos_Num_M_2020]', 'U') IS NOT NULL DROP TABLE dbo.[Pedidos_Num_M_2020];
+IF OBJECT_ID('dbo.[Pedidos_Num_M_2020_PRUEBA]', 'U') IS NOT NULL DROP TABLE dbo.[Pedidos_Num_M_2020_PRUEBA];
 
 SELECT
     [Fecha de Pedido],
@@ -629,7 +633,7 @@ SELECT
     [Solic.],
     [Material],
     SUM([Hls])                   AS [Sum_Hls]
-INTO [dbo].[Pedidos_Num_M_2020]
+INTO [dbo].[Pedidos_Num_M_2020_PRUEBA]
 FROM #ped
 GROUP BY [Fecha de Pedido], [Fecha de Entrega_date], [Doc.venta], [Status], [ClPed], [CreadoPor], [Solic.], [Material];
 
@@ -637,7 +641,7 @@ GROUP BY [Fecha de Pedido], [Fecha de Entrega_date], [Doc.venta], [Status], [ClP
 -- 3.4 Salida Pedidos_M_2018: por fecha, cliente y material (42, 27, 30)
 --     Es la tabla que lee el script del DSR.
 -- ----------------------------------------------------------------------------
-IF OBJECT_ID('dbo.[Pedidos_M_2018]', 'U') IS NOT NULL DROP TABLE dbo.[Pedidos_M_2018];
+IF OBJECT_ID('dbo.[Pedidos_M_2018_PRUEBA]', 'U') IS NOT NULL DROP TABLE dbo.[Pedidos_M_2018_PRUEBA];
 
 SELECT
     [Fecha de Pedido],
@@ -645,7 +649,7 @@ SELECT
     [Solic.1]                    AS [Solic],
     [Material1]                  AS [Material],
     SUM([Hls])                   AS [Sum_Hls]
-INTO [dbo].[Pedidos_M_2018]
+INTO [dbo].[Pedidos_M_2018_PRUEBA]
 FROM #ped
 WHERE [Hls] IS NOT NULL
 GROUP BY [Fecha de Pedido], [Fecha DSR], [Solic.1], [Material1];
@@ -664,4 +668,4 @@ DROP TABLE #ped_filas;
 DROP TABLE #ped;
 
 PRINT 'Ventas Cierre, Fact y Pedidos v1 ejecutado correctamente.';
-PRINT 'Tablas: 2018_Mes_D, 2018_Mes, 2018_Mes_BTL, 2018_Mes_BTL_2, 2018_Mes_D_Fact2, 2018_Mes_D_Fact2_REG, 2018_Mes_D_Fact, Pedidos_Num_M_2020, Pedidos_M_2018';
+PRINT 'Tablas de prueba creadas con sufijo _PRUEBA';
