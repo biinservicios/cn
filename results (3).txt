@@ -1,725 +1,667 @@
 -- ============================================================================
--- DSR (Daily Sales Report) SQL Translation from Alteryx Workflow
--- VERSION v5 - DiaSemana1 + Inglés/Español fields in Daily output
--- Output tables: DSR_M_2018_Reloaded_2, DSR_08_2018_Reloaded_Daily_2
+-- VENTAS CIERRE + FACT + PEDIDOS - Traduccion a SQL de 3 workflows de Alteryx
+-- VERSION v1 (06-dic-2026)
+--
+-- Workflows traducidos:
+--   1. Vol_Ingreso_Descuentos_EFICIENTE_2018_1_Nuevo_CIERRE_New_Regalias
+--   2. Fact_Table_Nuevo
+--   3. Pedidos_Alterno_Nuevo2
+--
+-- Tablas de salida (todas se reemplazan completas, igual que en Alteryx):
+--   PARTE 1: 2018_Mes_D, 2018_Mes, 2018_Mes_BTL, 2018_Mes_BTL_2,
+--            2018_Mes_D_Fact2, 2018_Mes_D_Fact2_REG
+--   PARTE 2: 2018_Mes_D_Fact
+--   PARTE 3: Pedidos_Num_M_2020, Pedidos_M_2018
+--
+-- Tablas de entrada: Ventas_Cierre, REGALIAS_2_CIERRE, Pedidos, DM_D&H,
+--   Cuentas_PA_Nuevas_2, Materiales, EliminarMiller, ClasesDePedidos
+--
+-- Notas:
+--   - Los archivos CSV de C:\SAP_DATA que generaba Alteryx no salen de este
+--     script. Si se necesitan, se generan en Pentaho con Table input mas
+--     Text file output leyendo las tablas de salida.
+--   - El archivo Evita_Error_Utilizacion.xlsx ya no se usa. Solo servia para
+--     garantizar las columnas BTL del CrossTab. Aqui las columnas son fijas.
+--   - Los campos Month y Year que se actualizaban a mano cada mes en el
+--     workflow de Pedidos no llegaban a ninguna tabla de salida. No se incluyen.
+--   - Las tablas temporales (#) requieren que todo el script corra en la
+--     misma conexion (un solo paso Execute SQL script).
 -- ============================================================================
 
--- Clean up existing tables
-IF OBJECT_ID('dbo.[DSR_M_2018_Reloaded_2]', 'U') IS NOT NULL DROP TABLE dbo.[DSR_M_2018_Reloaded_2];
-IF OBJECT_ID('dbo.[DSR_08_2018_Reloaded_Daily_2]', 'U') IS NOT NULL DROP TABLE dbo.[DSR_08_2018_Reloaded_Daily_2];
+SET NOCOUNT ON;
+
+IF OBJECT_ID('tempdb..#ventas')     IS NOT NULL DROP TABLE #ventas;
+IF OBJECT_ID('tempdb..#reg_filas')  IS NOT NULL DROP TABLE #reg_filas;
+IF OBJECT_ID('tempdb..#regalias')   IS NOT NULL DROP TABLE #regalias;
+IF OBJECT_ID('tempdb..#reg_grupo')  IS NOT NULL DROP TABLE #reg_grupo;
+IF OBJECT_ID('tempdb..#btl')        IS NOT NULL DROP TABLE #btl;
+IF OBJECT_ID('tempdb..#base')       IS NOT NULL DROP TABLE #base;
+IF OBJECT_ID('tempdb..#detalle')    IS NOT NULL DROP TABLE #detalle;
+IF OBJECT_ID('tempdb..#ped_filas')  IS NOT NULL DROP TABLE #ped_filas;
+IF OBJECT_ID('tempdb..#ped')        IS NOT NULL DROP TABLE #ped;
 
 -- ============================================================================
--- PART 1: DSR_M_2018_Reloaded_2 (Main DSR Report)
+-- PARTE 1: Vol_Ingreso_Descuentos (ventas de cierre con regalias)
 -- ============================================================================
 
-;WITH
-CurrentDaySales AS (
-    SELECT [Customer Code], [Material],
-        [NTO] AS [NTODia], [Sales Volume (HL) - BIL] AS [HlsDia]
-    FROM [dbo].[2018_Mes_D]
-    WHERE [Calendar Day] = CAST(GETDATE() AS DATE)
-),
-
-LYDaySales AS (
-    SELECT [Customer Code], [Material],
-        [NTO] AS [NTODiaLY], [Sales Volume (HL) - BIL] AS [HlsDiaLY]
-    FROM [dbo].[2017_M_D]
-    WHERE [Calendar Day] = CAST(DATEADD(YEAR, -1, GETDATE()) AS DATE)
-),
-
-PedidosToday AS (
-    SELECT [Solic] AS [Customer Code], [Material], [Sum_Hls] AS [HlsPedidos]
-    FROM [dbo].[Pedidos_M_2018]
-    WHERE [Fecha DSR] = CAST(GETDATE() AS DATE)
-),
-
-CurrentMonthSales AS (
-    SELECT [Customer Code], [Material],
-        [NTO] AS [NTOMes], [Sales Volume (HL) - BIL] AS [HlsMes]
-    FROM [dbo].[2018_Mes]
-),
-
-LYMonthSales AS (
-    SELECT [Customer Code], [Material],
-        SUM([Sales Volume (HL) - BIL]) AS [Sum_HlsMesLY], SUM([NTO]) AS [Sum_NTOMesLY]
-    FROM [dbo].[2017_M_D]
-    WHERE [Calendar Day] <= CAST(DATEADD(YEAR, -1, GETDATE()) AS DATE)
-    GROUP BY [Customer Code], [Material]
-),
-
-MonthSummary AS (
-    SELECT [Customer Code], [Material],
-        ISNULL(SUM([NTOMes]), 0) AS [NTOMes], ISNULL(SUM([HlsMes]), 0) AS [HlsMes],
-        ISNULL(SUM([HlsMesLY]), 0) AS [HlsMesLY], ISNULL(SUM([NTOMesLY]), 0) AS [NTOMesLY]
-    FROM (
-        SELECT [Customer Code], [Material], [NTOMes], [HlsMes],
-               CAST(NULL AS FLOAT) AS [HlsMesLY], CAST(NULL AS FLOAT) AS [NTOMesLY]
-        FROM CurrentMonthSales
-        UNION ALL
-        SELECT [Customer Code], [Material], CAST(NULL AS FLOAT), CAST(NULL AS FLOAT),
-               [Sum_HlsMesLY], [Sum_NTOMesLY]
-        FROM LYMonthSales
-    ) x
-    GROUP BY [Customer Code], [Material]
-),
-
-MonthWithYTD AS (
-    SELECT [Customer Code], [Material],
-        [NTOMes], [HlsMes], [HlsMesLY], [NTOMesLY],
-        [HlsMes] AS [HlsYTD], [NTOMes] AS [NTOYTD],
-        [HlsMesLY] AS [HlsYTDLY], [NTOMesLY] AS [NTOYTDLY]
-    FROM MonthSummary
-),
-
-YTD_Current AS (
-    SELECT [Customer Code], [Material],
-        SUM([Sales Volume (HL) - BIL]) AS [HlsYTD], SUM([NTO]) AS [NTOYTD]
-    FROM [dbo].[Esqueleto_2017_2018_c_NTO]
-    WHERE [Calendar Month] >= FORMAT(DATEFROMPARTS(YEAR(GETDATE()), 1, 1), 'yyyy.MM')
-    AND [Calendar Month] < FORMAT(DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1), 'yyyy.MM')
-    GROUP BY [Customer Code], [Material]
-),
-
-YTD_LY AS (
-    SELECT [Customer Code], [Material],
-        SUM([Sales Volume (HL) - BIL]) AS [HlsYTDLY], SUM([NTO]) AS [NTOYTDLY]
-    FROM [dbo].[Esqueleto_2017_2018_c_NTO]
-    WHERE [Calendar Month] >= FORMAT(DATEFROMPARTS(YEAR(GETDATE()) - 1, 1, 1), 'yyyy.MM')
-     AND [Calendar Month] < FORMAT(DATEFROMPARTS(YEAR(GETDATE()) - 1, MONTH(GETDATE()), 1), 'yyyy.MM')
-    GROUP BY [Customer Code], [Material]
-),
-
-EsqueletoYTD AS (
-    SELECT [Customer Code], [Material],
-        ISNULL(SUM([HlsYTD]), 0) AS [HlsYTD], ISNULL(SUM([NTOYTD]), 0) AS [NTOYTD],
-        ISNULL(SUM([HlsYTDLY]), 0) AS [HlsYTDLY], ISNULL(SUM([NTOYTDLY]), 0) AS [NTOYTDLY]
-    FROM (
-        SELECT [Customer Code], [Material], [HlsYTD], [NTOYTD],
-               CAST(NULL AS FLOAT) AS [HlsYTDLY], CAST(NULL AS FLOAT) AS [NTOYTDLY]
-        FROM YTD_Current
-        UNION ALL
-        SELECT [Customer Code], [Material], CAST(NULL AS FLOAT), CAST(NULL AS FLOAT),
-               [HlsYTDLY], [NTOYTDLY]
-        FROM YTD_LY
-    ) x
-    GROUP BY [Customer Code], [Material]
-),
-
-AllStreams_Unioned AS (
-    SELECT [Customer Code], [Material],
-           [NTODia], [HlsDia],
-           CAST(NULL AS FLOAT) AS [NTODiaLY], CAST(NULL AS FLOAT) AS [HlsDiaLY],
-           CAST(NULL AS FLOAT) AS [HlsPedidos],
-           CAST(NULL AS FLOAT) AS [NTOMes], CAST(NULL AS FLOAT) AS [HlsMes],
-           CAST(NULL AS FLOAT) AS [NTOMesLY], CAST(NULL AS FLOAT) AS [HlsMesLY],
-           CAST(NULL AS FLOAT) AS [NTOYTD], CAST(NULL AS FLOAT) AS [HlsYTD],
-           CAST(NULL AS FLOAT) AS [NTOYTDLY], CAST(NULL AS FLOAT) AS [HlsYTDLY]
-    FROM CurrentDaySales
-    UNION ALL
-    SELECT [Customer Code], [Material],
-           CAST(NULL AS FLOAT), CAST(NULL AS FLOAT),
-           [NTODiaLY], [HlsDiaLY], CAST(NULL AS FLOAT),
-           CAST(NULL AS FLOAT), CAST(NULL AS FLOAT),
-           CAST(NULL AS FLOAT), CAST(NULL AS FLOAT),
-           CAST(NULL AS FLOAT), CAST(NULL AS FLOAT),
-           CAST(NULL AS FLOAT), CAST(NULL AS FLOAT)
-    FROM LYDaySales
-    UNION ALL
-    SELECT [Customer Code], [Material],
-           CAST(NULL AS FLOAT), CAST(NULL AS FLOAT),
-           CAST(NULL AS FLOAT), CAST(NULL AS FLOAT), [HlsPedidos],
-           CAST(NULL AS FLOAT), CAST(NULL AS FLOAT),
-           CAST(NULL AS FLOAT), CAST(NULL AS FLOAT),
-           CAST(NULL AS FLOAT), CAST(NULL AS FLOAT),
-           CAST(NULL AS FLOAT), CAST(NULL AS FLOAT)
-    FROM PedidosToday
-    UNION ALL
-    SELECT [Customer Code], [Material],
-           CAST(NULL AS FLOAT), CAST(NULL AS FLOAT),
-           CAST(NULL AS FLOAT), CAST(NULL AS FLOAT), CAST(NULL AS FLOAT),
-           [NTOMes], [HlsMes], [NTOMesLY], [HlsMesLY],
-           [NTOYTD], [HlsYTD], [NTOYTDLY], [HlsYTDLY]
-    FROM MonthWithYTD
-    UNION ALL
-    SELECT [Customer Code], [Material],
-           CAST(NULL AS FLOAT), CAST(NULL AS FLOAT),
-           CAST(NULL AS FLOAT), CAST(NULL AS FLOAT), CAST(NULL AS FLOAT),
-           CAST(NULL AS FLOAT), CAST(NULL AS FLOAT),
-           CAST(NULL AS FLOAT), CAST(NULL AS FLOAT),
-           [NTOYTD], [HlsYTD], [NTOYTDLY], [HlsYTDLY]
-    FROM EsqueletoYTD
-),
-
-Metrics_Summarized AS (
-    SELECT [Customer Code], [Material],
-        SUM([NTODia]) AS [NTODia], SUM([HlsDia]) AS [HlsDia],
-        SUM([HlsDiaLY]) AS [HlsDiaLY], SUM([NTODiaLY]) AS [NTODiaLY],
-        SUM([HlsPedidos]) AS [HlsPedidos], SUM([HlsMesLY]) AS [HlsMesLY],
-        SUM([NTOMesLY]) AS [NTOMesLY], SUM([NTOMes]) AS [NTOMes],
-        SUM([HlsMes]) AS [HlsMes], SUM([HlsYTD]) AS [HlsYTD],
-        SUM([NTOYTD]) AS [NTOYTD], SUM([HlsYTDLY]) AS [HlsYTDLY],
-        SUM([NTOYTDLY]) AS [NTOYTDLY]
-    FROM AllStreams_Unioned
-    GROUP BY [Customer Code], [Material]
-),
-
-Metrics_Cleaned AS (
-    SELECT [Customer Code], [Material],
-        ISNULL([NTODia], 0) AS [NTODia], ISNULL([HlsDia], 0) AS [HlsDia],
-        ISNULL([HlsDiaLY], 0) AS [HlsDiaLY], ISNULL([NTODiaLY], 0) AS [NTODiaLY],
-        ISNULL([HlsPedidos], 0) AS [HlsPedidos], ISNULL([HlsMesLY], 0) AS [HlsMesLY],
-        ISNULL([NTOMesLY], 0) AS [NTOMesLY], ISNULL([NTOMes], 0) AS [NTOMes],
-        ISNULL([HlsMes], 0) AS [HlsMes], ISNULL([HlsYTDLY], 0) AS [HlsYTDLY],
-        ISNULL([NTOYTDLY], 0) AS [NTOYTDLY], ISNULL([HlsYTD], 0) AS [HlsYTD],
-        ISNULL([NTOYTD], 0) AS [NTOYTD]
-    FROM Metrics_Summarized
-),
-
-SQVI_Prepared AS (
-    SELECT TRY_CAST([Cliente] AS INT) AS [Cliente],
-        [Canal], [Nombre 1] AS [Centro], [Dirección], [Región],
-        [Gerencia], [ZV] AS [Ruta], '' AS Televendedor
-    FROM [dbo].[SQVI]
-),
-
-Materiales_Prepared AS (
-    SELECT [Material], [SKU-Local Name],
-        [Product Category-Global] AS [Categoria], [Category Group],
-        [Brand-Local], [Capacity], [Pack Group]
-    FROM [dbo].[Materiales]
-),
-
-WithCustomer AS (
-    SELECT s.[Ruta], s.[Dirección], s.[Región], s.[Gerencia], s.[Canal],
-        s.[Centro], s.[Televendedor], m.*
-    FROM Metrics_Cleaned m
-    LEFT JOIN SQVI_Prepared s ON m.[Customer Code] = s.[Cliente]
-),
-
-WithMateriales AS (
-    SELECT wc.[Ruta], wc.[Dirección], wc.[Región], wc.[Gerencia], wc.[Canal],
-        wc.[Televendedor], wc.[Centro], wc.[Customer Code], wc.[Material],
-        mp.[Categoria], mp.[Category Group], mp.[Brand-Local], mp.[Capacity],
-        mp.[Pack Group], mp.[SKU-Local Name],
-        wc.[NTODia], wc.[HlsDia], wc.[NTODiaLY], wc.[HlsDiaLY], wc.[HlsPedidos],
-        wc.[NTOMes], wc.[HlsMes], wc.[NTOMesLY], wc.[HlsMesLY],
-        wc.[NTOYTD], wc.[HlsYTD], wc.[NTOYTDLY], wc.[HlsYTDLY]
-    FROM WithCustomer wc
-    INNER JOIN Materiales_Prepared mp ON wc.[Material] = mp.[Material]
-),
-
-FirstSummarize AS (
-    SELECT [Ruta], [Dirección], [Región], [Gerencia], [Canal],
-        [Categoria], [Brand-Local], [Capacity], [Material],
-        [SKU-Local Name], [Pack Group], [Centro], [Category Group], [Televendedor],
-        SUM([NTODia]) AS [NTODia], SUM([HlsDia]) AS [HlsDia],
-        SUM([HlsDiaLY]) AS [HlsDiaLY], SUM([NTODiaLY]) AS [NTODiaLY],
-        SUM([HlsPedidos]) AS [HlsPedidos], SUM([HlsMesLY]) AS [HlsMesLY],
-        SUM([NTOMesLY]) AS [NTOMesLY], SUM([NTOMes]) AS [NTOMes],
-        SUM([HlsMes]) AS [HlsMes], SUM([HlsYTD]) AS [HlsYTD],
-        SUM([NTOYTD]) AS [NTOYTD], SUM([HlsYTDLY]) AS [HlsYTDLY],
-        SUM([NTOYTDLY]) AS [NTOYTDLY]
-    FROM WithMateriales
-    GROUP BY [Ruta], [Dirección], [Región], [Gerencia], [Canal],
-        [Categoria], [Brand-Local], [Capacity], [Material],
-        [SKU-Local Name], [Pack Group], [Centro], [Category Group], [Televendedor]
-),
-
-HlsDiaMeta AS (
-    SELECT [Canal], [Dirección], [Región], [Gerencia de Ventas] AS [Gerencia],
-        [Ruta], [Centro], [Televendedor], [Categoria], [Brand-Local], [Capacity],
-        [Pack Group], [Category Group], [SKU-Local Name], [Codigo] AS [Material],
-        SUM([Hls]) AS [HlsDiaMeta]
-    FROM [dbo].[Cuota]
-    WHERE [Fecha] = CAST(GETDATE() AS DATE)
-    GROUP BY [Canal], [Dirección], [Región], [Gerencia de Ventas], [Ruta], [Centro],
-        [Televendedor], [Categoria], [Brand-Local], [Capacity], [Pack Group],
-        [Category Group], [SKU-Local Name], [Codigo]
-),
-
-NTODiaMeta AS (
-    SELECT [Canal], [Dirección], [Región], [Gerencia de Ventas] AS [Gerencia],
-        [Ruta], [Centro], [Televendedor], [Categoria], [Brand-Local], [Capacity],
-        [Pack Group], [Category Group], [SKU-Local Name], [Codigo] AS [Material],
-        SUM([NTO]) AS [NTODiaMeta]
-    FROM [dbo].[Cuota]
-    WHERE [Fecha] = CAST(GETDATE() AS DATE)
-    GROUP BY [Canal], [Dirección], [Región], [Gerencia de Ventas], [Ruta], [Centro],
-        [Televendedor], [Categoria], [Brand-Local], [Capacity], [Pack Group],
-        [Category Group], [SKU-Local Name], [Codigo]
-),
-
-HlsMesMeta AS (
-    SELECT [Canal], [Dirección], [Región], [Gerencia de Ventas] AS [Gerencia],
-        [Ruta], [Centro], [Televendedor], [Categoria], [Brand-Local], [Capacity],
-        [Pack Group], [Category Group], [SKU-Local Name], [Codigo] AS [Material],
-        SUM([Hls]) AS [HlsMesMeta]
-    FROM [dbo].[Cuota]
-    WHERE [Fecha] <= CAST(GETDATE() AS DATE)
-      AND MONTH([Fecha]) = MONTH(GETDATE()) AND YEAR([Fecha]) = YEAR(GETDATE())
-    GROUP BY [Canal], [Dirección], [Región], [Gerencia de Ventas], [Ruta], [Centro],
-        [Televendedor], [Categoria], [Brand-Local], [Capacity], [Pack Group],
-        [Category Group], [SKU-Local Name], [Codigo]
-),
-
-HlsMesMetaTotal AS (
-    SELECT [Canal], [Dirección], [Región], [Gerencia de Ventas] AS [Gerencia],
-        [Ruta], [Centro], [Televendedor], [Categoria], [Brand-Local], [Capacity],
-        [Pack Group], [Category Group], [SKU-Local Name], [Codigo] AS [Material],
-        SUM([Hls]) AS [HlsMetaTotal]
-    FROM [dbo].[Cuota]
-    WHERE MONTH([Fecha]) = MONTH(GETDATE()) AND YEAR([Fecha]) = YEAR(GETDATE())
-    GROUP BY [Canal], [Dirección], [Región], [Gerencia de Ventas], [Ruta], [Centro],
-        [Televendedor], [Categoria], [Brand-Local], [Capacity], [Pack Group],
-        [Category Group], [SKU-Local Name], [Codigo]
-),
-
-NTOMesMeta AS (
-    SELECT [Canal], [Dirección], [Región], [Gerencia de Ventas] AS [Gerencia],
-        [Ruta], [Centro], [Televendedor], [Categoria], [Brand-Local], [Capacity],
-        [Pack Group], [Category Group], [SKU-Local Name], [Codigo] AS [Material],
-        SUM([NTO]) AS [NTOMesMeta]
-    FROM [dbo].[Cuota]
-    WHERE [Fecha] <= CAST(GETDATE() AS DATE)
-      AND MONTH([Fecha]) = MONTH(GETDATE()) AND YEAR([Fecha]) = YEAR(GETDATE())
-    GROUP BY [Canal], [Dirección], [Región], [Gerencia de Ventas], [Ruta], [Centro],
-        [Televendedor], [Categoria], [Brand-Local], [Capacity], [Pack Group],
-        [Category Group], [SKU-Local Name], [Codigo]
-),
-
-NTOMesMetaTotal AS (
-    SELECT [Canal], [Dirección], [Región], [Gerencia de Ventas] AS [Gerencia],
-        [Ruta], [Centro], [Televendedor], [Categoria], [Brand-Local], [Capacity],
-        [Pack Group], [Category Group], [SKU-Local Name], [Codigo] AS [Material],
-        SUM([NTO]) AS [NTOMesMetaTotal]
-    FROM [dbo].[Cuota]
-    WHERE MONTH([Fecha]) = MONTH(GETDATE()) AND YEAR([Fecha]) = YEAR(GETDATE())
-    GROUP BY [Canal], [Dirección], [Región], [Gerencia de Ventas], [Ruta], [Centro],
-        [Televendedor], [Categoria], [Brand-Local], [Capacity], [Pack Group],
-        [Category Group], [SKU-Local Name], [Codigo]
-),
-
-QuotaUnioned AS (
-    SELECT [Canal],[Dirección],[Región],[Gerencia],[Ruta],[Centro],[Televendedor],
-        [Categoria],[Brand-Local],[Capacity],[Pack Group],[Category Group],[SKU-Local Name],[Material],
-        [HlsDiaMeta], CAST(NULL AS FLOAT) AS [NTODiaMeta],
-        CAST(NULL AS FLOAT) AS [HlsMesMeta], CAST(NULL AS FLOAT) AS [HlsMetaTotal],
-        CAST(NULL AS FLOAT) AS [NTOMesMeta], CAST(NULL AS FLOAT) AS [NTOMesMetaTotal]
-    FROM HlsDiaMeta
-    UNION ALL
-    SELECT [Canal],[Dirección],[Región],[Gerencia],[Ruta],[Centro],[Televendedor],
-        [Categoria],[Brand-Local],[Capacity],[Pack Group],[Category Group],[SKU-Local Name],[Material],
-        CAST(NULL AS FLOAT), [NTODiaMeta], CAST(NULL AS FLOAT), CAST(NULL AS FLOAT),
-        CAST(NULL AS FLOAT), CAST(NULL AS FLOAT)
-    FROM NTODiaMeta
-    UNION ALL
-    SELECT [Canal],[Dirección],[Región],[Gerencia],[Ruta],[Centro],[Televendedor],
-        [Categoria],[Brand-Local],[Capacity],[Pack Group],[Category Group],[SKU-Local Name],[Material],
-        CAST(NULL AS FLOAT), CAST(NULL AS FLOAT), [HlsMesMeta], CAST(NULL AS FLOAT),
-        CAST(NULL AS FLOAT), CAST(NULL AS FLOAT)
-    FROM HlsMesMeta
-    UNION ALL
-    SELECT [Canal],[Dirección],[Región],[Gerencia],[Ruta],[Centro],[Televendedor],
-        [Categoria],[Brand-Local],[Capacity],[Pack Group],[Category Group],[SKU-Local Name],[Material],
-        CAST(NULL AS FLOAT), CAST(NULL AS FLOAT), CAST(NULL AS FLOAT), [HlsMetaTotal],
-        CAST(NULL AS FLOAT), CAST(NULL AS FLOAT)
-    FROM HlsMesMetaTotal
-    UNION ALL
-    SELECT [Canal],[Dirección],[Región],[Gerencia],[Ruta],[Centro],[Televendedor],
-        [Categoria],[Brand-Local],[Capacity],[Pack Group],[Category Group],[SKU-Local Name],[Material],
-        CAST(NULL AS FLOAT), CAST(NULL AS FLOAT), CAST(NULL AS FLOAT), CAST(NULL AS FLOAT),
-        [NTOMesMeta], CAST(NULL AS FLOAT)
-    FROM NTOMesMeta
-    UNION ALL
-    SELECT [Canal],[Dirección],[Región],[Gerencia],[Ruta],[Centro],[Televendedor],
-        [Categoria],[Brand-Local],[Capacity],[Pack Group],[Category Group],[SKU-Local Name],[Material],
-        CAST(NULL AS FLOAT), CAST(NULL AS FLOAT), CAST(NULL AS FLOAT), CAST(NULL AS FLOAT),
-        CAST(NULL AS FLOAT), [NTOMesMetaTotal]
-    FROM NTOMesMetaTotal
-),
-
-QuotaSummarized AS (
-    SELECT [Canal],[Dirección],[Región],[Gerencia],[Ruta],[Centro],[Televendedor],
-        [Categoria],[Brand-Local],[Capacity],[Pack Group],[Category Group],[SKU-Local Name],[Material],
-        ISNULL(SUM([HlsDiaMeta]), 0) AS [HlsDiaMeta],
-        ISNULL(SUM([NTODiaMeta]), 0) AS [NTODiaMeta],
-        ISNULL(SUM([HlsMesMeta]), 0) AS [HlsMesMeta],
-        ISNULL(SUM([HlsMetaTotal]), 0) AS [HlsMetaTotal],
-        ISNULL(SUM([NTOMesMeta]), 0) AS [NTOMesMeta],
-        ISNULL(SUM([NTOMesMetaTotal]), 0) AS [NTOMesMetaTotal]
-    FROM QuotaUnioned
-    GROUP BY [Canal],[Dirección],[Región],[Gerencia],[Ruta],[Centro],[Televendedor],
-        [Categoria],[Brand-Local],[Capacity],[Pack Group],[Category Group],[SKU-Local Name],[Material]
-),
-
-MainDataForUnion AS (
-    SELECT [Ruta], [Dirección], [Región], [Gerencia], [Canal],
-        [Categoria], [Brand-Local], [Capacity], [Material],
-        [SKU-Local Name], [Pack Group], [Centro], [Category Group], [Televendedor],
-        [NTODia], [HlsDia], [HlsDiaLY], [NTODiaLY], [HlsPedidos],
-        [HlsMesLY], [NTOMesLY], [NTOMes], [HlsMes],
-        [HlsYTD], [NTOYTD], [HlsYTDLY], [NTOYTDLY],
-        CAST(NULL AS FLOAT) AS [HlsDiaMeta], CAST(NULL AS FLOAT) AS [NTODiaMeta],
-        CAST(NULL AS FLOAT) AS [HlsMesMeta], CAST(NULL AS FLOAT) AS [HlsMetaTotal],
-        CAST(NULL AS FLOAT) AS [NTOMesMeta], CAST(NULL AS FLOAT) AS [NTOMesMetaTotal]
-    FROM FirstSummarize
-),
-
-QuotaForUnion AS (
-    SELECT [Ruta], [Dirección], [Región], [Gerencia], [Canal],
-        [Categoria], [Brand-Local], [Capacity], [Material],
-        [SKU-Local Name], [Pack Group], [Centro], [Category Group], [Televendedor],
-        CAST(NULL AS FLOAT) AS [NTODia], CAST(NULL AS FLOAT) AS [HlsDia],
-        CAST(NULL AS FLOAT) AS [HlsDiaLY], CAST(NULL AS FLOAT) AS [NTODiaLY],
-        CAST(NULL AS FLOAT) AS [HlsPedidos], CAST(NULL AS FLOAT) AS [HlsMesLY],
-        CAST(NULL AS FLOAT) AS [NTOMesLY], CAST(NULL AS FLOAT) AS [NTOMes],
-        CAST(NULL AS FLOAT) AS [HlsMes], CAST(NULL AS FLOAT) AS [HlsYTD],
-        CAST(NULL AS FLOAT) AS [NTOYTD], CAST(NULL AS FLOAT) AS [HlsYTDLY],
-        CAST(NULL AS FLOAT) AS [NTOYTDLY],
-        [HlsDiaMeta], [NTODiaMeta], [HlsMesMeta], [HlsMetaTotal],
-        [NTOMesMeta], [NTOMesMetaTotal]
-    FROM QuotaSummarized
-),
-
-DataAndQuotaUnioned AS (
-    SELECT * FROM MainDataForUnion
-    UNION ALL
-    SELECT * FROM QuotaForUnion
-),
-
-FinalSummary AS (
-    SELECT [Ruta], [Dirección], [Región], [Gerencia], [Canal],
-        [Categoria], [Brand-Local], [Capacity], [Material],
-        [Pack Group], [SKU-Local Name], [Centro], [Category Group], [Televendedor],
-        SUM([NTODia]) AS [Sum_NTODia], SUM([HlsDia]) AS [Sum_HlsDia],
-        SUM([HlsDiaLY]) AS [Sum_HlsDiaLY], SUM([NTODiaLY]) AS [Sum_NTODiaLY],
-        SUM([HlsPedidos]) AS [Sum_HlsPedidos], SUM([HlsMesLY]) AS [Sum_HlsMesLY],
-        SUM([NTOMesLY]) AS [Sum_NTOMesLY], SUM([NTOMes]) AS [Sum_NTOMes],
-        SUM([HlsMes]) AS [Sum_HlsMes], SUM([HlsYTD]) AS [Sum_HlsYTD],
-        SUM([NTOYTD]) AS [Sum_NTOYTD], SUM([HlsYTDLY]) AS [Sum_HlsYTDLY],
-        SUM([NTOYTDLY]) AS [Sum_NTOYTDLY],
-        SUM([HlsDiaMeta]) AS [Sum_HlsDiaMeta], SUM([NTODiaMeta]) AS [Sum_NTODiaMeta],
-        SUM([HlsMesMeta]) AS [Sum_HlsMesMeta], SUM([HlsMetaTotal]) AS [Sum_HlsMetaTotal],
-        SUM([NTOMesMeta]) AS [Sum_NTOMesMeta], SUM([NTOMesMetaTotal]) AS [Sum_NTOMesMetaTotal]
-    FROM DataAndQuotaUnioned
-    GROUP BY [Ruta], [Dirección], [Región], [Gerencia], [Canal],
-        [Categoria], [Brand-Local], [Capacity], [Material],
-        [Pack Group], [SKU-Local Name], [Centro], [Category Group], [Televendedor]
-),
-
-FinalSummaryCleaned AS (
-    SELECT [Ruta], [Dirección], [Región], [Gerencia], [Canal],
-        [Categoria], [Brand-Local], [Capacity], [Material],
-        [Pack Group], [SKU-Local Name], [Centro], [Category Group], [Televendedor],
-        ISNULL([Sum_NTODia], 0) AS [Sum_NTODia], ISNULL([Sum_HlsDia], 0) AS [Sum_HlsDia],
-        ISNULL([Sum_HlsDiaLY], 0) AS [Sum_HlsDiaLY], ISNULL([Sum_NTODiaLY], 0) AS [Sum_NTODiaLY],
-        ISNULL([Sum_HlsPedidos], 0) AS [Sum_HlsPedidos], ISNULL([Sum_HlsMesLY], 0) AS [Sum_HlsMesLY],
-        ISNULL([Sum_NTOMesLY], 0) AS [Sum_NTOMesLY], ISNULL([Sum_NTOMes], 0) AS [Sum_NTOMes],
-        ISNULL([Sum_HlsMes], 0) AS [Sum_HlsMes], ISNULL([Sum_HlsYTD], 0) AS [Sum_HlsYTD],
-        ISNULL([Sum_NTOYTD], 0) AS [Sum_NTOYTD], ISNULL([Sum_HlsYTDLY], 0) AS [Sum_HlsYTDLY],
-        ISNULL([Sum_NTOYTDLY], 0) AS [Sum_NTOYTDLY],
-        ISNULL([Sum_HlsDiaMeta], 0) AS [Sum_HlsDiaMeta], ISNULL([Sum_NTODiaMeta], 0) AS [Sum_NTODiaMeta],
-        ISNULL([Sum_HlsMesMeta], 0) AS [Sum_HlsMesMeta], ISNULL([Sum_HlsMetaTotal], 0) AS [Sum_HlsMetaTotal],
-        ISNULL([Sum_NTOMesMeta], 0) AS [Sum_NTOMesMeta], ISNULL([Sum_NTOMesMetaTotal], 0) AS [Sum_NTOMesMetaTotal]
-    FROM FinalSummary
-),
-
-TradingDays AS (
-    SELECT
-        SUM(CASE WHEN MONTH([Fecha]) = MONTH(GETDATE()) AND YEAR([Fecha]) = YEAR(GETDATE())
-                  AND [Fecha] <= CAST(GETDATE() AS DATE) THEN [DC01] ELSE 0 END) AS [TD Month Current],
-        SUM(CASE WHEN MONTH([Fecha]) = MONTH(GETDATE()) AND YEAR([Fecha]) = YEAR(GETDATE())
-                 THEN [DC01] ELSE 0 END) AS [TD Month],
-        SUM(CASE WHEN MONTH([Fecha]) = MONTH(DATEADD(YEAR, -1, GETDATE()))
-                  AND YEAR([Fecha]) = YEAR(DATEADD(YEAR, -1, GETDATE()))
-                  AND [Fecha] <= CAST(DATEADD(YEAR, -1, GETDATE()) AS DATE) THEN [DC01] ELSE 0 END) AS [TD Month LY Current],
-        SUM(CASE WHEN MONTH([Fecha]) = MONTH(DATEADD(YEAR, -1, GETDATE()))
-                  AND YEAR([Fecha]) = YEAR(DATEADD(YEAR, -1, GETDATE()))
-                 THEN [DC01] ELSE 0 END) AS [TD Month LY]
-    FROM [dbo].[Trading Days F18]
-),
-
-WithTradingDays AS (
-    SELECT fs.*, td.[TD Month Current], td.[TD Month], td.[TD Month LY Current], td.[TD Month LY]
-    FROM FinalSummaryCleaned fs CROSS JOIN TradingDays td
-),
-
-KPI_Hls AS (
-    SELECT [Ruta],[Dirección],[Región],[Gerencia],[Canal],[Categoria],
-        [Brand-Local],[Capacity],[Material],[Pack Group],[SKU-Local Name],
-        [Centro],[Category Group],[Televendedor], 'Hls' AS [KPI],
-        [Sum_HlsDia] AS [Dia], [Sum_HlsDiaLY] AS [DiaLY], [Sum_HlsPedidos] AS [Pedidos],
-        [Sum_HlsMesLY] AS [MesLY], [Sum_HlsMes] AS [Mes],
-        [Sum_HlsYTD] AS [YTD], [Sum_HlsYTDLY] AS [YTDLY],
-        [Sum_HlsDiaMeta] AS [DiaMeta], [Sum_HlsMesMeta] AS [MesMeta], [Sum_HlsMetaTotal] AS [MesMetaTotal],
-        CAST(NULL AS FLOAT) AS [NTODia], CAST(NULL AS FLOAT) AS [NTODiaLY],
-        CAST(NULL AS FLOAT) AS [NTOMesLY], CAST(NULL AS FLOAT) AS [NTOMes],
-        CAST(NULL AS FLOAT) AS [NTOYTD], CAST(NULL AS FLOAT) AS [NTOYTDLY],
-        CAST(NULL AS FLOAT) AS [NTOMesMeta], CAST(NULL AS FLOAT) AS [NTOMesMetaTotal],
-        CAST(NULL AS FLOAT) AS [NTODiaMeta],
-        [TD Month Current],[TD Month],[TD Month LY Current],[TD Month LY]
-    FROM WithTradingDays
-),
-
-KPI_NTO AS (
-    SELECT [Ruta],[Dirección],[Región],[Gerencia],[Canal],[Categoria],
-        [Brand-Local],[Capacity],[Material],[Pack Group],[SKU-Local Name],
-        [Centro],[Category Group],[Televendedor], 'NTO' AS [KPI],
-        [Sum_NTODia] AS [Dia], [Sum_NTODiaLY] AS [DiaLY], CAST(NULL AS FLOAT) AS [Pedidos],
-        [Sum_NTOMesLY] AS [MesLY], [Sum_NTOMes] AS [Mes],
-        [Sum_NTOYTD] AS [YTD], [Sum_NTOYTDLY] AS [YTDLY],
-        [Sum_NTODiaMeta] AS [DiaMeta], [Sum_NTOMesMeta] AS [MesMeta], [Sum_NTOMesMetaTotal] AS [MesMetaTotal],
-        CAST(NULL AS FLOAT) AS [NTODia], CAST(NULL AS FLOAT) AS [NTODiaLY],
-        CAST(NULL AS FLOAT) AS [NTOMesLY], CAST(NULL AS FLOAT) AS [NTOMes],
-        CAST(NULL AS FLOAT) AS [NTOYTD], CAST(NULL AS FLOAT) AS [NTOYTDLY],
-        CAST(NULL AS FLOAT) AS [NTOMesMeta], CAST(NULL AS FLOAT) AS [NTOMesMetaTotal],
-        CAST(NULL AS FLOAT) AS [NTODiaMeta],
-        [TD Month Current],[TD Month],[TD Month LY Current],[TD Month LY]
-    FROM WithTradingDays
-),
-
-KPI_NTOHls AS (
-    SELECT [Ruta],[Dirección],[Región],[Gerencia],[Canal],[Categoria],
-        [Brand-Local],[Capacity],[Material],[Pack Group],[SKU-Local Name],
-        [Centro],[Category Group],[Televendedor], 'NTO/Hls' AS [KPI],
-        [Sum_HlsDia] AS [Dia], [Sum_HlsDiaLY] AS [DiaLY], [Sum_HlsPedidos] AS [Pedidos],
-        [Sum_HlsMesLY] AS [MesLY], [Sum_HlsMes] AS [Mes],
-        [Sum_HlsYTD] AS [YTD], [Sum_HlsYTDLY] AS [YTDLY],
-        [Sum_HlsDiaMeta] AS [DiaMeta], [Sum_HlsMesMeta] AS [MesMeta], [Sum_HlsMetaTotal] AS [MesMetaTotal],
-        [Sum_NTODia] AS [NTODia], [Sum_NTODiaLY] AS [NTODiaLY],
-        [Sum_NTOMesLY] AS [NTOMesLY], [Sum_NTOMes] AS [NTOMes],
-        [Sum_NTOYTD] AS [NTOYTD], [Sum_NTOYTDLY] AS [NTOYTDLY],
-        [Sum_NTOMesMeta] AS [NTOMesMeta], [Sum_NTOMesMetaTotal] AS [NTOMesMetaTotal],
-        [Sum_NTODiaMeta] AS [NTODiaMeta],
-        [TD Month Current],[TD Month],[TD Month LY Current],[TD Month LY]
-    FROM WithTradingDays
-),
-
-AllKPIs AS (
-    SELECT * FROM KPI_Hls UNION ALL SELECT * FROM KPI_NTO UNION ALL SELECT * FROM KPI_NTOHls
-),
-
-WithCalculations AS (
-    SELECT *, 
-        CASE WHEN [TD Month Current] > 0 THEN [Mes] / [TD Month Current] ELSE 0 END AS [xDia],
-        CASE WHEN [TD Month LY Current] > 0 THEN [MesLY] / [TD Month LY Current] ELSE 0 END AS [xDíaLY],
-        CASE WHEN [TD Month Current] > 0
-             THEN [Mes] + ([TD Month] - [TD Month Current]) * ([Mes] / [TD Month Current])
-             ELSE [Mes] END AS [Cumplimiento Proyectado],
-        [MesMetaTotal] - [Mes] AS [Falta para Meta],
-        CASE WHEN ([TD Month] - [TD Month Current]) = 0
-             THEN [MesMetaTotal] - [Mes]
-             ELSE ([MesMetaTotal] - [Mes]) / ([TD Month] - [TD Month Current])
-        END AS [xDía para lograr meta]
-    FROM AllKPIs
-),
-
-FinalOutput AS (
-    SELECT [Ruta],[Dirección],[Región],[Gerencia],[Canal],[Categoria],
-        [Brand-Local],[Capacity],[Material],[Pack Group],[SKU-Local Name],
-        [Centro],[Category Group],[Televendedor],[KPI],
-        [Dia],[DiaLY],[Pedidos],[MesLY],[Mes],[YTD],[YTDLY],
-        [DiaMeta],[MesMeta],[MesMetaTotal],
-        [NTODia],[NTODiaLY],[NTOMesLY],[NTOMes],[NTOYTD],[NTOYTDLY],
-        [NTOMesMeta],[NTOMesMetaTotal],[NTODiaMeta],
-        [TD Month Current],[TD Month],[TD Month LY Current],[TD Month LY],
-        [xDia],[xDíaLY],[Cumplimiento Proyectado],[Falta para Meta],[xDía para lograr meta]
-    FROM WithCalculations WHERE [KPI] = 'NTO/Hls'
-    UNION ALL
-    SELECT [Ruta],[Dirección],[Región],[Gerencia],[Canal],[Categoria],
-        [Brand-Local],[Capacity],[Material],[Pack Group],[SKU-Local Name],
-        [Centro],[Category Group],[Televendedor],[KPI],
-        ISNULL([Dia],0),ISNULL([DiaLY],0),ISNULL([Pedidos],0),ISNULL([MesLY],0),
-        ISNULL([Mes],0),ISNULL([YTD],0),ISNULL([YTDLY],0),
-        ISNULL([DiaMeta],0),ISNULL([MesMeta],0),ISNULL([MesMetaTotal],0),
-        ISNULL([NTODia],0),ISNULL([NTODiaLY],0),ISNULL([NTOMesLY],0),ISNULL([NTOMes],0),
-        ISNULL([NTOYTD],0),ISNULL([NTOYTDLY],0),
-        ISNULL([NTOMesMeta],0),ISNULL([NTOMesMetaTotal],0),ISNULL([NTODiaMeta],0),
-        [TD Month Current],[TD Month],[TD Month LY Current],[TD Month LY],
-        ISNULL([xDia],0),ISNULL([xDíaLY],0),ISNULL([Cumplimiento Proyectado],0),
-        ISNULL([Falta para Meta],0),ISNULL([xDía para lograr meta],0)
-    FROM WithCalculations WHERE [KPI] <> 'NTO/Hls'
-)
-
-SELECT * INTO [dbo].[DSR_M_2018_Reloaded_2] FROM FinalOutput;
-
--- ============================================
--- DiasRestantes Update
--- ============================================
-DELETE FROM DiasRestantes;
-
-INSERT INTO DiasRestantes ([2018_01], [2019_01], [Días])
+-- ----------------------------------------------------------------------------
+-- 1.1 Ventas_Cierre con numero de pedido, signo D/H y clase de cuenta
+--     (herramientas 2, 213-219, 266, 214, 212, 3, 6, 130, 136, 87, 91, 7, 8, 11)
+-- ----------------------------------------------------------------------------
 SELECT
-    [TD Month LY],
-    [TD Month],
-    '1. De Ventas'
-FROM (
-    SELECT
-        SUM(CASE WHEN MONTH([Fecha]) = MONTH(GETDATE()) AND YEAR([Fecha]) = YEAR(GETDATE()) THEN [DC01] ELSE 0 END) AS [TD Month],
-        SUM(CASE WHEN MONTH([Fecha]) = MONTH(GETDATE()) AND YEAR([Fecha]) = YEAR(GETDATE()) AND [Fecha] <= CAST(GETDATE() AS DATE) THEN [DC01] ELSE 0 END) AS [TD Month Current],
-        SUM(CASE WHEN MONTH([Fecha]) = MONTH(DATEADD(YEAR,-1,GETDATE())) AND YEAR([Fecha]) = YEAR(DATEADD(YEAR,-1,GETDATE())) THEN [DC01] ELSE 0 END) AS [TD Month LY],
-        SUM(CASE WHEN MONTH([Fecha]) = MONTH(DATEADD(YEAR,-1,GETDATE())) AND YEAR([Fecha]) = YEAR(DATEADD(YEAR,-1,GETDATE())) AND [Fecha] <= CAST(DATEADD(YEAR,-1,GETDATE()) AS DATE) THEN [DC01] ELSE 0 END) AS [TD Month LY Current]
-    FROM [dbo].[Trading Days F18]
-) T
+    v.[UMB],
+    v.[Cuenta],
+    v.[Fe.contab.],
+    v.[Factura],
+    v.[Doc.ventas],
+    v.[Material],
+    v.[Util.],
+    v.[ClFac],
+    v.[Solic.]            AS [CodCliente],
+    p.[NumeroPedido],
+    c.[Clase Cta],
+    CAST(REPLACE(LTRIM(RTRIM(v.[Importe])), ',', '') AS DECIMAL(20,6)) AS [Importe],
+    (CAST(REPLACE(LTRIM(v.[Volumen_1]), ',', '') AS DECIMAL(20,6)) * dh.[+/-]) / 100000 AS [HL]
+INTO #ventas
+FROM [dbo].[Ventas_Cierre] v
+LEFT JOIN (
+    SELECT [Doc._venta], [Num_Pedido] AS [NumeroPedido]
+    FROM [dbo].[Pedidos]
+    WHERE [Num_Pedido] IS NOT NULL
+    GROUP BY [Doc._venta], [Num_Pedido]
+) p ON v.[Doc.ventas] = p.[Doc._venta]
+INNER JOIN [dbo].[DM_D&H] dh ON v.[D/H] = dh.[D/H]
+INNER JOIN [dbo].[Cuentas_PA_Nuevas_2] c ON v.[Cuenta] = c.[Cuenta]
+WHERE c.[Clase Cta] IN ('GSI', 'Desc_Precio', 'Desc_Trade', 'Desc_Rewards', 'Desc_NCr');
 
+-- ----------------------------------------------------------------------------
+-- 1.2 REGALIAS_2_CIERRE: facturas ZNO3 y ZNS6 o cuenta S624100ZT0, sin PAC
+--     (herramientas 37, 309, 285, 38, 100, 101, 39, 40, 124, 42, 74, 75)
+--     Primero se filtran las filas y despues se convierten los numeros.
+-- ----------------------------------------------------------------------------
+SELECT
+    r.[D/H], r.[Cuenta], r.[Fe.contab.], r.[Factura], r.[UM], r.[Doc.ventas], r.[Material],
+    r.[TPos], r.[ClFac], r.[Pagador], r.[Util.],
+    r.[Volumen], r.[Importe], r.[Importe_del_impuesto]
+INTO #reg_filas
+FROM [dbo].[REGALIAS_2_CIERRE] r
+WHERE (r.[ClFac] IN ('ZNO3', 'ZNS6') OR r.[Cuenta] = 'S624100ZT0')
+  AND r.[Util.] <> 'PAC';
+
+SELECT
+    r.[D/H],
+    r.[Cuenta],
+    REPLACE(r.[Fe.contab.], '-', '.') AS [Fe.contab.],
+    r.[Factura],
+    r.[UM],
+    r.[Doc.ventas],
+    r.[Material],
+    r.[TPos],
+    r.[ClFac],
+    r.[Pagador]           AS [Solic.],
+    c.[Clase Cta],
+    c.[CD_SD],
+    CASE WHEN r.[Util.] = 'D0' THEN 'HL_BTL_Mercadeo'
+         WHEN r.[Util.] = 'D6' OR r.[Util.] = 'D8' OR r.[Util.] = 'D9' THEN 'HL_BTL_Ventas'
+         WHEN r.[Util.] = 'D1' OR r.[Util.] = 'D2' OR r.[Util.] = 'D7' OR r.[Util.] = 'C2' THEN 'HL_BTL_TradeMarketing'
+         WHEN r.[Util.] = 'D3' OR r.[Util.] = 'D4' OR r.[Util.] = 'D5' OR r.[Util.] = 'R4' THEN 'HL_BTL_Eventos'
+         WHEN r.[Util.] = 'PAC' THEN 'HL_BTL_Corporate'
+         ELSE r.[Util.] END AS [BTL],
+    CASE WHEN r.[Cuenta] IN ('S411505AT0','S411505ATI','S411505CT0','S411505FT0','S5313011TP') THEN 0
+         ELSE (n.[Volumen] * ISNULL(dh.[+/-], 0)) / 100000 END AS [HL],
+    CASE WHEN r.[Cuenta] IN ('S411505AT0','S411505ATI','S411505CT0','S411505FT0','S5313011TP') THEN 0
+         WHEN r.[Cuenta] IN ('S431105BT0','S431105CT0','S431105ET0','S431105FT0') THEN n.[Importe]
+         ELSE n.[Importe] + n.[ITBMS] * ISNULL(dh.[+/-], 0) END AS [Regalia Total]
+INTO #regalias
+FROM #reg_filas r
+INNER JOIN [dbo].[DM_D&H] dh ON r.[D/H] = dh.[D/H]
+INNER JOIN [dbo].[Cuentas_PA_Nuevas_2] c ON r.[Cuenta] = c.[Cuenta]
+CROSS APPLY (
+    SELECT
+        ISNULL(CAST(LTRIM(RTRIM(r.[Volumen])) AS DECIMAL(20,6)), 0) AS [Volumen],
+        ISNULL(CAST(LTRIM(RTRIM(r.[Importe])) AS DECIMAL(15,2)), 0) AS [Importe],
+        ISNULL(CAST(REPLACE(LTRIM(RTRIM(r.[Importe_del_impuesto])), ',', '') AS DECIMAL(15,2)), 0) AS [ITBMS]
+) n;
+
+-- ----------------------------------------------------------------------------
+-- 1.3 Equivalente a los dos CrossTab (45 en dolares, 76 en HL), agrupados por
+--     las mismas 12 llaves. Una columna por tipo de BTL mas la columna DA.
+-- ----------------------------------------------------------------------------
+SELECT
+    [D/H], [Cuenta], [Fe.contab.], [Factura], [UM], [Doc.ventas], [Material],
+    [TPos], [ClFac], [Solic.], [Clase Cta], [CD_SD],
+    CAST(SUM(CASE WHEN [BTL] = 'HL_BTL_Corporate'      THEN [HL] END) AS FLOAT) AS [HL_BTL_Corporate],
+    CAST(SUM(CASE WHEN [BTL] = 'HL_BTL_Eventos'        THEN [HL] END) AS FLOAT) AS [HL_BTL_Eventos],
+    CAST(SUM(CASE WHEN [BTL] = 'HL_BTL_Mercadeo'       THEN [HL] END) AS FLOAT) AS [HL_BTL_Mercadeo],
+    CAST(SUM(CASE WHEN [BTL] = 'HL_BTL_TradeMarketing' THEN [HL] END) AS FLOAT) AS [HL_BTL_TradeMarketing],
+    CAST(SUM(CASE WHEN [BTL] = 'HL_BTL_Ventas'         THEN [HL] END) AS FLOAT) AS [HL_BTL_Ventas],
+    CAST(SUM(CASE WHEN [BTL] = 'DA'                    THEN [HL] END) AS FLOAT) AS [HL_DA],
+    CAST(SUM(CASE WHEN [BTL] = 'HL_BTL_Corporate'      THEN [Regalia Total] END) AS FLOAT) AS [$_BTL_Corporate],
+    CAST(SUM(CASE WHEN [BTL] = 'HL_BTL_Eventos'        THEN [Regalia Total] END) AS FLOAT) AS [$_BTL_Eventos],
+    CAST(SUM(CASE WHEN [BTL] = 'HL_BTL_Mercadeo'       THEN [Regalia Total] END) AS FLOAT) AS [$_BTL_Mercadeo],
+    CAST(SUM(CASE WHEN [BTL] = 'HL_BTL_TradeMarketing' THEN [Regalia Total] END) AS FLOAT) AS [$_BTL_TradeMarketing],
+    CAST(SUM(CASE WHEN [BTL] = 'HL_BTL_Ventas'         THEN [Regalia Total] END) AS FLOAT) AS [$_BTL_Ventas],
+    CAST(SUM(CASE WHEN [BTL] = 'DA'                    THEN [Regalia Total] END) AS FLOAT) AS [$_DA]
+INTO #reg_grupo
+FROM #regalias
+GROUP BY
+    [D/H], [Cuenta], [Fe.contab.], [Factura], [UM], [Doc.ventas], [Material],
+    [TPos], [ClFac], [Solic.], [Clase Cta], [CD_SD];
+
+-- ----------------------------------------------------------------------------
+-- 1.4 Equivalente al Join Multiple (58): lado dolares (entrada 1) contra lado
+--     HL (entrada 2) por Factura, Doc.ventas, Material, D/H y Cuenta.
+--     Los nulos se igualan entre si, como hace Alteryx.
+--     Filtros 78 y 77: Cuenta no vacia y Factura no nula.
+--     HL_BTL_TOTAL = suma de los 5 BTL mas DA (herramientas 67 y 66)
+--     GSI_BTL_TOTAL = DESC_BTL_TOTAL = DA en dolares (herramienta 306)
+-- ----------------------------------------------------------------------------
+SELECT
+    d.[Cuenta],
+    d.[Fe.contab.],
+    d.[Factura],
+    d.[Doc.ventas],
+    d.[Material],
+    d.[ClFac],
+    d.[Solic.]            AS [CodCliente],
+    d.[Clase Cta],
+    ISNULL(h.[HL_BTL_Eventos], 0) + ISNULL(h.[HL_BTL_Mercadeo], 0) + ISNULL(h.[HL_BTL_TradeMarketing], 0)
+        + ISNULL(h.[HL_BTL_Ventas], 0) + ISNULL(h.[HL_BTL_Corporate], 0) + ISNULL(h.[HL_DA], 0) AS [HL_BTL_TOTAL],
+    d.[$_BTL_Corporate],
+    d.[$_BTL_Eventos],
+    d.[$_BTL_Mercadeo],
+    d.[$_BTL_TradeMarketing],
+    d.[$_BTL_Ventas],
+    d.[$_DA]              AS [GSI_BTL_TOTAL],
+    d.[$_DA]              AS [DESC_BTL_TOTAL]
+INTO #btl
+FROM #reg_grupo d
+INNER JOIN #reg_grupo h
+    ON  (d.[Factura]    = h.[Factura]    OR (d.[Factura]    IS NULL AND h.[Factura]    IS NULL))
+    AND (d.[Doc.ventas] = h.[Doc.ventas] OR (d.[Doc.ventas] IS NULL AND h.[Doc.ventas] IS NULL))
+    AND (d.[Material]   = h.[Material]   OR (d.[Material]   IS NULL AND h.[Material]   IS NULL))
+    AND (d.[D/H]        = h.[D/H]        OR (d.[D/H]        IS NULL AND h.[D/H]        IS NULL))
+    AND (d.[Cuenta]     = h.[Cuenta]     OR (d.[Cuenta]     IS NULL AND h.[Cuenta]     IS NULL))
+WHERE d.[Cuenta] <> ''
+  AND d.[Factura] IS NOT NULL;
+
+-- ----------------------------------------------------------------------------
+-- 1.5 Union de ventas por clase de cuenta mas las filas de regalias
+--     (herramientas 13-26, 209-211, 250, 256, 99, 27)
+-- ----------------------------------------------------------------------------
+SELECT
+    v.[Fe.contab.],
+    v.[CodCliente],
+    v.[Material],
+    v.[Doc.ventas],
+    v.[Factura],
+    v.[ClFac],
+    v.[NumeroPedido],
+    v.[Clase Cta],
+    v.[Cuenta],
+    ISNULL(CASE WHEN v.[Clase Cta] = 'GSI' AND v.[UMB] IS NOT NULL THEN v.[Importe] * -1 END, 0) AS [Ingresos],
+    ISNULL(CASE WHEN v.[Clase Cta] = 'GSI' AND v.[UMB] IS NULL     THEN v.[Importe] * -1 END, 0) AS [Diff_Price],
+    ISNULL(CASE WHEN v.[Clase Cta] = 'GSI' AND v.[UMB] IS NOT NULL
+                THEN CASE WHEN v.[Util.] = 'E5' THEN 0 ELSE v.[HL] * -1 END END, 0)              AS [HL_Vendido],
+    ISNULL(CASE WHEN v.[Clase Cta] = 'Desc_Precio'  THEN v.[Importe] END, 0)                     AS [Desc_Precio],
+    ISNULL(CASE WHEN v.[Clase Cta] = 'Desc_Trade'   THEN v.[Importe] END, 0)                     AS [Desc_Trade],
+    ISNULL(CASE WHEN v.[Clase Cta] = 'Desc_Trade'
+                THEN CASE WHEN v.[Util.] = 'E5' THEN v.[HL] ELSE 0 END END, 0)                   AS [HL_Trade],
+    ISNULL(CASE WHEN v.[Clase Cta] = 'Desc_Rewards' THEN v.[Importe] END, 0)                     AS [Desc_Rewards],
+    ISNULL(CASE WHEN v.[Clase Cta] = 'Desc_Rewards'
+                THEN CASE WHEN v.[Util.] = 'R4' AND v.[UMB] = 'CRT' THEN v.[HL] * -1
+                          WHEN v.[Util.] = 'R4' AND v.[UMB] = 'BT'  THEN v.[HL] * -1
+                          WHEN v.[Util.] = 'R4' AND v.[UMB] = 'BAG' THEN v.[HL] * -1
+                          ELSE 0 END END, 0)                                                     AS [HL_Rewards],
+    ISNULL(CASE WHEN v.[Clase Cta] = 'Desc_NCr'     THEN v.[Importe] END, 0)                     AS [Desc_NCr],
+    CAST(0 AS FLOAT) AS [HL_BTL_TOTAL],
+    CAST(0 AS FLOAT) AS [$_BTL_Corporate],
+    CAST(0 AS FLOAT) AS [$_BTL_Eventos],
+    CAST(0 AS FLOAT) AS [$_BTL_Mercadeo],
+    CAST(0 AS FLOAT) AS [$_BTL_TradeMarketing],
+    CAST(0 AS FLOAT) AS [$_BTL_Ventas],
+    CAST(0 AS FLOAT) AS [GSI_BTL_TOTAL],
+    CAST(0 AS FLOAT) AS [DESC_BTL_TOTAL]
+INTO #base
+FROM #ventas v
 UNION ALL
+SELECT
+    b.[Fe.contab.],
+    b.[CodCliente],
+    b.[Material],
+    b.[Doc.ventas],
+    b.[Factura],
+    b.[ClFac],
+    NULL,
+    b.[Clase Cta],
+    b.[Cuenta],
+    0, 0, 0, 0, 0, 0, 0, 0, 0,
+    ISNULL(b.[HL_BTL_TOTAL], 0),
+    ISNULL(b.[$_BTL_Corporate], 0),
+    ISNULL(b.[$_BTL_Eventos], 0),
+    ISNULL(b.[$_BTL_Mercadeo], 0),
+    ISNULL(b.[$_BTL_TradeMarketing], 0),
+    ISNULL(b.[$_BTL_Ventas], 0),
+    ISNULL(b.[GSI_BTL_TOTAL], 0),
+    ISNULL(b.[DESC_BTL_TOTAL], 0)
+FROM #btl b;
+
+-- ----------------------------------------------------------------------------
+-- 1.6 GSI, descuentos, HL reportado, Excise y NTO por fila
+--     (herramientas 29, 31-35, 30, 36, 148, 328)
+--     Excise se toma sin prefijo de tabla, igual que en Alteryx, del cruce
+--     Materiales con EliminarMiller.
+--     Desc_Rewards cambia de signo despues de calcular Desc_Total y NTO.
+-- ----------------------------------------------------------------------------
+SELECT
+    b.[Fe.contab.],
+    CAST(b.[Fe.contab.] AS VARCHAR)            AS [Fecha],
+    LEFT(CAST(b.[Fe.contab.] AS VARCHAR), 7)   AS [Calendar Month],
+    b.[CodCliente],
+    b.[Material],
+    b.[Doc.ventas],
+    b.[Factura],
+    b.[ClFac],
+    b.[NumeroPedido],
+    b.[Clase Cta],
+    b.[Cuenta],
+    k.[GSI],
+    k.[Desc_Total],
+    k.[HL_Reportado],
+    k.[GSI] - k.[Desc_Total]
+        - (CASE WHEN b.[Clase Cta] = 'GSI' OR b.[Clase Cta] = 'Desc_Precio' OR b.[Clase Cta] = 'Desc_Trade'
+                  OR b.[Clase Cta] = 'Desc_Rewards' OR (b.[Clase Cta] = 'Reg_BTL' AND b.[Cuenta] <> 'S624100ZT0')
+                THEN (mm.[Excise] * k.[HL_Reportado]) ELSE 0 END) AS [NTO],
+    CASE WHEN b.[Clase Cta] = 'GSI' OR b.[Clase Cta] = 'Desc_Precio' OR b.[Clase Cta] = 'Desc_Trade'
+           OR b.[Clase Cta] = 'Desc_Rewards' OR (b.[Clase Cta] = 'Reg_BTL' AND b.[Cuenta] <> 'S624100ZT0')
+         THEN (mm.[Excise] * k.[HL_Reportado]) ELSE 0 END          AS [Excise_Total],
+    b.[Desc_Trade],
+    b.[Desc_Precio],
+    b.[HL_Trade],
+    b.[HL_BTL_TOTAL],
+    b.[Desc_Rewards] * -1                      AS [Desc_Rewards],
+    b.[HL_Rewards],
+    b.[Desc_NCr],
+    b.[$_BTL_Corporate],
+    b.[$_BTL_Eventos],
+    b.[$_BTL_Mercadeo],
+    b.[$_BTL_TradeMarketing],
+    b.[$_BTL_Ventas],
+    b.[GSI_BTL_TOTAL],
+    b.[DESC_BTL_TOTAL]
+INTO #detalle
+FROM #base b
+LEFT JOIN (
+    SELECT m.[Material] AS [Material_M], [Excise]
+    FROM [dbo].[Materiales] m
+    LEFT JOIN [dbo].[EliminarMiller] e ON m.[Material] = e.[Material]
+) mm ON b.[Material] = mm.[Material_M]
+CROSS APPLY (
+    SELECT
+        b.[Ingresos] + b.[Diff_Price] + b.[$_BTL_Mercadeo] + b.[GSI_BTL_TOTAL]                           AS [GSI],
+        b.[Desc_Precio] + b.[Desc_Trade] + b.[Desc_Rewards] + b.[Desc_NCr] + b.[DESC_BTL_TOTAL]          AS [Desc_Total],
+        b.[HL_Vendido] + b.[HL_Trade] + b.[HL_BTL_TOTAL] + b.[HL_Rewards]                                AS [HL_Reportado]
+) k;
+
+-- ----------------------------------------------------------------------------
+-- 1.7 Salida 2018_Mes_D: por dia, cliente y material (88, 149, 89, 142, 143, 152)
+-- ----------------------------------------------------------------------------
+IF OBJECT_ID('dbo.[2018_Mes_D]', 'U') IS NOT NULL DROP TABLE dbo.[2018_Mes_D];
 
 SELECT
-    [TD Month LY Current],
-    [TD Month Current],
-    '2. Transcurridos'
-FROM (
-    SELECT
-        SUM(CASE WHEN MONTH([Fecha]) = MONTH(GETDATE()) AND YEAR([Fecha]) = YEAR(GETDATE()) AND [Fecha] <= CAST(GETDATE() AS DATE) THEN [DC01] ELSE 0 END) AS [TD Month Current],
-        SUM(CASE WHEN MONTH([Fecha]) = MONTH(DATEADD(YEAR,-1,GETDATE())) AND YEAR([Fecha]) = YEAR(DATEADD(YEAR,-1,GETDATE())) AND [Fecha] <= CAST(DATEADD(YEAR,-1,GETDATE()) AS DATE) THEN [DC01] ELSE 0 END) AS [TD Month LY Current]
-    FROM [dbo].[Trading Days F18]
-) T
+    [CodCliente]                 AS [Customer Code],
+    [Material],
+    SUM([GSI])                   AS [GSI],
+    SUM([NTO])                   AS [NTO],
+    SUM([Desc_Trade])            AS [Desc_Trade],
+    SUM([Desc_Precio])           AS [Desc_Precio],
+    SUM([Desc_Total])            AS [Desc_Total],
+    SUM([HL_Reportado])          AS [Sales Volume (HL) - BIL],
+    SUM([HL_Trade])              AS [HL_Trade],
+    SUM([HL_BTL_TOTAL])          AS [HL_BTL_TOTAL],
+    SUM([Desc_Rewards])          AS [Desc_Rewards],
+    SUM([HL_Rewards])            AS [HL_Rewards],
+    SUM([Desc_NCr])              AS [Desc_NCr],
+    CAST(REPLACE([Fecha], '.', '-') AS DATE) AS [Calendar Day]
+INTO [dbo].[2018_Mes_D]
+FROM #detalle
+GROUP BY [Fecha], [CodCliente], [Material];
 
-UNION ALL
+-- ----------------------------------------------------------------------------
+-- 1.8 Salida 2018_Mes: por mes, material y cliente (146, 153, 154)
+-- ----------------------------------------------------------------------------
+IF OBJECT_ID('dbo.[2018_Mes]', 'U') IS NOT NULL DROP TABLE dbo.[2018_Mes];
 
 SELECT
-    [TD Month LY] - [TD Month LY Current],
-    [TD Month] - [TD Month Current],
-    '3. Restantes'
+    [Calendar Month],
+    [Material],
+    [CodCliente]                 AS [Customer Code],
+    SUM([GSI])                   AS [GSI],
+    SUM([NTO])                   AS [NTO],
+    SUM([Desc_Trade])            AS [Desc_Trade],
+    SUM([Desc_Precio])           AS [Desc_Precio],
+    SUM([Desc_Total])            AS [Desc_Total],
+    SUM([HL_Reportado])          AS [Sales Volume (HL) - BIL],
+    SUM([HL_Trade])              AS [HL_Trade],
+    SUM([HL_BTL_TOTAL])          AS [HL_BTL_TOTAL],
+    SUM([Desc_Rewards])          AS [Desc_Rewards],
+    SUM([HL_Rewards])            AS [HL_Rewards],
+    SUM([Desc_NCr])              AS [Desc_NCr]
+INTO [dbo].[2018_Mes]
+FROM #detalle
+GROUP BY [Calendar Month], [Material], [CodCliente];
+
+-- ----------------------------------------------------------------------------
+-- 1.9 Salida 2018_Mes_BTL: por mes con detalle BTL en dolares (162, 165)
+--     Los nombres de columna son los del Summarize, sin renombrar.
+-- ----------------------------------------------------------------------------
+IF OBJECT_ID('dbo.[2018_Mes_BTL]', 'U') IS NOT NULL DROP TABLE dbo.[2018_Mes_BTL];
+
+SELECT
+    [Calendar Month],
+    [Material],
+    [CodCliente],
+    SUM([GSI])                   AS [GSI],
+    SUM([NTO])                   AS [NTO],
+    SUM([Desc_Trade])            AS [Desc_Trade],
+    SUM([Desc_Precio])           AS [Desc_Precio],
+    SUM([Desc_Total])            AS [Desc_Total],
+    SUM([HL_Reportado])          AS [HL_Reportado],
+    SUM([HL_Trade])              AS [HL_Trade],
+    SUM([HL_BTL_TOTAL])          AS [HL_BTL_TOTAL],
+    SUM([$_BTL_Corporate])       AS [$_BTL_Corporate],
+    SUM([$_BTL_Eventos])         AS [$_BTL_Eventos],
+    SUM([$_BTL_Mercadeo])        AS [$_BTL_Mercadeo],
+    SUM([$_BTL_TradeMarketing])  AS [$_BTL_TradeMarketing],
+    SUM([$_BTL_Ventas])          AS [$_BTL_Ventas],
+    SUM([Desc_Rewards])          AS [Sum_Desc_Rewards],
+    SUM([HL_Rewards])            AS [Sum_HL_Rewards],
+    SUM([Desc_NCr])              AS [Sum_Desc_NCr]
+INTO [dbo].[2018_Mes_BTL]
+FROM #detalle
+GROUP BY [Calendar Month], [Material], [CodCliente];
+
+-- ----------------------------------------------------------------------------
+-- 1.10 Salida 2018_Mes_BTL_2: por dia con detalle BTL en dolares (277, 278, 279)
+-- ----------------------------------------------------------------------------
+IF OBJECT_ID('dbo.[2018_Mes_BTL_2]', 'U') IS NOT NULL DROP TABLE dbo.[2018_Mes_BTL_2];
+
+SELECT
+    [Fecha],
+    SUM([$_BTL_Corporate])       AS [$_BTL_Corporate],
+    SUM([$_BTL_Eventos])         AS [$_BTL_Eventos],
+    SUM([$_BTL_Mercadeo])        AS [$_BTL_Mercadeo],
+    SUM([$_BTL_TradeMarketing])  AS [$_BTL_TradeMarketing],
+    SUM([$_BTL_Ventas])          AS [$_BTL_Ventas],
+    [Calendar Month],
+    [CodCliente]                 AS [Customer Code],
+    SUM([Desc_Precio])           AS [Desc_Precio],
+    SUM([Desc_Total])            AS [Desc_Total],
+    SUM([Desc_Trade])            AS [Desc_Trade],
+    SUM([GSI])                   AS [GSI],
+    SUM([HL_BTL_TOTAL])          AS [HL_BTL_TOTAL],
+    SUM([HL_Reportado])          AS [Sales Volume (HL) - BIL],
+    SUM([HL_Trade])              AS [HL_Trade],
+    [Material],
+    SUM([NTO])                   AS [NTO],
+    SUM([Desc_NCr])              AS [Desc_NCr],
+    SUM([Desc_Rewards])          AS [Desc_Rewards],
+    SUM([HL_Rewards])            AS [HL_Rewards]
+INTO [dbo].[2018_Mes_BTL_2]
+FROM #detalle
+GROUP BY [Fecha], [Calendar Month], [CodCliente], [Material];
+
+-- ----------------------------------------------------------------------------
+-- 1.11 Salida 2018_Mes_D_Fact2: por documento y factura, con clase de pedido
+--      (179, 173, 168, 169, 175, 221-223, 224, 225, 177)
+-- ----------------------------------------------------------------------------
+IF OBJECT_ID('dbo.[2018_Mes_D_Fact2]', 'U') IS NOT NULL DROP TABLE dbo.[2018_Mes_D_Fact2];
+
+SELECT
+    g.[Doc.ventas]               AS [Doc.venta],
+    g.[Factura],
+    g.[CodCliente]               AS [Customer Code],
+    g.[Material],
+    g.[ClFac],
+    g.[GSI],
+    g.[NTO],
+    g.[Desc_Trade],
+    g.[Desc_Precio],
+    g.[Desc_Total],
+    g.[Sales Volume (HL) - BIL],
+    g.[HL_Trade],
+    g.[HL_BTL_TOTAL],
+    g.[Desc_Rewards],
+    g.[HL_Rewards],
+    g.[NumeroPedido],
+    g.[Desc_NCr],
+    CAST(REPLACE(g.[Fecha], '.', '-') AS DATE) AS [Calendar Day],
+    pc.[Doc._venta],
+    pc.[ClPed]
+INTO [dbo].[2018_Mes_D_Fact2]
 FROM (
     SELECT
-        SUM(CASE WHEN MONTH([Fecha]) = MONTH(GETDATE()) AND YEAR([Fecha]) = YEAR(GETDATE()) THEN [DC01] ELSE 0 END) AS [TD Month],
-        SUM(CASE WHEN MONTH([Fecha]) = MONTH(GETDATE()) AND YEAR([Fecha]) = YEAR(GETDATE()) AND [Fecha] <= CAST(GETDATE() AS DATE) THEN [DC01] ELSE 0 END) AS [TD Month Current],
-        SUM(CASE WHEN MONTH([Fecha]) = MONTH(DATEADD(YEAR,-1,GETDATE())) AND YEAR([Fecha]) = YEAR(DATEADD(YEAR,-1,GETDATE())) THEN [DC01] ELSE 0 END) AS [TD Month LY],
-        SUM(CASE WHEN MONTH([Fecha]) = MONTH(DATEADD(YEAR,-1,GETDATE())) AND YEAR([Fecha]) = YEAR(DATEADD(YEAR,-1,GETDATE())) AND [Fecha] <= CAST(DATEADD(YEAR,-1,GETDATE()) AS DATE) THEN [DC01] ELSE 0 END) AS [TD Month LY Current]
-    FROM [dbo].[Trading Days F18]
-) T;
+        [Doc.ventas], [Fecha], [Factura], [CodCliente], [Material], [ClFac], [NumeroPedido],
+        SUM([GSI])               AS [GSI],
+        SUM([NTO])               AS [NTO],
+        SUM([Desc_Trade])        AS [Desc_Trade],
+        SUM([Desc_Precio])       AS [Desc_Precio],
+        SUM([Desc_Total])        AS [Desc_Total],
+        SUM([HL_Reportado])      AS [Sales Volume (HL) - BIL],
+        SUM([HL_Trade])          AS [HL_Trade],
+        SUM([HL_BTL_TOTAL])      AS [HL_BTL_TOTAL],
+        SUM([Desc_Rewards])      AS [Desc_Rewards],
+        SUM([HL_Rewards])        AS [HL_Rewards],
+        SUM([Desc_NCr])          AS [Desc_NCr]
+    FROM #detalle
+    GROUP BY [Doc.ventas], [Fecha], [Factura], [CodCliente], [Material], [ClFac], [NumeroPedido]
+) g
+LEFT JOIN (
+    SELECT [Doc._venta], [ClPed]
+    FROM [dbo].[Pedidos]
+    GROUP BY [Doc._venta], [ClPed]
+) pc ON g.[Doc.ventas] = pc.[Doc._venta];
 
+-- ----------------------------------------------------------------------------
+-- 1.12 Salida 2018_Mes_D_Fact2_REG: igual a la anterior mas gsi_btl,
+--      descuento_btl y excise (328, 320-327)
+-- ----------------------------------------------------------------------------
+IF OBJECT_ID('dbo.[2018_Mes_D_Fact2_REG]', 'U') IS NOT NULL DROP TABLE dbo.[2018_Mes_D_Fact2_REG];
+
+SELECT
+    g.[Doc.ventas]               AS [Doc.venta],
+    g.[Factura],
+    g.[CodCliente]               AS [Customer Code],
+    g.[Material],
+    g.[ClFac],
+    g.[GSI],
+    g.[NTO],
+    g.[Desc_Trade],
+    g.[Desc_Precio],
+    g.[Desc_Total],
+    g.[Sales Volume (HL) - BIL],
+    g.[HL_Trade],
+    g.[HL_BTL_TOTAL],
+    g.[Desc_Rewards],
+    g.[HL_Rewards],
+    g.[NumeroPedido],
+    g.[Desc_NCr],
+    g.[gsi_btl],
+    g.[descuento_btl],
+    g.[excise],
+    CAST(REPLACE(g.[Fecha], '.', '-') AS DATE) AS [Calendar Day],
+    pc.[Doc._venta],
+    pc.[ClPed]
+INTO [dbo].[2018_Mes_D_Fact2_REG]
+FROM (
+    SELECT
+        [Doc.ventas], [Fecha], [Factura], [CodCliente], [Material], [ClFac], [NumeroPedido],
+        SUM([GSI])               AS [GSI],
+        SUM([NTO])               AS [NTO],
+        SUM([Desc_Trade])        AS [Desc_Trade],
+        SUM([Desc_Precio])       AS [Desc_Precio],
+        SUM([Desc_Total])        AS [Desc_Total],
+        SUM([HL_Reportado])      AS [Sales Volume (HL) - BIL],
+        SUM([HL_Trade])          AS [HL_Trade],
+        SUM([HL_BTL_TOTAL])      AS [HL_BTL_TOTAL],
+        SUM([Desc_Rewards])      AS [Desc_Rewards],
+        SUM([HL_Rewards])        AS [HL_Rewards],
+        SUM([Desc_NCr])          AS [Desc_NCr],
+        SUM([GSI_BTL_TOTAL])     AS [gsi_btl],
+        SUM([DESC_BTL_TOTAL])    AS [descuento_btl],
+        SUM([Excise_Total])      AS [excise]
+    FROM #detalle
+    GROUP BY [Doc.ventas], [Fecha], [Factura], [CodCliente], [Material], [ClFac], [NumeroPedido]
+) g
+LEFT JOIN (
+    SELECT [Doc._venta], [ClPed]
+    FROM [dbo].[Pedidos]
+    GROUP BY [Doc._venta], [ClPed]
+) pc ON g.[Doc.ventas] = pc.[Doc._venta];
 
 -- ============================================================================
--- PART 2: DSR_08_2018_Reloaded_Daily_2 (Daily Report)
+-- PARTE 2: Fact_Table_Nuevo - Salida 2018_Mes_D_Fact
+--   2018_Mes_D_Fact2 con el usuario que creo el pedido (CreadoPor).
+--   Se conservan todas las filas de 2018_Mes_D_Fact2 (Right Outer Join).
+--   Los nombres de columna son los que genera el Join de Alteryx: la columna
+--   Doc._venta que ya traia 2018_Mes_D_Fact2 queda como R_Doc._venta.
+-- ============================================================================
+IF OBJECT_ID('dbo.[2018_Mes_D_Fact]', 'U') IS NOT NULL DROP TABLE dbo.[2018_Mes_D_Fact];
+
+SELECT
+    cp.[Doc._venta],
+    cp.[CreadoPor],
+    f.[Doc.venta],
+    f.[Factura],
+    f.[Customer Code],
+    f.[Material],
+    f.[ClFac],
+    f.[GSI],
+    f.[NTO],
+    f.[Desc_Trade],
+    f.[Desc_Precio],
+    f.[Desc_Total],
+    f.[Sales Volume (HL) - BIL],
+    f.[HL_Trade],
+    f.[HL_BTL_TOTAL],
+    f.[Desc_Rewards],
+    f.[HL_Rewards],
+    f.[NumeroPedido],
+    f.[Desc_NCr],
+    f.[Calendar Day],
+    f.[Doc._venta]               AS [R_Doc._venta],
+    f.[ClPed]
+INTO [dbo].[2018_Mes_D_Fact]
+FROM (
+    SELECT [Doc._venta], [CreadoPor]
+    FROM [dbo].[Pedidos]
+    WHERE [CreadoPor] IS NOT NULL
+    GROUP BY [Doc._venta], [CreadoPor]
+) cp
+RIGHT JOIN [dbo].[2018_Mes_D_Fact2] f ON cp.[Doc._venta] = f.[Doc.venta];
+
+-- ============================================================================
+-- PARTE 3: Pedidos_Alterno_Nuevo2 - Salidas Pedidos_Num_M_2020 y Pedidos_M_2018
 -- ============================================================================
 
-;WITH
-Materiales_Daily AS (
-    SELECT [Material], [Product Category-Global] AS [Categoria], [Brand-Local], [Capacity]
-    FROM [dbo].[Materiales]
-),
+-- ----------------------------------------------------------------------------
+-- 3.1 Filas validas de Pedidos: sin filas de encabezado y con fecha de entrega
+--     (herramientas 1, 2, 3, 4, 5, 47). Se guardan primero en una temporal para
+--     que las conversiones de tipo del paso siguiente no toquen los encabezados.
+-- ----------------------------------------------------------------------------
+SELECT
+    [Creado_el]                                   AS [Creadoel],
+    [Doc._venta]                                  AS [Doc.venta],
+    [ClVt],
+    [Solic.],
+    [Material],
+    [SG]                                          AS [Status],
+    [CreadoPor],
+    [ClPed],
+    REPLACE(LTRIM(RTRIM([Volumen])), ',', '')     AS [Volumen],
+    LTRIM(RTRIM([FePrefEnt.]))                    AS [FePrefEnt.]
+INTO #ped_filas
+FROM [dbo].[Pedidos]
+WHERE [Creado_el] <> 'ClVt'
+  AND LTRIM(RTRIM([FePrefEnt.])) IS NOT NULL;
 
-SQVI_Daily AS (
-    SELECT TRY_CAST([Cliente] AS INT) AS [Cliente],
-        [Canal], [Nombre 1] AS [Centro], [Dirección], [Región], [Gerencia], [ZV] AS [Ruta]
-    FROM [dbo].[SQVI]
-),
+-- ----------------------------------------------------------------------------
+-- 3.2 Fechas, signo por clase de pedido y HL
+--     (herramientas 22, 7, 10, 12, 15, 17, 19, 28, 23, 24, 26)
+--     Se excluyen las clases ZNRP y ZNE1.
+--     El cruce con EliminarMiller no aporta columnas a las salidas. Se deja
+--     porque esta en el workflow original.
+-- ----------------------------------------------------------------------------
+SELECT
+    t.[Fecha de Pedido],
+    CONVERT(DATE, RIGHT(p.[FePrefEnt.], 2) + '-' + SUBSTRING(p.[FePrefEnt.], 6, 2) + '-' + LEFT(p.[FePrefEnt.], 4), 105) AS [Fecha de Entrega_date],
+    DATEADD(DAY, 1, t.[Fecha de Pedido])          AS [Fecha DSR],
+    p.[Doc.venta],
+    p.[Status],
+    p.[ClPed],
+    p.[CreadoPor],
+    p.[Solic.],
+    p.[Material],
+    CAST(p.[Solic.] AS BIGINT)                    AS [Solic.1],
+    CAST(p.[Material] AS BIGINT)                  AS [Material1],
+    (CAST(p.[Volumen] AS DECIMAL(15,4)) / 100000) * cl.[Signo] AS [Hls]
+INTO #ped
+FROM #ped_filas p
+CROSS APPLY (
+    SELECT CONVERT(DATE, RIGHT(p.[Creadoel], 2) + '-' + SUBSTRING(p.[Creadoel], 6, 2) + '-' + LEFT(p.[Creadoel], 4), 105) AS [Fecha de Pedido]
+) t
+LEFT JOIN [dbo].[ClasesDePedidos] cl ON p.[ClVt] = cl.[Clase doc.ventas]
+LEFT JOIN [dbo].[EliminarMiller] em ON p.[Material] = em.[Material]
+WHERE NOT (p.[ClVt] = 'ZNRP' OR p.[ClVt] = 'ZNE1');
 
-SQVItemp_Cluster AS (
-    SELECT TRY_CAST([Cliente] AS INT) AS [Cliente], [Cluster]
-    FROM [dbo].[SQVItemp]
-),
+-- ----------------------------------------------------------------------------
+-- 3.3 Salida Pedidos_Num_M_2020: por pedido (33, 35)
+-- ----------------------------------------------------------------------------
+IF OBJECT_ID('dbo.[Pedidos_Num_M_2020]', 'U') IS NOT NULL DROP TABLE dbo.[Pedidos_Num_M_2020];
 
-Stream_CY_Raw AS (
-    SELECT [Calendar Day], [Customer Code], [Material],
-        [Sales Volume (HL) - BIL] AS [Hls], CAST(NULL AS FLOAT) AS [HlsDiaLY], CAST(NULL AS FLOAT) AS [HlsPedidos]
-    FROM [dbo].[2018_Mes_D]
-),
+SELECT
+    [Fecha de Pedido],
+    [Fecha de Entrega_date],
+    [Doc.venta],
+    [Status],
+    [ClPed],
+    [CreadoPor],
+    [Solic.],
+    [Material],
+    SUM([Hls])                   AS [Sum_Hls]
+INTO [dbo].[Pedidos_Num_M_2020]
+FROM #ped
+GROUP BY [Fecha de Pedido], [Fecha de Entrega_date], [Doc.venta], [Status], [ClPed], [CreadoPor], [Solic.], [Material];
 
-Stream_LY_Raw AS (
-    SELECT DATEADD(YEAR, 1, [Calendar Day]) AS [Calendar Day], [Customer Code], [Material],
-        CAST(NULL AS FLOAT) AS [Hls], [Sales Volume (HL) - BIL] AS [HlsDiaLY], CAST(NULL AS FLOAT) AS [HlsPedidos]
-    FROM [dbo].[2017_M_D]
-),
+-- ----------------------------------------------------------------------------
+-- 3.4 Salida Pedidos_M_2018: por fecha, cliente y material (42, 27, 30)
+--     Es la tabla que lee el script del DSR.
+-- ----------------------------------------------------------------------------
+IF OBJECT_ID('dbo.[Pedidos_M_2018]', 'U') IS NOT NULL DROP TABLE dbo.[Pedidos_M_2018];
 
-Stream_Pedidos_Raw AS (
-    SELECT [Fecha DSR] AS [Calendar Day], [Solic] AS [Customer Code], [Material],
-        CAST(NULL AS FLOAT) AS [Hls], CAST(NULL AS FLOAT) AS [HlsDiaLY], [Sum_Hls] AS [HlsPedidos]
-    FROM [dbo].[Pedidos_M_2018]
-),
+SELECT
+    [Fecha de Pedido],
+    [Fecha DSR],
+    [Solic.1]                    AS [Solic],
+    [Material1]                  AS [Material],
+    SUM([Hls])                   AS [Sum_Hls]
+INTO [dbo].[Pedidos_M_2018]
+FROM #ped
+WHERE [Hls] IS NOT NULL
+GROUP BY [Fecha de Pedido], [Fecha DSR], [Solic.1], [Material1];
 
-DailyUnioned AS (
-    SELECT * FROM Stream_CY_Raw UNION ALL SELECT * FROM Stream_LY_Raw UNION ALL SELECT * FROM Stream_Pedidos_Raw
-),
+-- ============================================================================
+-- Limpieza
+-- ============================================================================
+DROP TABLE #ventas;
+DROP TABLE #reg_filas;
+DROP TABLE #regalias;
+DROP TABLE #reg_grupo;
+DROP TABLE #btl;
+DROP TABLE #base;
+DROP TABLE #detalle;
+DROP TABLE #ped_filas;
+DROP TABLE #ped;
 
-DailySummarized AS (
-    SELECT [Calendar Day], [Customer Code], [Material],
-        SUM([Hls]) AS [Sum_Hls], SUM([HlsDiaLY]) AS [Sum_HlsDiaLY], SUM([HlsPedidos]) AS [Sum_HlsPedidos]
-    FROM DailyUnioned GROUP BY [Calendar Day], [Customer Code], [Material]
-),
-
-WithDailyMateriales AS (
-    SELECT ds.*, md.[Categoria], md.[Brand-Local], md.[Capacity]
-    FROM DailySummarized ds INNER JOIN Materiales_Daily md ON ds.[Material] = md.[Material]
-),
-
-WithDailySQVI AS (
-    SELECT wdm.*, sq.[Ruta], sq.[Dirección], sq.[Región], sq.[Gerencia], sq.[Canal], sq.[Centro]
-    FROM WithDailyMateriales wdm LEFT JOIN SQVI_Daily sq ON wdm.[Customer Code] = sq.[Cliente]
-),
-
-WithDailyCluster AS (
-    SELECT wds.*, sc.[Cluster]
-    FROM WithDailySQVI wds LEFT JOIN SQVItemp_Cluster sc ON wds.[Customer Code] = sc.[Cliente]
-),
-
-DailyDimSummary AS (
-    SELECT [Calendar Day], [Categoria], [Brand-Local], [Ruta], [Dirección], [Región],
-        [Gerencia], [Canal], [Centro], [Capacity], [Cluster],
-        SUM([Sum_Hls]) AS [Hls], SUM([Sum_HlsDiaLY]) AS [HlsLY], SUM([Sum_HlsPedidos]) AS [HlsPedidos]
-    FROM WithDailyCluster
-    GROUP BY [Calendar Day], [Categoria], [Brand-Local], [Ruta], [Dirección], [Región],
-        [Gerencia], [Canal], [Centro], [Capacity], [Cluster]
-),
-
-Stream_Cuota_Daily AS (
-    SELECT c.[Fecha] AS [Calendar Day], c.[Categoria], c.[Brand-Local],
-        c.[Ruta], c.[Dirección], c.[Región], c.[Gerencia de Ventas] AS [Gerencia],
-        c.[Canal], c.[Centro], c.[Capacity],
-        CAST(NULL AS NVARCHAR(255)) AS [Cluster],
-        CAST(NULL AS FLOAT) AS [Hls], CAST(NULL AS FLOAT) AS [HlsLY],
-        CAST(NULL AS FLOAT) AS [HlsPedidos],
-        SUM(c.[Hls]) AS [Meta]
-    FROM [dbo].[Cuota] c
-    GROUP BY c.[Fecha], c.[Categoria], c.[Brand-Local], c.[Ruta], c.[Dirección],
-        c.[Región], c.[Gerencia de Ventas], c.[Canal], c.[Centro], c.[Capacity]
-),
-
-AllDailyUnioned AS (
-    SELECT [Calendar Day], [Categoria], [Brand-Local], [Ruta], [Dirección],
-        [Región], [Gerencia], [Canal], [Centro], [Capacity], [Cluster],
-        [Hls], [HlsLY], [HlsPedidos], CAST(NULL AS FLOAT) AS [Meta]
-    FROM DailyDimSummary
-    UNION ALL
-    SELECT * FROM Stream_Cuota_Daily
-),
-
-DailyFinalSummary AS (
-    SELECT [Calendar Day], [Categoria], [Brand-Local], [Ruta], [Dirección], [Región],
-        [Gerencia], [Canal], [Centro], [Capacity], [Cluster],
-        SUM([Hls]) AS [Hls], SUM([HlsLY]) AS [HlsLY],
-        SUM([HlsPedidos]) AS [HlsPedidos], SUM([Meta]) AS [Meta]
-    FROM AllDailyUnioned
-    GROUP BY [Calendar Day], [Categoria], [Brand-Local], [Ruta], [Dirección], [Región],
-        [Gerencia], [Canal], [Centro], [Capacity], [Cluster]
-),
-
-DayTranslation AS (
-    SELECT 'Friday' AS [Inglés], 'Viernes' AS [Español] UNION ALL
-    SELECT 'Saturday', 'Sábado' UNION ALL SELECT 'Sunday', 'Domingo' UNION ALL
-    SELECT 'Monday', 'Lunes' UNION ALL SELECT 'Tuesday', 'Martes' UNION ALL
-    SELECT 'Wednesday', 'Miércoles' UNION ALL SELECT 'Thursday', 'Jueves'
-),
-
-FinalDaily AS (
-    SELECT dfs.*, ISNULL(dfs.[Hls], 0) AS [Hls2], ISNULL(dfs.[HlsLY], 0) AS [HlsLY2],
-        ISNULL(dfs.[HlsPedidos], 0) AS [HlsPedidos2], ISNULL(dfs.[Meta], 0) AS [Meta2],
-        dt.[Inglés], dt.[Español], dt.[Inglés] AS [DiaSemana1]
-    FROM DailyFinalSummary dfs LEFT JOIN DayTranslation dt ON DATENAME(WEEKDAY, dfs.[Calendar Day]) = dt.[Inglés]
-)
-
-SELECT CAST([Calendar Day] AS DATE) AS [Calendar Day], [Categoria], [Brand-Local], [Ruta], [Dirección], [Región],
-    [Gerencia], [Canal], [Centro], [Capacity], CAST([Cluster] AS VARCHAR(255)) AS [Cluster],
-    [Hls2] AS [Hls], [HlsLY2] AS [HlsLY], [HlsPedidos2] AS [HlsPedidos], [Meta2] AS [Meta],
-    CAST([DiaSemana1] AS CHAR(50)) AS [DiaSemana1],
-    CAST([Inglés] AS CHAR(10)) AS [Inglés],
-    CAST([Español] AS CHAR(10)) AS [Español]
-INTO [dbo].[DSR_08_2018_Reloaded_Daily_2]
-FROM FinalDaily;
-
-
-PRINT 'DSR v5 script executed successfully.';
-PRINT 'Tables created: DSR_M_2018_Reloaded_2, DSR_08_2018_Reloaded_Daily_2';
-
+PRINT 'Ventas Cierre, Fact y Pedidos v1 ejecutado correctamente.';
+PRINT 'Tablas: 2018_Mes_D, 2018_Mes, 2018_Mes_BTL, 2018_Mes_BTL_2, 2018_Mes_D_Fact2, 2018_Mes_D_Fact2_REG, 2018_Mes_D_Fact, Pedidos_Num_M_2020, Pedidos_M_2018';
