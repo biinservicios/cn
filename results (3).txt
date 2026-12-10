@@ -1,42 +1,62 @@
-sql
-WITH p AS (
-  SELECT * FROM brewdat_uc_maz_prod.gld_maz_finance_fpa.pa_pnl_maco_scenario WHERE year = 2026
-),
-le AS (
-  SELECT DISTINCT product_short_code AS sku, channel_name AS canal
-  FROM p WHERE simplified_scenario = 'LE' AND planning_scenario LIKE 'LE 9+3%'
-),
-le_sku AS (SELECT DISTINCT sku FROM le)
-SELECT a.month,
-       CASE WHEN a.product_short_code RLIKE '^[0-9]+$' THEN 'numerico'
-            WHEN UPPER(a.product_short_code) LIKE '%LOCAL' THEN 'termina en LOCAL'
-            ELSE 'otro' END AS tipo_codigo,
-       CASE WHEN l.sku IS NOT NULL THEN '1 SKU y canal en LE'
-            WHEN s.sku IS NOT NULL THEN '2 solo SKU en LE'
-            ELSE '3 no esta en LE' END AS cruce,
-       COUNT(DISTINCT a.product_short_code) AS skus,
-       ROUND(SUM(a.volume_hl), 2) AS hl,
-       ROUND(SUM(a.variable_industrial_cost), 2) AS vic,
-       ROUND(SUM(a.variable_logistics_cost), 2) AS vlc
-FROM p a
-LEFT JOIN le l ON l.sku = a.product_short_code AND l.canal = a.channel_name
-LEFT JOIN le_sku s ON s.sku = a.product_short_code
-WHERE a.planning_scenario = 'ACT PRELIMINAR' AND a.month >= 10
-GROUP BY 1, 2, 3
-ORDER BY 1, 2, 3;
+month	tipo_codigo	cruce	skus	hl	vic	vlc
+10	numerico	1 SKU y canal en LE	68	95174.09	-5290302.64	-1511723.92
+10	numerico	2 solo SKU en LE	1	10.39	-547.65	-160.37
+10	numerico	3 no esta en LE	97	50853.59	-2795132.05	-743382.46
+10	otro	1 SKU y canal en LE	2	2812.08	-161287.21	-22576.08
+11	numerico	1 SKU y canal en LE	63	106926.63	-5776279.43	-1600783.04
+11	numerico	2 solo SKU en LE	1	738.68	-41054.37	-10414.32
+11	numerico	3 no esta en LE	59	48221.24	-2630468.86	-713838.31
+11	otro	1 SKU y canal en LE	2	3505.13	-201239.72	-28219.43
+12	numerico	1 SKU y canal en LE	53	35376.64	-1898440.17	-527167.83
+12	numerico	2 solo SKU en LE	1	245.8	-13533.95	-3526.57
+12	numerico	3 no esta en LE	55	16739.12	-920215.46	-246681.57
+12	otro	1 SKU y canal en LE	2	1141.71	-65623.73	-9222.26
 
-Query B: the labels and signs of the November billing rows. I'll copy these exactly so the silver rows land in the same channels and categories.
 
-sql
-SELECT country_code, channel_name, channel_category, product_category, product_subcategory,
-       COUNT(*) AS filas,
-       ROUND(SUM(volume_hl), 2) AS hl,
-       ROUND(SUM(gross_sales_revenue), 2) AS gsi,
-       ROUND(SUM(commercial_discounts_amount), 2) AS disc,
-       ROUND(SUM(excise_tax_amount), 2) AS exc,
-       ROUND(SUM(net_production_revenue), 2) AS npr,
-       ROUND(SUM(margin_contribution_amount), 2) AS maco
-FROM brewdat_uc_maz_prod.gld_maz_finance_fpa.pa_pnl_maco_scenario
-WHERE year = 2026 AND month = 11 AND planning_scenario = 'ACT PRELIMINAR'
-GROUP BY 1, 2, 3, 4, 5
-ORDER BY hl DESC;
+country_code	channel_name	channel_category	product_category	product_subcategory	filas	hl	gsi	disc	exc	npr	maco
+Panama	Minorista	Core+DTC	Beer	Beer	30	31512.23	5803372.41	-525194.09	-831642.76	4433752.3	2146428.8
+Panama	Off Moderno	Core+DTC	Beer	Beer	30	20491.71	3688534.3	-618024.45	-531074.58	2539435.27	1044102.73
+Panama	Mayorista	Core+DTC	Beer	Beer	27	20025.42	3712114.52	-445772.94	-520580.2	2744372.95	1346477.68
+Panama	Minorista	Core+DTC	Beer	null	9	17763.52	3137297.71	-261600.71	-446059.32	2426372.76	1205816.57
+Panama	On Trade	Core+DTC	Beer	Beer	28	15919.01	2343077.53	-414728.41	-393633.1	1530844.01	660550.84
+Panama	Mayorista	Core+DTC	Beer	null	8	10219.1	1783959.92	-188785.07	-265488.76	1329458.21	602973.82
+Panama	Minorista	Core+DTC	Malt	Malt	5	5891.96	924604.89	-61119.66	0	857240.33	484005.38
+Panama	Off Moderno	Core+DTC	Malt	Malt	5	5238.84	779262.8	-233194.96	0	546067.84	199497.54
+Panama	On Trade	Core+DTC	Beer	null	8	4892.73	841298.39	-62742.41	-136332.54	642002.67	345341.06
+Panama	Off Moderno	Core+DTC	CSD	null	16	4395.48	446012.03	-55113.43	4.43	390903.03	56833.03
+Panama	Minorista	Core+DTC	CSD	null	16	3945.16	432224.31	-42047.57	-8.61	388995.33	117918.08
+Panama	Minorista	Core+DTC	Water - MP	CSD	1	3223.68	276898.1	-34532.55	0	236691.42	15187.51
+Panama	Off Moderno	Core+DTC	Beer	null	8	2751.65	528865.41	-13661.23	-74007.22	441196.96	232063.11
+Panama	Off Moderno	Core+DTC	CSD	CSD	20	2242.57	276593.44	-56380.3	-7326.6	212886.54	6813.98
+Panama	On Trade	Core+DTC	CSD	CSD	15	2134.57	166871.13	-8823.86	-6191.84	151434.62	37530.82
+Panama	Minorista	Core+DTC	CSD	CSD	18	1538.04	204712.87	-30443.53	-5984.68	167197.09	40615.42
+Panama	On Trade	Core+DTC	CSD	null	15	1244.74	129006.78	-8392.08	-2255.54	118039.04	42566.52
+Panama	Mayorista	Core+DTC	CSD	null	15	1188.64	215983.39	-74528.39	0.04	141426.24	56924.79
+Panama	Mayorista	Core+DTC	Malt	Malt	5	1111.74	174708.37	-33738.03	0	140610.34	69417.99
+Panama	Minorista	Core+DTC	Malt	null	1	917.93	151511.98	-44788.15	0	106723.83	43651.9
+Panama	Mayorista	Core+DTC	CSD	CSD	9	779.69	145921.63	-51036.36	-4015.24	90825.62	10609.93
+Panama	On Trade	Core+DTC	Water - MP	CSD	1	600.63	41477.72	-336.63	0	39344.63	2926.45
+Panama	Mayorista	Core+DTC	Water - MP	CSD	1	514.76	50939.27	-9199	0	41572.81	4977.89
+Panama	Minorista	Core+DTC	Azucar y Endulzantes	null	4	215.93	42940.66	-5094.17	0	37780.17	22942.98
+Panama	Off Moderno	Core+DTC	Energizante	null	10	167.53	105224.38	-13872.46	-4824.67	86527.25	73794.6
+Panama	On Trade	Core+DTC	Malt	Malt	5	129.04	20901.01	161.63	0	20524.79	12176.48
+Panama	Minorista	Core+DTC	Energizante	null	10	88.17	61588.28	-8065.73	-3354.1	49702.62	43644.61
+Panama	On Trade	Core+DTC	Malt	null	1	87.62	14462.76	-2053.33	0	12409.43	7096.73
+Panama	Mayorista	Core+DTC	Azucar y Endulzantes	null	3	32.43	6572.62	-1179.54	0	5380.46	3074.95
+Panama	On Trade	Core+DTC	Energizante	null	10	28.61	19238.7	-2791.71	-1073.89	15233.84	13499.01
+Panama	Mayorista	Core+DTC	Energizante	null	7	22.64	16164.24	-2536.63	-908.14	12697.12	11087.91
+Panama	Mayorista	Core+DTC	Malt	null	1	22.02	3638.4	-767.88	0	2870.52	1304.76
+Panama	On Trade	Core+DTC	Azucar y Endulzantes	null	4	15.32	2363.16	4.24	0	2297.54	1368.65
+Panama	Minorista	Core+DTC	Bebidas sin Alcohol	null	7	13	4514.84	-1128.71	0	3386.13	2492.66
+Panama	Off Moderno	Core+DTC	Water - MP	CSD	1	10.45	396.04	-21.12	0	374.92	-419.49
+Panama	Minorista	Core+DTC	Licores	null	4	6.63	5912.1	256.32	0	5817.34	5361.92
+Panama	On Trade	Core+DTC	Licores	null	4	3.34	3313.17	-9.54	0	3287.55	3084.91
+Panama	Mayorista	Core+DTC	Licores	null	1	3.23	3227	-645.4	0	2581.6	2352.19
+Panama	Minorista	Core+DTC	Water - MP	null	1	0.67	818.72	0	0	818.72	772.37
+Panama	On Trade	Core+DTC	Bebidas sin Alcohol	null	5	0.53	183.68	-45.92	0	137.76	105.67
+Panama	On Trade	Core+DTC	Water - MP	null	1	0.34	417.1	0	0	417.1	396.22
+Panama	Off Moderno	Core+DTC	Bebidas sin Alcohol	null	2	0.23	78.72	0	0	78.72	61.48
+Panama	Off Moderno	Core+DTC	Malt	null	1	0.14	22.58	0	0	22.58	12.18
+Panama	On Trade	Core+DTC	Misceláneos	null	3	0	94.15	66.07	0	94.15	94.04
+Panama	On Trade	Core+DTC	Servicios	null	1	0	50543.67	0	0	50543.67	50543.67
+Panama	Minorista	Core+DTC	Misceláneos	null	2	0	205.75	205.75	0	205.75	205.73
