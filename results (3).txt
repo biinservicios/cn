@@ -1,8 +1,2 @@
-To get her report out now
-
-You don't need the task for this. Run the scheduler once by hand, and it will pick up her pending request:
-
-"C:\Program Files\Python311\python.exe" "D:\Finanzas_Reportes - Copy\report_scheduler.py"
-It processes one pending request.json and exits. A Compensación run takes about 10 minutes; leave the window open until it returns.
-If it returns immediately with nothing, there's no request file where the scheduler looks. Check with:
-dir "D:\CompensacionBancaria\request.json" "D:\Finanzas_Reportes - Copy\request.json"
+cd /d D:\CompensacionBancaria
+"C:\Program Files\Python311\python.exe" run_compensacion.py
