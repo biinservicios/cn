@@ -1,0 +1,1 @@
+c66942c7 2026-11-08 PnL MACO Scenario: version del reporte NTO LE sobre Databricks (pa_pnl_maco_scenario + LE manual; real de facturacion hasta el cierre; periodo y LE automaticos; modelo y reporte pbi_pa_pnl_maco_scenario)
