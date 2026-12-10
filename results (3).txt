@@ -1,13 +1,14 @@
-Windows won't let that window create a file directly in C:\. Write both files to your Downloads folder instead:
+They're in your Downloads folder on that same computer. The quickest way to open it is from the same Command Prompt window:
 
-History
+explorer "%USERPROFILE%\Downloads"
 
-git log -15 --date=short --pretty="%h %ad %s" origin/main -- "*pbi_pa_pnl_maco_scenario*" > "%USERPROFILE%\Downloads\MAZ_pnl_maco_historial.txt"
+That opens File Explorer on the folder. Look for:
 
-Zip
+MAZ_pnl_maco_latest.zip
+MAZ_pnl_maco_historial.txt
 
-git archive --format=zip -o "%USERPROFILE%\Downloads\MAZ_pnl_maco_latest.zip" origin/main "BrewDat Prod MAZ Panama/Command Center/pbi_pa_pnl_maco_scenario.SemanticModel" "BrewDat Prod MAZ Panama/Command Center/pbi_pa_pnl_maco_scenario.Report" "BrewDat Prod MAZ Panama/Command Center/pbi_pa_pnl_maco_scenario.pbip"
+Sorting by "Date modified" puts them at the top. Then attach both here the same way you attached the earlier files.
 
-Both should print nothing if they work. Then send me the two files from Downloads: MAZ_pnl_maco_latest.zip and MAZ_pnl_maco_historial.txt.
+If they aren't there, run this and paste me what it prints, so we can see where they went:
 
-Did step 1 (the git worktree add) finish with HEAD is now at? If it also failed, paste me what it said; it doesn't block the zip.
+dir "%USERPROFILE%\Downloads\MAZ_pnl_maco*"
