@@ -1,42 +1,30 @@
-Yes, pull the latest first, so I work on the team's version and not on my old v4. These steps only read the repo; nothing is changed or pushed.
+You're right, that's the cause. That window is Command Prompt, and my commands were written for PowerShell; Command Prompt treats the single quotes as part of the folder name. The fetch worked, and the first attempt did create the branch before failing on the folder, which is why the retry says it already exists.
 
-1. Get the latest into its own folder
+These are for the same Command Prompt window, with no single quotes.
 
-powershell
-cd 'C:\MAZ_Command Center PA'
-git fetch origin
-git worktree add 'C:\MAZ_wt_pnl_maco_actualizacion' -b pbi/pnl-maco-actualizacion origin/main
-cd 'C:\MAZ_wt_pnl_maco_actualizacion'
+1. Create the folder using the branch that already exists
 
-2. Save the recent change history of the report
+cd /d "C:\MAZ_Command Center PA"
+git worktree prune
+git worktree add C:\MAZ_wt_pnl_maco_actualizacion pbi/pnl-maco-actualizacion
 
-powershell
-git log -15 --date=short --pretty='%h %ad %s' -- '*pbi_pa_pnl_maco_scenario*' > 'C:\MAZ_pnl_maco_historial.txt'
+It should end with a line starting HEAD is now at.
 
-3. Check the three items exist, then zip them
+2. Save the change history of the report
 
-powershell
-$base = 'BrewDat Prod MAZ Panama\Command Center'
-$items = "$base\pbi_pa_pnl_maco_scenario.SemanticModel", "$base\pbi_pa_pnl_maco_scenario.Report", "$base\pbi_pa_pnl_maco_scenario.pbip"
-$items | ForEach-Object { "$_  ->  $(Test-Path $_)" }
-Compress-Archive -Path $items -DestinationPath 'C:\MAZ_pnl_maco_latest.zip' -Force
+git log -15 --date=short --pretty="%h %ad %s" origin/main -- "*pbi_pa_pnl_maco_scenario*" > C:\MAZ_pnl_maco_historial.txt
 
-The middle line should print True three times. If any says False, stop and tell me which one.
+3. Make the zip straight from the latest version
 
-4. Send me these two files
+git archive --format=zip -o C:\MAZ_pnl_maco_latest.zip origin/main "BrewDat Prod MAZ Panama/Command Center/pbi_pa_pnl_maco_scenario.SemanticModel" "BrewDat Prod MAZ Panama/Command Center/pbi_pa_pnl_maco_scenario.Report" "BrewDat Prod MAZ Panama/Command Center/pbi_pa_pnl_maco_scenario.pbip"
+
+This is one long line. If it prints nothing, it worked. If it says pathspec ... did not match any files, paste me the message.
+
+4. Send me
 
 C:\MAZ_pnl_maco_latest.zip
 C:\MAZ_pnl_maco_historial.txt
 
-This same folder and branch are the ones you'll use afterwards to paste the updated files and open the PR, so don't remove it.
+Step 3 reads from origin/main directly, so the zip is the team's latest even if step 1 gives trouble. Step 1 only prepares the folder you'll use later for the PR.
 
-With those I'll check three things and report before changing anything:
-
-Sales for November and December: what the team changed for the new royalties accounts, and whether it matches the rules we validated.
-"LE 9+3": whether the label is typed in the report, or comes from the manual LE input and just hasn't been loaded.
-Anything else stale, such as "1YP 2026" style labels or fixed years.
-
-Two things I need from you, since I can't see them in the files:
-
-The blue header: which report of the team uses it? Give me its name or a screenshot, and I'll copy the exact colour from it.
-The latest LE: what is it called now (for example LE 10+2 or LE 11+1), and has finance already sent the numbers for it?
+The two questions from before still stand: which team report has the blue header, and what the latest LE is called.
