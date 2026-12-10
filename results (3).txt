@@ -1,6 +1,42 @@
-SELECT product_category,
-       COUNT(DISTINCT sku) AS materiales,
-       concat_ws(' | ', slice(sort_array(collect_set(brand_local)), 1, 12)) AS marcas
-FROM brewdat_uc_delta_maz_prod.slv_maz_masterdata_manual.pa_excise_rules
-GROUP BY 1
-ORDER BY 1;
+product_category	materiales	marcas
+null	4	
+At n	4	La Parmigiana
+At?n	4	La Parmigiana
+AtÃºn	4	La Parmigiana
+Atún	4	La Parmigiana
+Azucar y Endulzantes	27	DORADITA | Doradita | La Estrella | Molino
+Bebidas sin Alcohol	11	ELECTROLIT | Suerox
+Beer	262	507 | Aguila Light | Atlas | Atlas Golden | Atlas Golden Extra | Atlas Golden Light | Balboa | Balboa CASCO | Balboa Cero | Balboa Dark | Balboa Dorada | Balboa Ice
+CSD	197	Canada Dry | H2oh | Mirinda | Orange Crush | Pepsi | Pepsi Black | Seven Up | Squirt | Surtidas
+Cereales	6	Kellogg s | Kellogg?s | Kellogg´s | KelloggÂ´s
+Cigarrillos	10	CHESTERFIELD | MARLBORO
+Comestibles	43	Bianchi | Chao Next | HEINZ | La Parmigiana | Oka Loka | Pesca Fish | Rubi | Sal Cristalin | Sal Domino | Sal Popular | Trululu | lea and perrins
+Condimentos	1	Calnort
+Conservas	3	HEINZ | La Parmigiana
+Cuidado Personal	3	Aqua | Colgate
+Despensa	54	Calnort | De la Rosa | HEINZ | La Parmigiana | Pesca Fish | Rubi | Sal Cristalin | Sal Domino | Sal Popular | lea and perrins
+Energizante	29	911 | Red Bull
+Galletas	21	BEST | BEST  | La Parmigiana
+Harina	6	Do arepa | Doñarepa | La Parmigiana
+Jugos	55	Del Monte | Del Prado | Estrella Azul | Natulac | POSTOBOM | POSTOBON | Petit | Surt
+L cteos	13	Estrella Azul | Superior
+L?cteos	13	Estrella Azul | Superior
+Licores	91	ABSOLUT | Absolut | Antioque o | Antioque?o | AntioqueÃ±o | Antioqueño | Bacardi | CHAMPION | CLOS | Chivas Regal | Four Loko | Frontera
+Limpieza del Hogar	4	Axion | Fabuloso | Vel
+LÃ¡cteos	13	Estrella Azul | Superior
+Lácteos	13	Estrella Azul | Superior
+Malt	35	Alfa Vigor | Malta Bucanero | Malta Vigor | Pony Malta
+Miscel neos	6	Otros
+Miscelaneos	94	GIRO CLUB B | Ganador | HEROI | Modelo | Otros | TBD | g
+Misceláneos	118	GIRO CLUB B | Ganador | HEROI | Modelo | Otros | TBD | Vasos
+Otros	9	CHESTERFIELD | MARLBORO
+Panaderia	2	La Parmigiana
+Pasta	3	La Parmigiana
+RTD	5	Corona Tropical
+Salsas	6	Sansae
+Servicios	33	Red Bull | Ser
+Snack	11	De la Rosa | Kellogg s | Kellogg?s | Kellogg´s | KelloggÂ´s | SUPER RICAS
+Sopa e Instantaneos	10	Calnort | La Parmigiana
+Suavizante	1	Suavitel
+Water	11	Brisa (PA) | Niagara
+Water - MP	21	Cristalina | Genesis | Nativas | Piovana | Salut
