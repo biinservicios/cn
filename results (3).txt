@@ -1,14 +1,29 @@
-They're in your Downloads folder on that same computer. The quickest way to open it is from the same Command Prompt window:
+Queries to run in Databricks
 
-explorer "%USERPROFILE%\Downloads"
+Query 1: which LE versions are loaded for 2026
 
-That opens File Explorer on the folder. Look for:
+sql
+SELECT 'manual' AS origen, CAST(reference_year AS INT) AS anio, country_name AS pais,
+       scenario_type_detail AS le, COUNT(*) AS filas
+FROM brewdat_uc_maz_prod.slv_maz_finance_manual.pa_topline_plan_le_budget
+WHERE scenario_type_global = 'LE' AND CAST(reference_year AS INT) >= 2026
+GROUP BY 1, 2, 3, 4
+UNION ALL
+SELECT 'gold' AS origen, year, country_code, planning_scenario, COUNT(*)
+FROM brewdat_uc_maz_prod.gld_maz_finance_fpa.pa_pnl_maco_scenario
+WHERE simplified_scenario = 'LE' AND year >= 2026
+GROUP BY 1, 2, 3, 4
+ORDER BY 1, 2, 3, 4;
 
-MAZ_pnl_maco_latest.zip
-MAZ_pnl_maco_historial.txt
+Query 2: actuals by month for 2026, official and preliminary
 
-Sorting by "Date modified" puts them at the top. Then attach both here the same way you attached the earlier files.
-
-If they aren't there, run this and paste me what it prints, so we can see where they went:
-
-dir "%USERPROFILE%\Downloads\MAZ_pnl_maco*"
+sql
+SELECT year, month, planning_scenario,
+       COUNT(*) AS filas,
+       ROUND(SUM(volume_hl), 2) AS hl,
+       ROUND(SUM(gross_sales_revenue), 2) AS gsi,
+       ROUND(SUM(net_production_revenue), 2) AS npr
+FROM brewdat_uc_maz_prod.gld_maz_finance_fpa.pa_pnl_maco_scenario
+WHERE year = 2026 AND simplified_scenario = 'ACT'
+GROUP BY 1, 2, 3
+ORDER BY 2, 3;
