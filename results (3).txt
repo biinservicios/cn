@@ -1,30 +1,13 @@
-You're right, that's the cause. That window is Command Prompt, and my commands were written for PowerShell; Command Prompt treats the single quotes as part of the folder name. The fetch worked, and the first attempt did create the branch before failing on the folder, which is why the retry says it already exists.
+Windows won't let that window create a file directly in C:\. Write both files to your Downloads folder instead:
 
-These are for the same Command Prompt window, with no single quotes.
+History
 
-1. Create the folder using the branch that already exists
+git log -15 --date=short --pretty="%h %ad %s" origin/main -- "*pbi_pa_pnl_maco_scenario*" > "%USERPROFILE%\Downloads\MAZ_pnl_maco_historial.txt"
 
-cd /d "C:\MAZ_Command Center PA"
-git worktree prune
-git worktree add C:\MAZ_wt_pnl_maco_actualizacion pbi/pnl-maco-actualizacion
+Zip
 
-It should end with a line starting HEAD is now at.
+git archive --format=zip -o "%USERPROFILE%\Downloads\MAZ_pnl_maco_latest.zip" origin/main "BrewDat Prod MAZ Panama/Command Center/pbi_pa_pnl_maco_scenario.SemanticModel" "BrewDat Prod MAZ Panama/Command Center/pbi_pa_pnl_maco_scenario.Report" "BrewDat Prod MAZ Panama/Command Center/pbi_pa_pnl_maco_scenario.pbip"
 
-2. Save the change history of the report
+Both should print nothing if they work. Then send me the two files from Downloads: MAZ_pnl_maco_latest.zip and MAZ_pnl_maco_historial.txt.
 
-git log -15 --date=short --pretty="%h %ad %s" origin/main -- "*pbi_pa_pnl_maco_scenario*" > C:\MAZ_pnl_maco_historial.txt
-
-3. Make the zip straight from the latest version
-
-git archive --format=zip -o C:\MAZ_pnl_maco_latest.zip origin/main "BrewDat Prod MAZ Panama/Command Center/pbi_pa_pnl_maco_scenario.SemanticModel" "BrewDat Prod MAZ Panama/Command Center/pbi_pa_pnl_maco_scenario.Report" "BrewDat Prod MAZ Panama/Command Center/pbi_pa_pnl_maco_scenario.pbip"
-
-This is one long line. If it prints nothing, it worked. If it says pathspec ... did not match any files, paste me the message.
-
-4. Send me
-
-C:\MAZ_pnl_maco_latest.zip
-C:\MAZ_pnl_maco_historial.txt
-
-Step 3 reads from origin/main directly, so the zip is the team's latest even if step 1 gives trouble. Step 1 only prepares the folder you'll use later for the PR.
-
-The two questions from before still stand: which team report has the blue header, and what the latest LE is called.
+Did step 1 (the git worktree add) finish with HEAD is now at? If it also failed, paste me what it said; it doesn't block the zip.
