@@ -1,8 +1,7 @@
-Yes, but use the full path to Python, since plain python may not be recognized on that machine:
+"C:\Program Files\Python311\python.exe" -m pip install --user pandas openpyxl
 
-"C:\Program Files\Python311\python.exe" -m pip install --user pyjnius
+numpy comes in automatically with pandas. I checked the script, and those are the only libraries it needs beyond jnius, so after this it should get to the SAP connection.
 
-Then run the report the same way as before:
+Then run it again:
 
-cd /d D:\CompensacionBancaria
 "C:\Program Files\Python311\python.exe" run_compensacion.py
