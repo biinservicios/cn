@@ -1,2 +1,86 @@
-cd /d D:\CompensacionBancaria
-"C:\Program Files\Python311\python.exe" run_compensacion.py
+D:\CompensacionBancaria>"C:\Program Files\Python311\python.exe" run_compensacion.py
+=== run_compensacion v26.3 2026-11-05 — CHEQUE por monto 1:1 (±15 días, único, depósito central sin centro) -> MATCH_MONTO, va a PARA_COMPENSAR. + v26.2 2026-10-29 — CLAVE: cobros enlazados a su depósito POS CLAVE por autorización (FULL_MATCH si el grupo suma 0); EFECTIVO/CHEQUE sin match: DIFERENCIA_BOLSA = total de su bolsa o asignación. + v26.1 2026-10-28 — FEEDBACK_CAJERAS visible y rehecha: solo diferencias por vía de pago (bolsas/lotes EF-CH, DETALLE_TARJETA_DIF, ACH), comentarios por ID de fila. + v26 2026-10-27 — OPEN ITEMS sin match/Código_REVISADO/Responsable/FUTURO y sin bordes; STATUS unificado (CUADRA/DIF_MENOR/DIF_MAYOR/SIN_MATCH) en todas las vías de pago + STATUS_BOLSA/DIFERENCIA_BOLSA y Com_REVISADO=DIF±x en OPEN ITEMS; hoja FEEDBACK_CAJERAS (ranking semáforo $, Comentarios persistentes); bolsas EFECTIVO de 4 dígitos y bolsa del depósito desde Asignación. + v25 2026-07-18 — EFECTIVO bolsas (feedback finanzas): FIX A extraccion de bolsa de textos FORZA sin la palabra BOLSA (ej. FORZA CERVECERIA CHANGUINOLA 6003498) -> depositos dejan de quedar SIN_COBRO; FIX B guard en AUTO_COMPENSAR EFECTIVO: bolsas distintas -> EXCEPCION (revisar), gap fecha >30d -> PROPONER (ya no auto-compensa montos iguales de bolsas distintas). + v24 2026-07-18 — Loop de correcciones de finanzas: columnas *_REVISADO (CENTRO/VP/Responsable/Código/Com.) en OPEN ITEMS; maestro persistente config\correcciones.xlsx llave Soc.+Nº doc.; cada corrida cosecha del output previo, acumula y re-aplica (sobreescribe el auto, deja *_REVISADO visible). + v23 2026-07-17 — Mejora de clasificación (feedback finanzas): F1 cuenta contable HKONT corrige cajón ACH; F2 reglas NOMINA(Asig 4617)/CHEQUE GERENCIA/COMISIONES + estandarización de nombres; F3 RESPONSABLE TARJETA/ACH->Zaneth; F4 CENTRO se deriva del VP. VP 88->~98%, RESP 47->~76% vs set etiquetado de finanzas. + v22.1 2026-07-15 — CUADRA_DIRECTO: matching directo cobro<->deposito por monto+centro+fecha (solucion UNICA); SUMA_COBROS_REF lleno en cada cobro del grupo + piso minimo direct_match_min_monto cuando falta el puente del swipe bancario; estados CUADRA_DIRECTO/DEPOSITO_DIRECTO (no FULL_MATCH). Config enable_direct_match. + v21 SPLIT de settlements — SPLIT de settlements: cobro cuyo swipe el banco etiqueta bajo un FT pero cuyo deposito real es otro FT (suma cobros > credito aplicado) se reasigna a su FT/deposito real; ambos settlements cuadran. Config enable_split_settlement. + v20 FULL_MATCH estricto (banco+deposito) + BANCO_CONCILIADO_TOTAL=FULL_MATCH + v19 DIF_COB_DEP + v18 depositos BANK_* + v17 DOC_CONTRAPARTE por Ref de Pago ===
+======================================================================
+  COMPENSACION BANCARIA v7 - UNIFICADO
+  Harold (pares por monto) + Ingrid (bolsas)
+  Cerveceria Nacional (AB-InBev) Panama
+  2026-12-09 20:11:45
+======================================================================
+  v7 changes:
+    - Centro enforcement ESTRICTO para TARJETA y EFECTIVO
+    - CHEQUE removido de Harold (matching solo por Ingrid via bolsa)
+    - Demote a PROPONER cuando deposito no tiene centro detectado
+    - Extraccion de centro mejorada (mas patrones + normalizacion)
+    - EFECTIVO/CHEQUE: 1 fila por bolsa (suma de depositos)
+    - Nuevas hojas EFECTIVO_DETALLE / CHEQUE_DETALLE para drill-down
+    - ZUONR_COBROS, BLART_COBROS, BLART_DEPOSITOS en summaries
+    - BSAS extract para TODAS las cuentas + lookup BKPF del AUGBL
+    - FIX v9: 'SERVICES' suelto ya NO clasifica como COMISIONES.
+      Solo 'BANK SERVICES' o 'BANKING SERVICES'. Evita matchear nombres
+      de empresa tipo 'MART Y SERVICES S A' como comision.
+    - FIX v8: CONFIRMING en texto -> PTP (era COMISIONES).
+      'PAGO CONFIRMING' / 'TRANSFERENCIA CONFIRMING' son pagos programados,
+      no comisiones. Verificado 16/16 en FT WD1 2026-06-05.
+    - FIX v7: BGRAL/CITPA con 'BANCA EN LINEA' default ACH (era TRASPASO).
+      Solo TRASPASO si texto dice 'BANISTMO SA' (transferencia interna).
+      Resuelve 64 docs CB BGRAL falsamente clasificados como TRASPASO.
+    - FIX v6: Fallback USUARIO ahora override CENTRO='PAGO ACH' a centro geografico
+      (cuando USUARIO esta en tabla, prefiere su centro sobre 'PAGO ACH' generico)
+    - FIX v5: Fallback rules al final para CENTRO/VP/RESPONSABLE blanks:
+      1) XBLNR o SGTXT 'DCxx CC/CH/CA/BT' -> extraer CENTRO+VP
+         (ej. SGTXT='DC08 CA SOBRANTE' -> SANTIAGO + EFECTIVO)
+      2) SGTXT 'CHANGUINOLA' -> BOCAS DEL TORO
+      3) SGTXT='DEPOSITO' exacto -> ACH/PAGO ACH/Shenazbir
+      4) SGTXT contiene 'VIATICO' -> ACH/PAGO ACH/Danisbeth
+      5) Tabla USUARIO->CENTRO+VP (PA000175=Darien, PA000350=Pasadena, etc)
+    - FIX v4: extract_centro_ref usa re.search (no solo prefix) - detecta 'RECAUDOS CC DC03'
+    - FIX v4: Ref=1239 'CAMBIO DE DENOMINACION' -> CAMBIO EFECTIVO (CENTRO=PASADENA)
+    - FIX v4: Ref=1236 con 'MPOS' -> TARJETA (no ACH)
+    - FIX v4: CATIVA -> COLON (DC03)
+    - FIX v3: regex DCxx CA/CC/CH/BT mas estricto (evita falso positivo 'RECAUDO ACH'->CHEQUE)
+    - FIX v3: MAJAGUA->DC10 CHIRIQUI (era DC03 COLON)
+    - FIX v3: Ref=6551/6013 ahora ACH por default, TRASPASO solo si CONCENTRACION
+    - FIX v3: Ref=1237 con 'ACH RECAUDADO COMO EFECTIVO' -> ACH (no EFECTIVO)
+    - FIX v3: SOBRANTE TARJETA/ACH/CH/CA preservan VP underlying
+    - FIX: mapeo DCxx->CENTRO corregido (CENTRO accuracy 30%->98%)
+    - FIX: extract_centro_text geographic keywords alineados al nuevo mapeo
+    - FIX: Banistmo split 2745/2762 (banco accuracy 97%->100%)
+    - FIX: Responsable 'Rocio' en lugar de 'Brenda Perez' para COMISIONES/TRASPASOS/PTP
+    - FIX: MONEDAS y COMISIONES detectadas en SGTXT (no caen en CHEQUE DEVUELTO)
+    - FIX: Ref=1235 (DIFERENCIA BOLSA NOCTURNA) -> MONEDAS (era FALTANTE)
+    - FIX: Ref=4515 (INTL REC) -> ACH; Ref=4675 (INTL ENV) -> TRASPASO
+    - FIX: DCxxCC sin espacio (ej. DC02CC) ahora detectado
+    - FIX: DCxxBT detectado como ACH con centro geografico
+    - FIX: CHEQUE/MONEDAS sin DCxx -> CENTRO='CHEQUES'/'MONEDAS' (no vacio)
+    - FIX: VP en plural (COMISIONES, TRASPASOS) en output FT
+    - EFECTIVO matching ESTRICTO bolsa<->ZUONR (normalize: SC9240928 = 9240928)
+    - EFECTIVO: agrupacion UNION-FIND de bolsas que comparten ZUONR
+      (ej. 'SC9240841,07623358' -> grupo unico, suma cobros vs suma depositos)
+    - EFECTIVO: Recaudos con ZUONR poblado se procesan como cobros normales
+    - EFECTIVO_DETALLE: 1 fila por documento (sin duplicacion)
+    - RECAUDOS solo contiene huerfanos (ZUONR y SGTXT ambos vacios)
+    - CERRADAS_ULTIMO_MES filtra por AUGDT (fecha compensacion) no BLDAT
+    - CERRADAS_ULTIMO_MES: 1 fila por documento de compensacion (AUGBL)
+    - CERRADAS_DETALLE: 1 fila por partida cerrada (drill-down)
+    - OPEN ITEMS: formato FT (Soc., Lib.mayor, etc.) con columnas amarillas
+    - OPEN ITEMS: columna de notas datada + carry-forward del archivo previo
+    - Nueva hoja CERRADAS_DESDE_OPEN (partidas que estaban abiertas y se cerraron)
+    - CERRADAS_HOY eliminado (snapshot-diff obsoleto)
+    - Ventana configurable: bsas_window_days en params.json (default 30)
+    - Soporte multi-sociedad: company_code puede ser ['DC00','NP00']
+    - Bank Recon usa BSAS para comparacion completa (open+cleared)
+  Sociedad(es):    DC00,NP00  (2 sociedades)
+  Fecha:           2026-12-09
+  Ano fiscal:      2027
+  Tolerancia:      <$1.0 auto | >$50.0 red flag
+  Modo:            COMPLETO
+  Bank file:       9. Cerveceria -.xlsx (auto-detected)
+
+
+ERROR: No module named 'jnius'
+Traceback (most recent call last):
+  File "D:\CompensacionBancaria\run_compensacion.py", line 806, in <module>
+    from jnius import autoclass
+ModuleNotFoundError: No module named 'jnius'
+
+
