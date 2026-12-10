@@ -1,16 +1,8 @@
-1. Is the scheduled task still running? This is the most likely cause.
+To get her report out now
 
-schtasks /query /tn "\InServicios_ReportScheduler" /v /fo list | findstr /i "Status Last Next Run"
-"Last Run Time" should be within the last minute, and "Last Result" should be 0.
-If the last run is from 7-Dec or the status says Disabled, the task stopped. Re-enable and start it:
-schtasks /change /tn "\InServicios_ReportScheduler" /enable
-schtasks /run /tn "\InServicios_ReportScheduler"
-If "Last Result" is not 0, send me that output. A changed password or a disabled account on the "Run As User" would cause that.
+You don't need the task for this. Run the scheduler once by hand, and it will pick up her pending request:
 
-2. Where is her request.json?
-
+"C:\Program Files\Python311\python.exe" "D:\Finanzas_Reportes - Copy\report_scheduler.py"
+It processes one pending request.json and exits. A Compensación run takes about 10 minutes; leave the window open until it returns.
+If it returns immediately with nothing, there's no request file where the scheduler looks. Check with:
 dir "D:\CompensacionBancaria\request.json" "D:\Finanzas_Reportes - Copy\request.json"
-If it's in either folder and the task is running, it gets picked up within a minute and her run starts by itself.
-If it's in neither, her Excel is writing somewhere else, or she's seeing the message for another reason. Tell me what the dir shows.
-
-Once the task is running again, her pending request will run automatically, so she shouldn't click Ejecutar again until it finishes. If she no longer wants that run, delete request.json before you restart the task.
