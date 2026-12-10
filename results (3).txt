@@ -1,7 +1,26 @@
-origen	year	month	filas	hl	gsi	disc	exc	npr	vic	vlc	maco	filas_sin_categoria
-silver	2026	10	365	148906.85	24883215.59	-3196688.47	-2952555.84	18733971.28	-8160874.12	-2244012.56	8329084.59	0
-tabla P&L	2026	10	517	148850.15	24923012.02	-3196688.47	-2752569.75	18933957.37	-8247269.54	-2277842.83	8408844.99	0
-silver	2026	11	375	159786.11	26630310.42	-3364969.53	-3286864.98	19978475.91	-8567033.82	-2333571.63	9077870.47	0
-tabla P&L	2026	11	379	159391.68	26618070.63	-3311701.94	-3234757.32	20030583.57	-8649042.39	-2353255.11	9028286.08	0
-silver	2026	12	342	59704.13	9799066.98	-752413.31	-1213448.86	7833204.81	-3223503.64	-877118.14	3732583.03	0
-tabla P&L	2026	12	346	53503.27	8755181.19	-680503.82	-1083690.42	6975269.5	-2897813.31	-786598.23	3290857.96	0
+SELECT channel_category,
+       channel_name,
+       product_category,
+       simplified_scenario,
+       COUNT(DISTINCT product_short_code) AS skus,
+       COUNT(*)                           AS filas,
+       ROUND(SUM(volume_hl), 2)           AS hl
+FROM brewdat_uc_maz_prod.gld_maz_finance_fpa.pa_pnl_maco_scenario
+WHERE year = 2026
+  AND COALESCE(planning_scenario, '') <> 'ACT PRELIMINAR'
+GROUP BY 1, 2, 3, 4
+ORDER BY 1, 2, 3, 4;
+
+
+SELECT product_short_code,
+       product_short_name,
+       brand_name,
+       product_category,
+       channel_name,
+       simplified_scenario,
+       ROUND(SUM(volume_hl), 2) AS hl
+FROM brewdat_uc_maz_prod.gld_maz_finance_fpa.pa_pnl_maco_scenario
+WHERE year = 2026
+  AND channel_category = 'Marketplace'
+GROUP BY 1, 2, 3, 4, 5, 6
+ORDER BY 1, 5, 6;
