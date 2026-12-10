@@ -1,71 +1,42 @@
-origen	anio	pais	le	filas
-gold	2026	PA-DTC	LE 1+11 DTC	440
-gold	2026	PA-DTC	LE 2+10 DTC	210
-gold	2026	PA-DTC	LE 3+9 DTC	2574
-gold	2026	PA-DTC	LE 4+8 DTC	2288
-gold	2026	PA-DTC	LE 5+7 DTC	2002
-gold	2026	PA-DTC	LE 6+6 DTC	1716
-gold	2026	PA-DTC	LE 7+5 DTC	1430
-gold	2026	PA-DTC	LE 8+4 DTC	1144
-gold	2026	PA-DTC	LE 9+3 DTC	858
-gold	2026	Panama	LE 1+11	2773
-gold	2026	Panama	LE 2+10	2486
-gold	2026	Panama	LE 3+9	9963
-gold	2026	Panama	LE 4+8	8888
-gold	2026	Panama	LE 5+7	7783
-gold	2026	Panama	LE 6+6	6672
-gold	2026	Panama	LE 7+5	5560
-gold	2026	Panama	LE 8+4	4448
-gold	2026	Panama	LE 9+3	3336
-gold	2026	Panama-MP	LE 1+11 MKP	11
-gold	2026	Panama-MP	LE 2+10 MKP	10
-gold	2026	Panama-MP	LE 3+9 MKP	18
-gold	2026	Panama-MP	LE 4+8 MKP	16
-gold	2026	Panama-MP	LE 5+7 MKP	14
-gold	2026	Panama-MP	LE 6+6 MKP	12
-gold	2026	Panama-MP	LE 7+5 MKP	10
-gold	2026	Panama-MP	LE 8+4 MKP	8
-gold	2026	Panama-MP	LE 9+3 MKP	6
-manual	2026	PA-DTC	LE 1+11 DTC	481
-manual	2026	PA-DTC	LE 2+10 DTC	295
-manual	2026	PA-DTC	LE 3+9 DTC	4080
-manual	2026	PA-DTC	LE 4+8 DTC	4080
-manual	2026	PA-DTC	LE 5+7 DTC	4080
-manual	2026	PA-DTC	LE 6+6 DTC	4080
-manual	2026	PA-DTC	LE 7+5 DTC	4080
-manual	2026	PA-DTC	LE 8+4 DTC	4080
-manual	2026	PA-DTC	LE 9+3 DTC	4080
-manual	2026	Panama	LE 1+11	3046
-manual	2026	Panama	LE 2+10	3008
-manual	2026	Panama	LE 3+9	15784
-manual	2026	Panama	LE 4+8	15821
-manual	2026	Panama	LE 5+7	15842
-manual	2026	Panama	LE 6+6	15837
-manual	2026	Panama	LE 7+5	15842
-manual	2026	Panama	LE 8+4	15849
-manual	2026	Panama	LE 9+3	15856
-manual	2026	Panama-MP	LE 1+11 MKP	37
-manual	2026	Panama-MP	LE 2+10 MKP	38
-manual	2026	Panama-MP	LE 3+9 MKP	60
-manual	2026	Panama-MP	LE 4+8 MKP	60
-manual	2026	Panama-MP	LE 5+7 MKP	60
-manual	2026	Panama-MP	LE 6+6 MKP	60
-manual	2026	Panama-MP	LE 7+5 MKP	60
-manual	2026	Panama-MP	LE 8+4 MKP	60
-manual	2026	Panama-MP	LE 9+3 MKP	60
+sql
+WITH p AS (
+  SELECT * FROM brewdat_uc_maz_prod.gld_maz_finance_fpa.pa_pnl_maco_scenario WHERE year = 2026
+),
+le AS (
+  SELECT DISTINCT product_short_code AS sku, channel_name AS canal
+  FROM p WHERE simplified_scenario = 'LE' AND planning_scenario LIKE 'LE 9+3%'
+),
+le_sku AS (SELECT DISTINCT sku FROM le)
+SELECT a.month,
+       CASE WHEN a.product_short_code RLIKE '^[0-9]+$' THEN 'numerico'
+            WHEN UPPER(a.product_short_code) LIKE '%LOCAL' THEN 'termina en LOCAL'
+            ELSE 'otro' END AS tipo_codigo,
+       CASE WHEN l.sku IS NOT NULL THEN '1 SKU y canal en LE'
+            WHEN s.sku IS NOT NULL THEN '2 solo SKU en LE'
+            ELSE '3 no esta en LE' END AS cruce,
+       COUNT(DISTINCT a.product_short_code) AS skus,
+       ROUND(SUM(a.volume_hl), 2) AS hl,
+       ROUND(SUM(a.variable_industrial_cost), 2) AS vic,
+       ROUND(SUM(a.variable_logistics_cost), 2) AS vlc
+FROM p a
+LEFT JOIN le l ON l.sku = a.product_short_code AND l.canal = a.channel_name
+LEFT JOIN le_sku s ON s.sku = a.product_short_code
+WHERE a.planning_scenario = 'ACT PRELIMINAR' AND a.month >= 10
+GROUP BY 1, 2, 3
+ORDER BY 1, 2, 3;
 
+Query B: the labels and signs of the November billing rows. I'll copy these exactly so the silver rows land in the same channels and categories.
 
-year	month	planning_scenario	filas	hl	gsi	npr
-2026	1	ACT	1395	142136.27	24222185.14	18078410.01
-2026	2	ACT	1395	152549.55	26685471.6	18543505.94
-2026	3	ACT	1395	137655.54	23182623.26	17791103.45
-2026	4	ACT	1400	138085.07	23598824.26	17223330.8
-2026	5	ACT	1400	145921.29	25252618.65	18746571.54
-2026	6	ACT	1400	148578.9	25161221.8	18668968.04
-2026	7	ACT	1406	141711.25	24057078.64	17756773.74
-2026	8	ACT	1406	144555.73	24285552.71	18208229.65
-2026	9	ACT	1407	153976.34	26298205.56	19769215.45
-2026	9	ACT PRELIMINAR	472	0	0	0
-2026	10	ACT PRELIMINAR	517	148850.15	24923012.02	18933957.37
-2026	11	ACT PRELIMINAR	379	159391.68	26618070.63	20030583.57
-2026	12	ACT PRELIMINAR	346	53503.27	8755181.19	6975269.5
+sql
+SELECT country_code, channel_name, channel_category, product_category, product_subcategory,
+       COUNT(*) AS filas,
+       ROUND(SUM(volume_hl), 2) AS hl,
+       ROUND(SUM(gross_sales_revenue), 2) AS gsi,
+       ROUND(SUM(commercial_discounts_amount), 2) AS disc,
+       ROUND(SUM(excise_tax_amount), 2) AS exc,
+       ROUND(SUM(net_production_revenue), 2) AS npr,
+       ROUND(SUM(margin_contribution_amount), 2) AS maco
+FROM brewdat_uc_maz_prod.gld_maz_finance_fpa.pa_pnl_maco_scenario
+WHERE year = 2026 AND month = 11 AND planning_scenario = 'ACT PRELIMINAR'
+GROUP BY 1, 2, 3, 4, 5
+ORDER BY hl DESC;
