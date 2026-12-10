@@ -1,29 +1,55 @@
-Queries to run in Databricks
-
-Query 1: which LE versions are loaded for 2026
-
-sql
-SELECT 'manual' AS origen, CAST(reference_year AS INT) AS anio, country_name AS pais,
-       scenario_type_detail AS le, COUNT(*) AS filas
-FROM brewdat_uc_maz_prod.slv_maz_finance_manual.pa_topline_plan_le_budget
-WHERE scenario_type_global = 'LE' AND CAST(reference_year AS INT) >= 2026
-GROUP BY 1, 2, 3, 4
-UNION ALL
-SELECT 'gold' AS origen, year, country_code, planning_scenario, COUNT(*)
-FROM brewdat_uc_maz_prod.gld_maz_finance_fpa.pa_pnl_maco_scenario
-WHERE simplified_scenario = 'LE' AND year >= 2026
-GROUP BY 1, 2, 3, 4
-ORDER BY 1, 2, 3, 4;
-
-Query 2: actuals by month for 2026, official and preliminary
-
-sql
-SELECT year, month, planning_scenario,
-       COUNT(*) AS filas,
-       ROUND(SUM(volume_hl), 2) AS hl,
-       ROUND(SUM(gross_sales_revenue), 2) AS gsi,
-       ROUND(SUM(net_production_revenue), 2) AS npr
-FROM brewdat_uc_maz_prod.gld_maz_finance_fpa.pa_pnl_maco_scenario
-WHERE year = 2026 AND simplified_scenario = 'ACT'
-GROUP BY 1, 2, 3
-ORDER BY 2, 3;
+origen	anio	pais	le	filas
+gold	2026	PA-DTC	LE 1+11 DTC	440
+gold	2026	PA-DTC	LE 2+10 DTC	210
+gold	2026	PA-DTC	LE 3+9 DTC	2574
+gold	2026	PA-DTC	LE 4+8 DTC	2288
+gold	2026	PA-DTC	LE 5+7 DTC	2002
+gold	2026	PA-DTC	LE 6+6 DTC	1716
+gold	2026	PA-DTC	LE 7+5 DTC	1430
+gold	2026	PA-DTC	LE 8+4 DTC	1144
+gold	2026	PA-DTC	LE 9+3 DTC	858
+gold	2026	Panama	LE 1+11	2773
+gold	2026	Panama	LE 2+10	2486
+gold	2026	Panama	LE 3+9	9963
+gold	2026	Panama	LE 4+8	8888
+gold	2026	Panama	LE 5+7	7783
+gold	2026	Panama	LE 6+6	6672
+gold	2026	Panama	LE 7+5	5560
+gold	2026	Panama	LE 8+4	4448
+gold	2026	Panama	LE 9+3	3336
+gold	2026	Panama-MP	LE 1+11 MKP	11
+gold	2026	Panama-MP	LE 2+10 MKP	10
+gold	2026	Panama-MP	LE 3+9 MKP	18
+gold	2026	Panama-MP	LE 4+8 MKP	16
+gold	2026	Panama-MP	LE 5+7 MKP	14
+gold	2026	Panama-MP	LE 6+6 MKP	12
+gold	2026	Panama-MP	LE 7+5 MKP	10
+gold	2026	Panama-MP	LE 8+4 MKP	8
+gold	2026	Panama-MP	LE 9+3 MKP	6
+manual	2026	PA-DTC	LE 1+11 DTC	481
+manual	2026	PA-DTC	LE 2+10 DTC	295
+manual	2026	PA-DTC	LE 3+9 DTC	4080
+manual	2026	PA-DTC	LE 4+8 DTC	4080
+manual	2026	PA-DTC	LE 5+7 DTC	4080
+manual	2026	PA-DTC	LE 6+6 DTC	4080
+manual	2026	PA-DTC	LE 7+5 DTC	4080
+manual	2026	PA-DTC	LE 8+4 DTC	4080
+manual	2026	PA-DTC	LE 9+3 DTC	4080
+manual	2026	Panama	LE 1+11	3046
+manual	2026	Panama	LE 2+10	3008
+manual	2026	Panama	LE 3+9	15784
+manual	2026	Panama	LE 4+8	15821
+manual	2026	Panama	LE 5+7	15842
+manual	2026	Panama	LE 6+6	15837
+manual	2026	Panama	LE 7+5	15842
+manual	2026	Panama	LE 8+4	15849
+manual	2026	Panama	LE 9+3	15856
+manual	2026	Panama-MP	LE 1+11 MKP	37
+manual	2026	Panama-MP	LE 2+10 MKP	38
+manual	2026	Panama-MP	LE 3+9 MKP	60
+manual	2026	Panama-MP	LE 4+8 MKP	60
+manual	2026	Panama-MP	LE 5+7 MKP	60
+manual	2026	Panama-MP	LE 6+6 MKP	60
+manual	2026	Panama-MP	LE 7+5 MKP	60
+manual	2026	Panama-MP	LE 8+4 MKP	60
+manual	2026	Panama-MP	LE 9+3 MKP	60
