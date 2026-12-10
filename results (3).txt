@@ -1,6 +1,1 @@
-set "PENTAHO_JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-11.0.31.11-hotspot"
-set "JAVA_HOME=%PENTAHO_JAVA_HOME%"
-set "PATH=%PENTAHO_JAVA_HOME%\bin;%PATH%"
-"%PENTAHO_JAVA_HOME%\bin\java" -version
-cd /d C:\data-integration
-Spoon.bat
+tasklist /fi "imagename eq python.exe" /v
