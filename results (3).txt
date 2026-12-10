@@ -1,26 +1,77 @@
-SELECT channel_category,
-       channel_name,
-       product_category,
-       simplified_scenario,
-       COUNT(DISTINCT product_short_code) AS skus,
-       COUNT(*)                           AS filas,
-       ROUND(SUM(volume_hl), 2)           AS hl
-FROM brewdat_uc_maz_prod.gld_maz_finance_fpa.pa_pnl_maco_scenario
-WHERE year = 2026
-  AND COALESCE(planning_scenario, '') <> 'ACT PRELIMINAR'
-GROUP BY 1, 2, 3, 4
-ORDER BY 1, 2, 3, 4;
+channel_category	channel_name	product_category	simplified_scenario	skus	filas	hl
+Core+DTC	All	Alc Adj	ACT	1	9	0
+Core+DTC	All	Alc Adj	LE	1	42	0
+Core+DTC	All	Beer	ACT	4	36	0
+Core+DTC	All	Beer	BU	2	24	0
+Core+DTC	All	Beer	LE	4	210	0
+Core+DTC	All	NABS	ACT	7	63	0
+Core+DTC	All	NABS	LE	7	294	0
+Core+DTC	DTC	Alc Adj	ACT	19	171	0
+Core+DTC	DTC	Alc Adj	LE	19	798	0
+Core+DTC	DTC	Beer	ACT	135	1215	7171.49
+Core+DTC	DTC	Beer	BU	22	264	9771.01
+Core+DTC	DTC	Beer	LE	138	6122	54699.79
+Core+DTC	DTC	Fintech	ACT	2	18	0
+Core+DTC	DTC	Fintech	LE	2	84	0
+Core+DTC	DTC	NABS	ACT	129	1170	39.17
+Core+DTC	DTC	NABS	LE	129	5658	46.74
+Core+DTC	DTC	Other	BU	18	216	50.63
+Core+DTC	Fintech	Fintech	ACT	1	9	0
+Core+DTC	Fintech	Fintech	LE	1	42	0
+Core+DTC	Mayorista	Alc Adj	ACT	19	171	0
+Core+DTC	Mayorista	Alc Adj	LE	19	798	0
+Core+DTC	Mayorista	Beer	ACT	132	1173	232958.34
+Core+DTC	Mayorista	Beer	BU	24	278	376666.66
+Core+DTC	Mayorista	Beer	LE	133	5941	1909724.12
+Core+DTC	Mayorista	Fintech	ACT	2	18	0
+Core+DTC	Mayorista	Fintech	LE	2	84	0
+Core+DTC	Mayorista	NABS	ACT	122	1107	31263.75
+Core+DTC	Mayorista	NABS	BU	2	24	0
+Core+DTC	Mayorista	NABS	LE	122	5797	130136.25
+Core+DTC	Mayorista	Other	BU	29	348	9391.2
+Core+DTC	Minorista	Alc Adj	ACT	19	171	0
+Core+DTC	Minorista	Alc Adj	LE	19	798	0
+Core+DTC	Minorista	Beer	ACT	132	1173	368179.61
+Core+DTC	Minorista	Beer	BU	30	350	467610.19
+Core+DTC	Minorista	Beer	LE	133	6067	2579026.83
+Core+DTC	Minorista	Fintech	ACT	2	18	0
+Core+DTC	Minorista	Fintech	LE	2	84	0
+Core+DTC	Minorista	NABS	ACT	122	1107	117760.06
+Core+DTC	Minorista	NABS	BU	2	24	9464.89
+Core+DTC	Minorista	NABS	LE	122	5996	1001951.6
+Core+DTC	Minorista	Other	BU	38	456	187765.48
+Core+DTC	Off Moderno	Alc Adj	ACT	19	171	0
+Core+DTC	Off Moderno	Alc Adj	LE	19	798	0
+Core+DTC	Off Moderno	Beer	ACT	134	1194	225969.81
+Core+DTC	Off Moderno	Beer	BU	29	338	276121.7
+Core+DTC	Off Moderno	Beer	LE	136	6154	1451376.53
+Core+DTC	Off Moderno	Fintech	ACT	2	18	0
+Core+DTC	Off Moderno	Fintech	LE	2	84	0
+Core+DTC	Off Moderno	NABS	ACT	122	1107	106047.4
+Core+DTC	Off Moderno	NABS	BU	2	24	4200.18
+Core+DTC	Off Moderno	NABS	LE	122	5838	779410.31
+Core+DTC	Off Moderno	Other	BU	30	360	131137.08
+Core+DTC	On Trade	Alc Adj	ACT	19	171	0
+Core+DTC	On Trade	Alc Adj	LE	19	798	0
+Core+DTC	On Trade	Beer	ACT	132	1171	183180.44
+Core+DTC	On Trade	Beer	BU	27	314	239411.45
+Core+DTC	On Trade	Beer	LE	133	6004	1304439.59
+Core+DTC	On Trade	Fintech	ACT	2	18	0
+Core+DTC	On Trade	Fintech	LE	2	84	0
+Core+DTC	On Trade	NABS	ACT	122	1107	29005.45
+Core+DTC	On Trade	NABS	BU	2	24	539.08
+Core+DTC	On Trade	NABS	LE	122	5996	222177.62
+Core+DTC	On Trade	Other	BU	38	456	49360.95
+Marketplace	BEES-PA	BEES	ACT	2	18	3594.41
+Marketplace	BEES-PA	BEES	BU	1	12	4513.3
+Marketplace	BEES-PA	BEES	LE	2	84	15062.6
+Marketplace	BEES-PA	Other	LE	1	21	7782
 
 
-SELECT product_short_code,
-       product_short_name,
-       brand_name,
-       product_category,
-       channel_name,
-       simplified_scenario,
-       ROUND(SUM(volume_hl), 2) AS hl
-FROM brewdat_uc_maz_prod.gld_maz_finance_fpa.pa_pnl_maco_scenario
-WHERE year = 2026
-  AND channel_category = 'Marketplace'
-GROUP BY 1, 2, 3, 4, 5, 6
-ORDER BY 1, 5, 6;
+product_short_code	product_short_name	brand_name	product_category	channel_name	simplified_scenario	hl
+BEES-PA	BEES	BEES	BEES	BEES-PA	ACT	3594.41
+BEES-PA	BEES	BEES	BEES	BEES-PA	BU	4513.3
+BEES-PA	BEES	BEES	BEES	BEES-PA	LE	15062.6
+BEES-PA	BEES	BEES	Other	BEES-PA	LE	7782
+Below MACO	Below MACO	BEES	BEES	BEES-PA	ACT	0
+Below MACO	Below MACO	BEES	BEES	BEES-PA	LE	0
