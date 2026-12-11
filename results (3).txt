@@ -1,4 +1,4 @@
-/*ActivityId: 5271cea6-6f01-4f83-904b-696287e67999 CorrelationId:  */ WITH p0 AS (
+/*ActivityId: 09b810e9-5161-4475-b0ee-03e9cae91735 CorrelationId:  */ WITH p0 AS (
   SELECT
     year,
     month,
