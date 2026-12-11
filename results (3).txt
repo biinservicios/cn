@@ -1,8 +1,1 @@
-SELECT reference_year,
-       scenario_type_global,
-       COUNT(*)                             AS filas,
-       COUNT(DISTINCT scenario_type_detail) AS escenarios,
-       ROUND(SUM(sales_volume_hl), 2)       AS hl
-FROM brewdat_uc_maz_prod.slv_maz_finance_manual.pa_topline_plan_le_budget
-GROUP BY 1, 2
-ORDER BY 1, 2;
+DESCRIBE TABLE brewdat_uc_maz_prod.brz_maz_finance_manual.pa_topline_plan_le_budget;
