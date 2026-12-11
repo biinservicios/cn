@@ -1,9 +1,13 @@
-SELECT scenario_type_detail, scenario_type_global, reference_year, reference_month,
-       country_name, sales_channel_classification, channel_category,
-       product_material_code, product_commercial_name, brand_name,
-       product_macro_category_name, product_category, category_group_name,
-       packaging_type, product_packaging_size, pack_size_code, product_origin,
-       price_segment, sales_volume_hl, gross_sales_income_usd, discount_amount_usd,
-       excise_tax_amount_usd, variable_industrial_cost_usd, variable_logistics_cost_usd,
-       net_producer_revenue_usd, marginal_contribution_usd, core_brand_volume_hl
-FROM brewdat_uc_maz_prod.slv_maz_finance_manual.pa_topline_plan_le_budget;
+SELECT year,
+       country_code,
+       simplified_scenario,
+       planning_scenario,
+       COUNT(DISTINCT month)     AS meses,
+       MIN(month)                AS mes_min,
+       MAX(month)                AS mes_max,
+       COUNT(*)                  AS filas,
+       ROUND(SUM(volume_hl), 2)  AS hl
+FROM brewdat_uc_maz_prod.gld_maz_finance_fpa.pa_pnl_maco_scenario
+WHERE year >= 2025
+GROUP BY 1, 2, 3, 4
+ORDER BY 1, 2, 3, 4;
