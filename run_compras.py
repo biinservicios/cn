@@ -3,6 +3,18 @@
 # run_compras.py - Reporte de Compras Generator (SAP Direct via JCo)
 # InServicios Panama - Auto-triggered from Excel Control Panel
 # =============================================================================
+# VERSION: 5.4 - Proveedores e indicadores desde ITBMS_Control (Dic 2026)
+# - Proveedores e indicadores se leen de las hojas BD_Proveedores y
+#   BD_Indicadores de ITBMS_Control.xlsm (misma carpeta). Si no existen se usa
+#   config/Proveedores.xlsx como antes. Guardar ITBMS_Control antes de correr.
+# - RUC y DV salen de la base cuando el proveedor esta en ella (antes solo el
+#   tipo de persona; RUC y DV venian de SAP).
+# =============================================================================
+# VERSION: 5.3.1 - Memoria de la JVM configurable (Dic 2026)
+# - Fix "OutOfMemoryError: Java heap space" tras el cambio a Java 11 (Temurin):
+#   la JVM arranca con -Xmx tomado de sap_config.ini [ENVIRONMENT]
+#   java_max_heap (por defecto 6g). Unico cambio de esta version.
+# =============================================================================
 # VERSION: 5.3 - Hoja txt en absolutos (Sep 2026)
 # - txt (archivo final DGI) = filas EXACTAS del Informe_Compras final (con I3
 #   de caja y MPOS incluidos) con MONTO/ITBMS en valor absoluto - feedback de
@@ -183,6 +195,17 @@ try:
     os.environ['PATH'] = JAVA_HOME + r'\bin;' + os.environ['PATH']
     os.environ['CLASSPATH'] = SAPJCO_JAR
     os.environ['PATH'] = SAPJCO_DIR + ';' + os.environ['PATH']
+
+    # Memoria maxima de la JVM (Java heap). Con Java 11 (Temurin) el limite por
+    # defecto se queda corto para las descargas grandes en paralelo y SAP JCo
+    # falla con "OutOfMemoryError: Java heap space". Se puede ajustar en
+    # sap_config.ini, seccion [ENVIRONMENT]: java_max_heap = 6g
+    # Debe fijarse ANTES de importar jnius (la JVM arranca en ese import).
+    JAVA_MAX_HEAP = config.get("ENVIRONMENT", "java_max_heap", fallback="6g").strip()
+    import jnius_config
+    if not jnius_config.vm_running:
+        jnius_config.add_options('-Xmx' + JAVA_MAX_HEAP)
+    print(f"JVM max heap: -Xmx{JAVA_MAX_HEAP}")
 
     from jnius import autoclass
     import pandas as pd
@@ -1986,14 +2009,66 @@ try:
     # =============================================================================
     print(f"\nLoading proveedores: {PROVEEDORES_PATH}")
 
-    df_proveedor = pd.read_excel(PROVEEDORES_PATH, sheet_name='Proveedor', header=0)
-    df_proveedor.columns = ['NOMBRE', 'Tipo_Persona', 'RUC', 'DV']
-    df_proveedor['NOMBRE_UPPER'] = df_proveedor['NOMBRE'].astype(str).str.upper().str.strip()
-    df_proveedor['Tipo_Persona'] = df_proveedor['Tipo_Persona'].astype(str).replace('nan', '')
-    df_proveedor['RUC'] = df_proveedor['RUC'].astype(str).replace('nan', '')
-    df_proveedor['DV'] = df_proveedor['DV'].astype(str).replace('nan', '')
+    # v4.0: las bases viven en el libro de control; Proveedores.xlsx queda como respaldo
+    CONTROL_PATH = os.path.join(SCRIPT_DIR, config.get("FILES", "control_workbook", fallback="ITBMS_Control.xlsm"))
 
-    df_indicador = pd.read_excel(PROVEEDORES_PATH, sheet_name='Indicador', header=0)
+    def _leer_bd(hoja):
+        """Lee una hoja BD_* del libro de control. Devuelve None si no esta disponible."""
+        if not os.path.exists(CONTROL_PATH):
+            return None
+        _ruta = CONTROL_PATH
+        try:
+            return pd.read_excel(_ruta, sheet_name=hoja, header=0, dtype=str)
+        except PermissionError:
+            try:
+                import shutil, tempfile
+                _tmp = os.path.join(tempfile.gettempdir(), "ITBMS_Control_lectura.xlsm")
+                shutil.copy2(CONTROL_PATH, _tmp)
+                return pd.read_excel(_tmp, sheet_name=hoja, header=0, dtype=str)
+            except Exception as _e:
+                print(f"  aviso: no se pudo leer {hoja} del libro de control: {_e}")
+                return None
+        except Exception as _e:
+            print(f"  aviso: hoja {hoja} no disponible en el libro de control ({type(_e).__name__})")
+            return None
+
+    _bd_prov = _leer_bd('BD_Proveedores')
+    _bd_ind = _leer_bd('BD_Indicadores')
+    print(f"Libro de control: {CONTROL_PATH} | BD_Proveedores: {'si' if _bd_prov is not None else 'no'} | BD_Indicadores: {'si' if _bd_ind is not None else 'no'}")
+
+    if _bd_prov is not None and _bd_prov.shape[1] >= 4 and len(_bd_prov) > 0:
+        df_proveedor = _bd_prov.iloc[:, :4].copy()
+        print(f"Proveedores desde BD_Proveedores (libro de control): {len(df_proveedor)}")
+    else:
+        df_proveedor = pd.read_excel(PROVEEDORES_PATH, sheet_name='Proveedor', header=0, dtype=str).iloc[:, :4]
+        print(f"Proveedores desde {PROVEEDORES_PATH}: {len(df_proveedor)}")
+    df_proveedor.columns = ['NOMBRE', 'Tipo_Persona', 'RUC', 'DV']
+    df_proveedor = df_proveedor[df_proveedor['NOMBRE'].fillna('').astype(str).str.strip() != ''].copy()
+    df_proveedor['NOMBRE_UPPER'] = df_proveedor['NOMBRE'].astype(str).str.upper().str.strip()
+    df_proveedor['Tipo_Persona'] = df_proveedor['Tipo_Persona'].fillna('').astype(str).str.strip().replace('nan', '')
+    df_proveedor['RUC'] = df_proveedor['RUC'].fillna('').astype(str).str.strip().replace('nan', '')
+    df_proveedor['DV'] = (df_proveedor['DV'].fillna('').astype(str).str.strip().replace('nan', '')
+                          .str.replace(r'\.0$', '', regex=True))
+    df_proveedor['DV'] = df_proveedor['DV'].map(lambda _v: _v.zfill(2) if isinstance(_v, str) and _v.isdigit() else _v)
+    # v4.0: RUC y DV de la base para reemplazar el dato de SAP cuando el proveedor esta en la base.
+    # DV vacio en la base: '00' si el proveedor es extranjero (E), como en el informe oficial; si no, el de SAP.
+    df_proveedor['RUC'] = df_proveedor['RUC'].str.replace(r'\.0$', '', regex=True)
+    _prov_bd = (df_proveedor[df_proveedor['RUC'].ne('')]
+                .drop_duplicates(subset=['NOMBRE_UPPER'])
+                .set_index('NOMBRE_UPPER')[['RUC', 'DV', 'Tipo_Persona']])
+
+    def _ruc_dv_bd(nombre_upper, ruc_sap, dv_sap):
+        _ruc = nombre_upper.map(_prov_bd['RUC'])
+        _dv = nombre_upper.map(_prov_bd['DV']).fillna('')
+        _tp = nombre_upper.map(_prov_bd['Tipo_Persona']).fillna('')
+        _ok = _ruc.notna()
+        _dv_out = np.where(_ok & (_dv != ''), _dv, np.where(_ok & (_tp == 'E'), '00', dv_sap))
+        return (_ruc.where(_ok, ruc_sap), pd.Series(_dv_out, index=nombre_upper.index), int(_ok.sum()))
+
+    if _bd_ind is not None and _bd_ind.shape[1] >= 4 and len(_bd_ind) > 0:
+        df_indicador = _bd_ind.iloc[:, :4].copy()
+    else:
+        df_indicador = pd.read_excel(PROVEEDORES_PATH, sheet_name='Indicador', header=0)
     df_indicador.columns = ['CODIGO', 'NOMBRE_IND', 'Num', 'Num2']
     df_indicador['CODIGO'] = df_indicador['CODIGO'].astype(str).replace('nan', '')
     df_indicador['Num'] = pd.to_numeric(df_indicador['Num'], errors='coerce').fillna(0).astype(int)
@@ -2048,10 +2123,12 @@ try:
     indicador_override.loc[mask_ia] = 'IA'
     print(f"Manual 4xxx INDICADOR override: {mask_i2.sum()} -> I2 (7%), {mask_ia.sum()} -> IA (10%)")
 
+    _ruc_n, _dv_n, _n_bd = _ruc_dv_bd(combinado_normal['NOMBRE_UPPER'], combinado_normal['identificacion_fiscal'], combinado_normal['dv'])
+    print(f"RUC/DV tomados de la base de proveedores: {_n_bd} de {len(combinado_normal)} filas")
     combinado_normal_out = pd.DataFrame({
         'TIPO': combinado_normal['Tipo_Persona'].fillna(''),
-        'RUC': np.where(mask_tesoro_rename, JAIME_SEVILLANO_RUC, combinado_normal['identificacion_fiscal']),
-        'DV': np.where(mask_tesoro_rename, JAIME_SEVILLANO_DV, combinado_normal['dv']),
+        'RUC': np.where(mask_tesoro_rename, JAIME_SEVILLANO_RUC, _ruc_n),
+        'DV': np.where(mask_tesoro_rename, JAIME_SEVILLANO_DV, _dv_n),
         'NOMBRE O RAZON SOCIAL': np.where(mask_tesoro_rename, JAIME_SEVILLANO_NOMBRE, combinado_normal['Nombre']),
         'Factura': combinado_normal['Factura'],
         'FECHA': combinado_normal['Fe_Contab'],
@@ -2074,8 +2151,8 @@ try:
 
         combinado_cf_out = pd.DataFrame({
             'TIPO': combinado_cf['Tipo_Persona'].fillna(''),
-            'RUC': combinado_cf['identificacion_fiscal'],
-            'DV': combinado_cf['dv'],
+            'RUC': _ruc_dv_bd(combinado_cf['NOMBRE_UPPER'], combinado_cf['identificacion_fiscal'], combinado_cf['dv'])[0],
+            'DV': _ruc_dv_bd(combinado_cf['NOMBRE_UPPER'], combinado_cf['identificacion_fiscal'], combinado_cf['dv'])[1],
             'NOMBRE O RAZON SOCIAL': combinado_cf['Nombre'],
             'Factura': combinado_cf['Factura'],
             'FECHA': combinado_cf['Fe_Contab'],
