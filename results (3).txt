@@ -1,8 +1,11 @@
-SELECT [Creado_el], [FePrefEnt.], [Doc._venta], [ClVt], [Solic.], [Material], [Volumen]
+SELECT [Creado_el], [FePrefEnt.], [Doc._venta], [ClVt], [Solic.], [Material], [Volumen], [SG], [CreadoPor], [ClPed]
 FROM [dbo].[Pedidos]
 WHERE [Creado_el] <> 'ClVt'
   AND LTRIM(RTRIM([FePrefEnt.])) IS NOT NULL
   AND (
         TRY_CONVERT(DATE, RIGHT([Creado_el], 2) + '-' + SUBSTRING([Creado_el], 6, 2) + '-' + LEFT([Creado_el], 4), 105) IS NULL
      OR TRY_CONVERT(DATE, RIGHT(LTRIM(RTRIM([FePrefEnt.])), 2) + '-' + SUBSTRING(LTRIM(RTRIM([FePrefEnt.])), 6, 2) + '-' + LEFT(LTRIM(RTRIM([FePrefEnt.])), 4), 105) IS NULL
+     OR TRY_CAST([Solic.] AS BIGINT) IS NULL
+     OR TRY_CAST([Material] AS BIGINT) IS NULL
+     OR TRY_CAST(REPLACE(LTRIM(RTRIM([Volumen])), ',', '') AS DECIMAL(15,4)) IS NULL
       );
