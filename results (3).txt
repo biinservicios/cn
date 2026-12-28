@@ -1,8 +1,8 @@
-SELECT reference_year,
-       scenario_type_global,
-       COUNT(*)                             AS filas,
-       COUNT(DISTINCT scenario_type_detail) AS escenarios,
-       ROUND(SUM(sales_volume_hl), 2)       AS hl
-FROM brewdat_uc_maz_prod.slv_maz_finance_manual.pa_topline_plan_le_budget
-GROUP BY 1, 2
-ORDER BY 1, 2;
+SELECT [Creado_el], [FePrefEnt.], [Doc._venta], [ClVt], [Solic.], [Material], [Volumen]
+FROM [dbo].[Pedidos]
+WHERE [Creado_el] <> 'ClVt'
+  AND LTRIM(RTRIM([FePrefEnt.])) IS NOT NULL
+  AND (
+        TRY_CONVERT(DATE, RIGHT([Creado_el], 2) + '-' + SUBSTRING([Creado_el], 6, 2) + '-' + LEFT([Creado_el], 4), 105) IS NULL
+     OR TRY_CONVERT(DATE, RIGHT(LTRIM(RTRIM([FePrefEnt.])), 2) + '-' + SUBSTRING(LTRIM(RTRIM([FePrefEnt.])), 6, 2) + '-' + LEFT(LTRIM(RTRIM([FePrefEnt.])), 4), 105) IS NULL
+      );
