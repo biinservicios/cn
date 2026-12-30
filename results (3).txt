@@ -1,15 +1,25 @@
-Danel, ya quedó confirmado lo que faltaba: GLPCA sí trae el pedido y la posición (ebeln y ebelp), y el cruce con EKPO funciona directo.
+Hola Danel, ya encontré el campo del texto de pedido para el reporte ZBB y lo dejé probado.
 
-Lo probé con los pedidos 4400187403 y 5003519811 de diciembre y salen las mismas 6 líneas del Excel de Michelle, con el mismo monto, fecha y texto.
+Tabla: brewdat_uc_delta_maz_prod.slv_maz_procurement_sap_pr3.copecac_ekpo
+Campo: txz01
+Llave: ebeln (número de pedido) + ebelp (posición)
 
-El cruce queda así:
+GLPCA, que es de donde lee hoy el reporte, ya trae ebeln y ebelp en cada línea, así que el cruce es directo:
 
 LEFT JOIN brewdat_uc_delta_maz_prod.slv_maz_procurement_sap_pr3.copecac_ekpo e
   ON e.ebeln = g.ebeln AND e.ebelp = g.ebelp
 
 donde g es copecac_glpca, y el texto es e.txz01.
 
-Notas:
-- ebelp es numérico en las dos tablas, así que no hay que convertir nada.
-- Tiene que ser LEFT JOIN: la mayoría de las líneas no tiene pedido y deben quedarse con el texto vacío.
-- Para sumarlo a la tabla del mes corriente hay que agregar ebeln y ebelp al SELECT de GLPCA, que hoy solo trae cuenta, fecha, importe y centro de coste.
+Lo validé con los pedidos 4400187403 y 5003519811 de diciembre: salen las mismas 6 líneas del Excel de Michelle, con el mismo centro de coste, cuenta, fecha, monto y texto.
+
+A tener en cuenta:
+1. El texto es por posición, no por pedido. Un mismo pedido puede tener varias posiciones con textos distintos, así que el cruce tiene que ser por ebeln y ebelp. Si se cruza solo por pedido, las líneas se repiten y los montos se multiplican.
+2. ebelp es numérico en las dos tablas, no hay que convertir nada.
+3. Tiene que ser LEFT JOIN: muchas líneas no tienen pedido y deben quedarse con el texto vacío.
+4. En la tabla del mes corriente hay que agregar ebeln y ebelp al SELECT de GLPCA, que hoy solo trae cuenta, fecha, importe y centro de coste.
+5. El pedido viene lleno en casi todas las líneas de BA00, NP00 y PL00, pero en muy pocas de DC00 (1,232 de 884,679 en diciembre). En DC00 la mayoría quedará sin texto.
+
+Las tablas rbkp y bsis no son: tienen el texto de cabecera y el texto de la partida contable, no el del pedido.
+
+Cualquier cosa me avisas.
