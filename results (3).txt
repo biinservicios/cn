@@ -1,23 +1,15 @@
-SELECT UPPER(rbukrs)                                                    AS sociedad,
-       COUNT(*)                                                         AS lineas,
-       SUM(CASE WHEN TRIM(COALESCE(ebeln, '')) <> '' THEN 1 ELSE 0 END) AS con_pedido
-FROM brewdat_uc_delta_maz_prod.slv_maz_finance_sap_pr3.copecac_glpca
-WHERE __partition_column = 202612
-  AND UPPER(rbukrs) IN ('NP00', 'DC00', 'PL00', 'BA00')
-  AND budat BETWEEN DATE'2026-12-01' AND DATE'2026-12-31'
-GROUP BY 1
-ORDER BY 1;
+Danel, ya quedó confirmado lo que faltaba: GLPCA sí trae el pedido y la posición (ebeln y ebelp), y el cruce con EKPO funciona directo.
 
+Lo probé con los pedidos 4400187403 y 5003519811 de diciembre y salen las mismas 6 líneas del Excel de Michelle, con el mismo monto, fecha y texto.
 
-SELECT g.rbukrs, g.racct, g.kostl, g.budat, g.hsl, g.ebeln, g.ebelp, e.txz01
-FROM brewdat_uc_delta_maz_prod.slv_maz_finance_sap_pr3.copecac_glpca g
+El cruce queda así:
+
 LEFT JOIN brewdat_uc_delta_maz_prod.slv_maz_procurement_sap_pr3.copecac_ekpo e
-       ON e.ebeln = g.ebeln
-      AND e.ebelp = g.ebelp
-WHERE g.__partition_column = 202612
-  AND UPPER(g.rbukrs) IN ('NP00', 'DC00', 'PL00', 'BA00')
-  AND g.budat BETWEEN DATE'2026-12-01' AND DATE'2026-12-31'
-  AND g.ebeln IN ('4400187403', '5003519811');
+  ON e.ebeln = g.ebeln AND e.ebelp = g.ebelp
 
+donde g es copecac_glpca, y el texto es e.txz01.
 
-  
+Notas:
+- ebelp es numérico en las dos tablas, así que no hay que convertir nada.
+- Tiene que ser LEFT JOIN: la mayoría de las líneas no tiene pedido y deben quedarse con el texto vacío.
+- Para sumarlo a la tabla del mes corriente hay que agregar ebeln y ebelp al SELECT de GLPCA, que hoy solo trae cuenta, fecha, importe y centro de coste.
