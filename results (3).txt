@@ -1,11 +1,59 @@
-SELECT [Creado_el], [FePrefEnt.], [Doc._venta], [ClVt], [Solic.], [Material], [Volumen], [SG], [CreadoPor], [ClPed]
-FROM [dbo].[Pedidos]
-WHERE [Creado_el] <> 'ClVt'
-  AND LTRIM(RTRIM([FePrefEnt.])) IS NOT NULL
-  AND (
-        TRY_CONVERT(DATE, RIGHT([Creado_el], 2) + '-' + SUBSTRING([Creado_el], 6, 2) + '-' + LEFT([Creado_el], 4), 105) IS NULL
-     OR TRY_CONVERT(DATE, RIGHT(LTRIM(RTRIM([FePrefEnt.])), 2) + '-' + SUBSTRING(LTRIM(RTRIM([FePrefEnt.])), 6, 2) + '-' + LEFT(LTRIM(RTRIM([FePrefEnt.])), 4), 105) IS NULL
-     OR TRY_CAST([Solic.] AS BIGINT) IS NULL
-     OR TRY_CAST([Material] AS BIGINT) IS NULL
-     OR TRY_CAST(REPLACE(LTRIM(RTRIM([Volumen])), ',', '') AS DECIMAL(15,4)) IS NULL
-      );
+-- Materiales con ventas en SAP que faltan en pa_excise_rules (solo lectura)
+-- Cambiar las fechas del periodo en los 3 lugares marcados con PERIODO
+WITH v_cuentas AS (
+  SELECT gl_account_code AS cuenta
+  FROM brewdat_uc_delta_maz_prod.slv_maz_masterdata_manual.pa_general_ledger_accounts
+  GROUP BY 1
+),
+v_glpca AS (
+  SELECT budat, refdocnr, posnr
+  FROM brewdat_uc_delta_maz_prod.slv_maz_finance_sap_pr3.copecac_glpca
+  WHERE __partition_column BETWEEN '202611' AND '202612'            -- PERIODO (anio y mes)
+    AND rbukrs = 'DC00'
+    AND budat BETWEEN '2026-11-01' AND '2026-12-31'                 -- PERIODO (fechas)
+    AND (racct IN (SELECT cuenta FROM v_cuentas)
+         OR racct IN ('S411505AT0', 'S411505ATI', 'S411505CT0', 'S411505FT0',
+                      'S431105BT0', 'S431105CT0', 'S431105ET0', 'S431105FT0', 'S5313011TP'))
+),
+v_vbrp AS (
+  SELECT vbeln, posnr, matnr, volum
+  FROM brewdat_uc_delta_maz_prod.slv_maz_sales_sap_pr3.copecac_vbrp
+  WHERE __partition_column BETWEEN '20260917' AND '20270214'        -- PERIODO (45 dias antes y despues)
+    AND erdat BETWEEN '2026-09-17' AND '2027-02-14'
+),
+v_ventas AS (
+  SELECT regexp_replace(trim(CAST(p.matnr AS STRING)), '^0+', '') AS material,
+         CAST(date_trunc('MONTH', g.budat) AS DATE)               AS mes,
+         COUNT(*)                                                 AS lineas,
+         ROUND(SUM(ABS(COALESCE(p.volum, 0))) / 100000, 2)        AS hl_bruto,
+         MIN(CAST(g.budat AS DATE))                               AS primera_venta,
+         MAX(CAST(g.budat AS DATE))                               AS ultima_venta
+  FROM v_glpca g
+  JOIN v_vbrp p ON p.vbeln = g.refdocnr AND p.posnr = g.posnr
+  GROUP BY 1, 2
+),
+v_excise AS (
+  SELECT regexp_replace(trim(CAST(sku AS STRING)), '^0+', '') AS material,
+         CAST(date_since AS DATE)                             AS mes
+  FROM brewdat_uc_delta_maz_prod.slv_maz_masterdata_manual.pa_excise_rules
+  GROUP BY 1, 2
+),
+v_en_tabla AS (
+  SELECT material, MAX(mes) AS ultimo_mes_en_tabla
+  FROM v_excise
+  GROUP BY 1
+)
+SELECT v.material,
+       v.mes                                   AS mes_de_venta,
+       CASE WHEN t.material IS NULL THEN 'No esta en la tabla'
+            ELSE 'Esta en la tabla pero falta este mes' END AS estado,
+       t.ultimo_mes_en_tabla,
+       v.lineas,
+       v.hl_bruto,
+       v.primera_venta,
+       v.ultima_venta
+FROM v_ventas v
+LEFT JOIN v_excise   e ON e.material = v.material AND e.mes = v.mes
+LEFT JOIN v_en_tabla t ON t.material = v.material
+WHERE e.material IS NULL
+ORDER BY estado DESC, v.hl_bruto DESC;
