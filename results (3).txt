@@ -1,25 +1,23 @@
-SELECT column_name, data_type
-FROM brewdat_uc_delta_maz_prod.information_schema.columns
-WHERE table_schema = 'slv_maz_finance_sap_pr3'
-  AND table_name = 'copecac_glpca'
-  AND lower(column_name) IN ('ebeln', 'ebelp', 'refdocnr', 'docnr', 'kostl', 'sgtxt')
-ORDER BY column_name;
-
-
-SELECT COUNT(*)                                                         AS lineas,
+SELECT UPPER(rbukrs)                                                    AS sociedad,
+       COUNT(*)                                                         AS lineas,
        SUM(CASE WHEN TRIM(COALESCE(ebeln, '')) <> '' THEN 1 ELSE 0 END) AS con_pedido
 FROM brewdat_uc_delta_maz_prod.slv_maz_finance_sap_pr3.copecac_glpca
 WHERE __partition_column = 202612
-  AND UPPER(rbukrs) = 'DC00'
-  AND budat BETWEEN DATE'2026-12-01' AND DATE'2026-12-31';
+  AND UPPER(rbukrs) IN ('NP00', 'DC00', 'PL00', 'BA00')
+  AND budat BETWEEN DATE'2026-12-01' AND DATE'2026-12-31'
+GROUP BY 1
+ORDER BY 1;
 
 
-  SELECT g.racct, g.kostl, g.budat, g.hsl, g.ebeln, g.ebelp, e.txz01
+SELECT g.rbukrs, g.racct, g.kostl, g.budat, g.hsl, g.ebeln, g.ebelp, e.txz01
 FROM brewdat_uc_delta_maz_prod.slv_maz_finance_sap_pr3.copecac_glpca g
 LEFT JOIN brewdat_uc_delta_maz_prod.slv_maz_procurement_sap_pr3.copecac_ekpo e
        ON e.ebeln = g.ebeln
-      AND CAST(e.ebelp AS INT) = CAST(g.ebelp AS INT)
+      AND e.ebelp = g.ebelp
 WHERE g.__partition_column = 202612
-  AND UPPER(g.rbukrs) = 'DC00'
+  AND UPPER(g.rbukrs) IN ('NP00', 'DC00', 'PL00', 'BA00')
   AND g.budat BETWEEN DATE'2026-12-01' AND DATE'2026-12-31'
   AND g.ebeln IN ('4400187403', '5003519811');
+
+
+  
