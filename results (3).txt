@@ -1,19 +1,5 @@
-SELECT table_catalog, table_schema, table_name
-FROM brewdat_uc_delta_maz_prod.information_schema.tables
-WHERE lower(table_name) LIKE '%ekpo%';
-
-
 
 SELECT ebeln, ebelp, txz01, matnr
-FROM brewdat_uc_delta_maz_prod.<schema>.copecac_ekpo
+FROM brewdat_uc_delta_maz_prod.slv_maz_procurement_sap_pr3.copecac_ekpo
 WHERE ebeln IN ('4400187403', '5003519811')
 ORDER BY ebeln, ebelp;
-
-
-
-SELECT COUNT(*)                                                AS lineas,
-       SUM(CASE WHEN TRIM(COALESCE(ebeln, '')) <> '' THEN 1 ELSE 0 END) AS con_pedido
-FROM brewdat_uc_delta_maz_prod.slv_maz_finance_sap_pr3.copecac_glpca
-WHERE __partition_column = 202612
-  AND UPPER(rbukrs) = 'DC00'
-  AND budat BETWEEN DATE'2026-12-01' AND DATE'2026-12-31';
