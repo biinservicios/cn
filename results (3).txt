@@ -1,67 +1,19 @@
-cuenta	estado	clase_cta	lineas	lineas_con_volumen	monto	clases_de_factura	primera_fecha	ultima_fecha
-S8213101V0	1. NO esta en la tabla de cuentas	null	21	1	-337867.15	ZNS0, ZNSE	2026-11-26	2026-12-01
-S8211010T0	1. NO esta en la tabla de cuentas	null	23	0	-297892.50	ZNSE, ZNSV	2026-11-27	2026-12-28
-S5313010TP	1. NO esta en la tabla de cuentas	null	1265	1265	-247449.68	ZNCI, ZNO1, ZNOB, ZNS6, ZNS9	2026-11-06	2026-12-30
-S8219100T0	1. NO esta en la tabla de cuentas	null	2	0	47237.66	ZNSV	2026-12-10	2026-12-11
-S6241200TP	1. NO esta en la tabla de cuentas	null	749	0	20683.69	ZNO1, ZNOB, ZNS6	2026-11-06	2026-12-30
-S7537400TP	1. NO esta en la tabla de cuentas	null	143	0	4122.71	ZNCI, ZNS9	2026-11-06	2026-12-29
-S531301AT0	1. NO esta en la tabla de cuentas	null	3	3	-38.10	ZND7, ZNP4	2026-11-30	2026-12-28
-S5741050T0	1. NO esta en la tabla de cuentas	null	3	0	38.10	ZND7, ZNP4	2026-11-30	2026-12-28
-S411501AT0	2. En la tabla de cuentas	GSI	329512	172683	-44383323.00	ZNNE, ZNP1, ZNP4, ZNPV, ZNS9, ZNSD	2026-11-02	2026-12-30
-S411501ATI	2. En la tabla de cuentas	GSI	93738	46876	-7611442.57	ZNNE, ZNP1, ZNP4, ZNS9, ZNSD	2026-11-02	2026-12-30
-S411501CT0	2. En la tabla de cuentas	GSI	231457	123886	-5536797.63	ZNNE, ZNP1, ZNP4, ZNS4, ZNS9, ZNSD	2026-11-02	2026-12-30
-S411501FT0	2. En la tabla de cuentas	GSI	142796	77706	-4299254.76	ZNNE, ZNP1, ZNP4, ZNS9, ZNSD	2026-11-02	2026-12-30
-S432101AT0	2. En la tabla de cuentas	Desc_Trade	177561	0	3278840.20	ZNNE, ZNP1, ZNPV, ZNSD	2026-11-02	2026-12-30
-S437101AT0	2. En la tabla de cuentas	Desc_NCr	2177	2177	1728085.53	ZNNC, ZNS0	2026-11-09	2026-12-29
-S411101QT0	2. En la tabla de cuentas	GSI	5873	5873	-710906.10	ZNNE, ZNP1, ZNP4, ZNS9, ZNSD	2026-11-02	2026-12-30
-S432101CT0	2. En la tabla de cuentas	Desc_Trade	42805	0	599350.22	ZNNE, ZNP1, ZNSD	2026-11-02	2026-12-30
-S431101AT0	2. En la tabla de cuentas	Desc_Precio	2900	0	558758.68	ZND2, ZNDB, ZNNE, ZNP1, ZNSD	2026-11-09	2026-12-30
-S411102ZT0	2. En la tabla de cuentas	GSI	12189	7725	-476512.17	ZNNE, ZNP1, ZNP4, ZNS9, ZNSD	2026-11-02	2026-12-30
-S437101FT0	2. En la tabla de cuentas	Desc_NCr	537	537	448088.60	ZNNC, ZNS0	2026-11-02	2026-12-23
-S432101FT0	2. En la tabla de cuentas	Desc_Trade	34805	0	272642.69	ZNNE, ZNP1, ZNSD	2026-11-02	2026-12-30
-S437101CT0	2. En la tabla de cuentas	Desc_NCr	541	541	261237.05	ZNNC, ZNS0	2026-11-02	2026-12-29
-S411911AT0	2. En la tabla de cuentas	GSI	7712	3920	209413.17	ZND2, ZND4, ZNDB, ZNS4	2026-11-02	2026-12-30
-S411102ET0	2. En la tabla de cuentas	GSI	12033	12033	-205191.44	ZNNE, ZNP1, ZNP4, ZNS9, ZNSD	2026-11-02	2026-12-30
-S6241000T0	2. En la tabla de cuentas	Reg_BTL	786	0	124568.27	ZNO1, ZNOB, ZNS6	2026-11-06	2026-12-30
-S411102JT0	2. En la tabla de cuentas	GSI	3229	3216	-107695.09	ZFEP, ZNP1, ZNSD, ZNSE	2026-11-02	2026-12-30
-S432101QT0	2. En la tabla de cuentas	Desc_Trade	4158	0	73939.90	ZNNE, ZNP1, ZNSD	2026-11-02	2026-12-29
-S624100ZT0	2. En la tabla de cuentas	Reg_BTL	130	0	61725.56	ZNO1, ZNOB, ZNS6	2026-11-07	2026-12-30
-S411911CT0	2. En la tabla de cuentas	GSI	6921	3465	61582.27	ZND2, ZND4, ZNDB, ZNS4	2026-11-02	2026-12-29
-S432101AT1	2. En la tabla de cuentas	Desc_Rewards	3994	1997	-53528.77	ZNO5, ZNS6	2026-11-02	2026-12-30
-S7514250T0	2. En la tabla de cuentas	Reg_Fijos	418	44	42359.11	ZNCI, ZNS9	2026-11-04	2026-12-29
-S411102HT0	2. En la tabla de cuentas	GSI	2378	2378	-41752.98	ZNNE, ZNP1, ZNP4, ZNS4, ZNS9, ZNSD	2026-11-02	2026-12-30
-S432101ZT0	2. En la tabla de cuentas	Desc_Trade	4477	0	35336.90	ZNNE, ZNP1, ZNSD	2026-11-02	2026-12-30
-S431101QT0	2. En la tabla de cuentas	Desc_Precio	195	195	32367.69	ZNNC, ZNS0	2026-11-02	2026-12-25
-S431101ZT0	2. En la tabla de cuentas	Desc_NCr	162	162	27990.74	ZNNC, ZNS0	2026-11-09	2026-12-29
-S411911FT0	2. En la tabla de cuentas	GSI	1427	715	24990.33	ZND2, ZND4, ZNDB, ZNS4	2026-11-02	2026-12-29
-S432101FT1	2. En la tabla de cuentas	Desc_Rewards	2590	1295	-18632.20	ZNO5, ZNS6	2026-11-02	2026-12-30
-S624101ET0	2. En la tabla de cuentas	Reg_BTL	13	0	15679.80	ZNOB	2026-11-13	2026-12-28
-S411901ZT0	2. En la tabla de cuentas	GSI	898	488	15023.00	ZND2, ZND4, ZNDB, ZNS4	2026-11-02	2026-12-29
-S432102ET0	2. En la tabla de cuentas	Desc_Trade	4454	0	14048.70	ZNNE, ZNP1, ZNSD	2026-11-02	2026-12-30
-S431119ET0	2. En la tabla de cuentas	Desc_Rewards	1460	1460	-13216.19	ZNO5, ZNS6	2026-11-02	2026-12-30
-S432101CT1	2. En la tabla de cuentas	Desc_Rewards	1623	889	-7928.22	ZNO5, ZNS6	2026-11-02	2026-12-30
-S431104ET0	2. En la tabla de cuentas	Desc_Precio	27	27	5862.10	ZNNC	2026-11-19	2026-12-23
-S411514AT0	2. En la tabla de cuentas	GSI	1419	0	-4793.52	ZND4, ZNDB, ZNNE, ZNP1, ZNS4, ZNSD	2026-11-02	2026-12-30
-S431119HT0	2. En la tabla de cuentas	Desc_Rewards	680	680	-4369.01	ZNO5, ZNS6	2026-11-02	2026-12-30
-S624100ST0	2. En la tabla de cuentas	Reg_BTL	6	0	3116.94	ZNOB	2026-12-09	2026-12-29
-S431109ZT0	2. En la tabla de cuentas	Desc_Rewards	198	192	-1615.85	ZNO5, ZNS6	2026-11-02	2026-12-30
-S431109QT0	2. En la tabla de cuentas	Desc_Rewards	91	91	-1560.42	ZNO5, ZNS6	2026-11-02	2026-12-30
-S431109ST0	2. En la tabla de cuentas	Desc_Rewards	64	64	-1227.27	ZNO5, ZNS6	2026-11-02	2026-12-29
-S431101FT0	2. En la tabla de cuentas	Desc_Precio	31	0	1112.43	ZNP1	2026-11-09	2026-12-27
-S431101CT0	2. En la tabla de cuentas	Desc_Precio	56	0	1047.66	ZNP1, ZNSD	2026-11-04	2026-12-30
-S411101ST0	2. En la tabla de cuentas	GSI	36	36	-943.57	ZNNE, ZNP1, ZNP4, ZNSD	2026-11-02	2026-12-24
-S432102HT0	2. En la tabla de cuentas	Desc_Trade	253	0	790.53	ZNNE, ZNP1, ZNSD	2026-11-02	2026-12-26
-S431102HT0	2. En la tabla de cuentas	Desc_Precio	6	5	757.45	ZNNC, ZNP1	2026-11-24	2026-12-22
-S4311100T0	2. En la tabla de cuentas	Desc_Rewards	149	0	-511.25	ZNRB	2026-11-02	2026-12-29
-S411904ET0	2. En la tabla de cuentas	GSI	9	9	288.53	ZND2, ZNDB	2026-11-09	2026-12-22
-S411901QT0	2. En la tabla de cuentas	GSI	3	3	37.12	ZND2, ZNDB	2026-11-06	2026-12-09
-S411902HT0	2. En la tabla de cuentas	GSI	1	1	6.60	ZNDB	2026-12-28	2026-12-28
-S411505AT0	3. Fija en la consulta del reporte (regalias / ITBMS)	null	1219	1219	-121402.87	ZNO3, ZNS6	2026-11-07	2026-12-30
-S431105BT0	3. Fija en la consulta del reporte (regalias / ITBMS)	null	1219	0	121402.87	ZNO3, ZNS6	2026-11-07	2026-12-30
-S5313011TP	3. Fija en la consulta del reporte (regalias / ITBMS)	null	1265	0	22077.19	ZNO3, ZNS6	2026-11-07	2026-12-30
-S411505FT0	3. Fija en la consulta del reporte (regalias / ITBMS)	null	801	801	-11808.02	ZNO3, ZNS6	2026-11-16	2026-12-24
-S431105FT0	3. Fija en la consulta del reporte (regalias / ITBMS)	null	801	0	11808.02	ZNO3, ZNS6	2026-11-16	2026-12-24
-S411505ATI	3. Fija en la consulta del reporte (regalias / ITBMS)	null	46	46	-3671.95	ZNO3, ZNS6	2026-11-13	2026-12-30
-S431105CT0	3. Fija en la consulta del reporte (regalias / ITBMS)	null	46	0	3671.95	ZNO3, ZNS6	2026-11-13	2026-12-30
-S411505CT0	3. Fija en la consulta del reporte (regalias / ITBMS)	null	61	61	-1091.42	ZNO3	2026-11-13	2026-12-24
-S431105ET0	3. Fija en la consulta del reporte (regalias / ITBMS)	null	61	0	1091.42	ZNO3	2026-11-13	2026-12-24
+SELECT table_catalog, table_schema, table_name
+FROM brewdat_uc_delta_maz_prod.information_schema.tables
+WHERE lower(table_name) LIKE '%ekpo%';
+
+
+
+SELECT ebeln, ebelp, txz01, matnr
+FROM brewdat_uc_delta_maz_prod.<schema>.copecac_ekpo
+WHERE ebeln IN ('4400187403', '5003519811')
+ORDER BY ebeln, ebelp;
+
+
+
+SELECT COUNT(*)                                                AS lineas,
+       SUM(CASE WHEN TRIM(COALESCE(ebeln, '')) <> '' THEN 1 ELSE 0 END) AS con_pedido
+FROM brewdat_uc_delta_maz_prod.slv_maz_finance_sap_pr3.copecac_glpca
+WHERE __partition_column = 202612
+  AND UPPER(rbukrs) = 'DC00'
+  AND budat BETWEEN DATE'2026-12-01' AND DATE'2026-12-31';
