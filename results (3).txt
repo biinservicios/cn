@@ -1,3 +1,48 @@
-mes_de_venta	materiales_con_venta	lineas_de_venta	materiales_cubiertos	materiales_faltantes
-2026-11-01	162	508433	162	0
-2026-12-01	154	636064	154	0
+-- Cuentas con movimientos ligados a facturas en SAP vs la tabla de cuentas (solo lectura)
+-- Cambiar las fechas del periodo en los 3 lugares marcados con PERIODO
+WITH v_cuentas AS (
+  SELECT gl_account_code AS cuenta, MAX(cognos_account_name) AS clase_cta
+  FROM brewdat_uc_delta_maz_prod.slv_maz_masterdata_manual.pa_general_ledger_accounts
+  GROUP BY 1
+),
+v_glpca AS (
+  SELECT racct, budat, hsl, runit, refdocnr, posnr, fkart
+  FROM brewdat_uc_delta_maz_prod.slv_maz_finance_sap_pr3.copecac_glpca
+  WHERE __partition_column BETWEEN '202611' AND '202612'            -- PERIODO (anio y mes)
+    AND rbukrs = 'DC00'
+    AND budat BETWEEN '2026-11-01' AND '2026-12-31'                 -- PERIODO (fechas)
+),
+v_vbrp AS (
+  SELECT vbeln, posnr
+  FROM brewdat_uc_delta_maz_prod.slv_maz_sales_sap_pr3.copecac_vbrp
+  WHERE __partition_column BETWEEN '20260917' AND '20270214'        -- PERIODO (45 dias antes y despues)
+    AND erdat BETWEEN '2026-09-17' AND '2027-02-14'
+),
+v_mov AS (
+  SELECT g.racct                                                      AS cuenta,
+         COUNT(*)                                                     AS lineas,
+         SUM(CASE WHEN COALESCE(g.runit, '') <> '' THEN 1 ELSE 0 END) AS lineas_con_volumen,
+         ROUND(SUM(COALESCE(g.hsl, 0)), 2)                            AS monto,
+         concat_ws(', ', sort_array(collect_set(g.fkart)))            AS clases_de_factura,
+         MIN(CAST(g.budat AS DATE))                                   AS primera_fecha,
+         MAX(CAST(g.budat AS DATE))                                   AS ultima_fecha
+  FROM v_glpca g
+  JOIN v_vbrp p ON p.vbeln = g.refdocnr AND p.posnr = g.posnr
+  GROUP BY 1
+)
+SELECT m.cuenta,
+       CASE WHEN c.cuenta IS NOT NULL THEN '2. En la tabla de cuentas'
+            WHEN m.cuenta IN ('S411505AT0', 'S411505ATI', 'S411505CT0', 'S411505FT0',
+                              'S431105BT0', 'S431105CT0', 'S431105ET0', 'S431105FT0', 'S5313011TP')
+                 THEN '3. Fija en la consulta del reporte (regalias / ITBMS)'
+            ELSE '1. NO esta en la tabla de cuentas' END AS estado,
+       c.clase_cta,
+       m.lineas,
+       m.lineas_con_volumen,
+       m.monto,
+       m.clases_de_factura,
+       m.primera_fecha,
+       m.ultima_fecha
+FROM v_mov m
+LEFT JOIN v_cuentas c ON c.cuenta = m.cuenta
+ORDER BY estado, ABS(m.monto) DESC;
