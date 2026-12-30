@@ -1,5 +1,5 @@
--- Materiales con ventas en SAP que faltan en pa_excise_rules (solo lectura)
--- Cambiar las fechas del periodo en los 3 lugares marcados con PERIODO
+
+-- Control: cuantos materiales con ventas encontro la consulta y cuantos estan cubiertos
 WITH v_cuentas AS (
   SELECT gl_account_code AS cuenta
   FROM brewdat_uc_delta_maz_prod.slv_maz_masterdata_manual.pa_general_ledger_accounts
@@ -8,26 +8,23 @@ WITH v_cuentas AS (
 v_glpca AS (
   SELECT budat, refdocnr, posnr
   FROM brewdat_uc_delta_maz_prod.slv_maz_finance_sap_pr3.copecac_glpca
-  WHERE __partition_column BETWEEN '202611' AND '202612'            -- PERIODO (anio y mes)
+  WHERE __partition_column BETWEEN '202611' AND '202612'
     AND rbukrs = 'DC00'
-    AND budat BETWEEN '2026-11-01' AND '2026-12-31'                 -- PERIODO (fechas)
+    AND budat BETWEEN '2026-11-01' AND '2026-12-31'
     AND (racct IN (SELECT cuenta FROM v_cuentas)
          OR racct IN ('S411505AT0', 'S411505ATI', 'S411505CT0', 'S411505FT0',
                       'S431105BT0', 'S431105CT0', 'S431105ET0', 'S431105FT0', 'S5313011TP'))
 ),
 v_vbrp AS (
-  SELECT vbeln, posnr, matnr, volum
+  SELECT vbeln, posnr, matnr
   FROM brewdat_uc_delta_maz_prod.slv_maz_sales_sap_pr3.copecac_vbrp
-  WHERE __partition_column BETWEEN '20260917' AND '20270214'        -- PERIODO (45 dias antes y despues)
+  WHERE __partition_column BETWEEN '20260917' AND '20270214'
     AND erdat BETWEEN '2026-09-17' AND '2027-02-14'
 ),
 v_ventas AS (
   SELECT regexp_replace(trim(CAST(p.matnr AS STRING)), '^0+', '') AS material,
          CAST(date_trunc('MONTH', g.budat) AS DATE)               AS mes,
-         COUNT(*)                                                 AS lineas,
-         ROUND(SUM(ABS(COALESCE(p.volum, 0))) / 100000, 2)        AS hl_bruto,
-         MIN(CAST(g.budat AS DATE))                               AS primera_venta,
-         MAX(CAST(g.budat AS DATE))                               AS ultima_venta
+         COUNT(*)                                                 AS lineas
   FROM v_glpca g
   JOIN v_vbrp p ON p.vbeln = g.refdocnr AND p.posnr = g.posnr
   GROUP BY 1, 2
@@ -37,23 +34,13 @@ v_excise AS (
          CAST(date_since AS DATE)                             AS mes
   FROM brewdat_uc_delta_maz_prod.slv_maz_masterdata_manual.pa_excise_rules
   GROUP BY 1, 2
-),
-v_en_tabla AS (
-  SELECT material, MAX(mes) AS ultimo_mes_en_tabla
-  FROM v_excise
-  GROUP BY 1
 )
-SELECT v.material,
-       v.mes                                   AS mes_de_venta,
-       CASE WHEN t.material IS NULL THEN 'No esta en la tabla'
-            ELSE 'Esta en la tabla pero falta este mes' END AS estado,
-       t.ultimo_mes_en_tabla,
-       v.lineas,
-       v.hl_bruto,
-       v.primera_venta,
-       v.ultima_venta
+SELECT v.mes                                                    AS mes_de_venta,
+       COUNT(*)                                                 AS materiales_con_venta,
+       SUM(v.lineas)                                            AS lineas_de_venta,
+       SUM(CASE WHEN e.material IS NOT NULL THEN 1 ELSE 0 END)  AS materiales_cubiertos,
+       SUM(CASE WHEN e.material IS NULL THEN 1 ELSE 0 END)      AS materiales_faltantes
 FROM v_ventas v
-LEFT JOIN v_excise   e ON e.material = v.material AND e.mes = v.mes
-LEFT JOIN v_en_tabla t ON t.material = v.material
-WHERE e.material IS NULL
-ORDER BY estado DESC, v.hl_bruto DESC;
+LEFT JOIN v_excise e ON e.material = v.material AND e.mes = v.mes
+GROUP BY 1
+ORDER BY 1;
