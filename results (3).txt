@@ -1,8 +1,2 @@
-Now get me the current DSR. First find its folders:
-
-git ls-tree -r -d --name-only origin/main | Select-String -Pattern "comercial_dsr"
-
-Then export the zip and the history, replacing RUTA with the path from that result, without the .Report / .SemanticModel ending:
-
-git archive --format=zip -o "$env:USERPROFILE\Downloads\MAZ_dsr_latest.zip" origin/main "RUTA.Report" "RUTA.SemanticModel"
-git log origin/main --date=short --pretty=format:"%h %ad %an %s" -20 -- "RUTA.Report" "RUTA.SemanticModel" | Out-File "$env:USERPROFILE\Downloads\MAZ_dsr_historial.txt" -Encoding utf8
+cd "D:\Finanzas_Reportes - Copy"
+python run_movimientos_cuentas.py --meses 11
