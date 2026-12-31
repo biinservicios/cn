@@ -1,18 +1,18 @@
-git config --global --add safe.directory "C:/MAZ_Command Center PA"
+Run these three lines:
 
-Then the same steps as before, in PowerShell form:
-
-git fetch origin
 git worktree prune
+git branch -D pbi/dsr-filtro-mes-anterior
 git worktree add "C:\MAZ_wt_dsr_mes_anterior" -b pbi/dsr-filtro-mes-anterior origin/main
 
-Find the DSR folders:
+The last one should end with "HEAD is now at 4676f5dc ...", which confirms the worktree is on the latest version.
+
+Then find the DSR folders:
 
 git ls-tree -r -d --name-only origin/main | Select-String -Pattern "comercial_dsr"
 
-Export the zip and the history, replacing RUTA with the path from the previous command (without the .Report / .SemanticModel ending):
+And export the zip and the history, replacing RUTA with the path from that result (without the .Report / .SemanticModel ending):
 
 git archive --format=zip -o "$env:USERPROFILE\Downloads\MAZ_dsr_latest.zip" origin/main "RUTA.Report" "RUTA.SemanticModel"
 git log origin/main --date=short --pretty=format:"%h %ad %an %s" -20 -- "RUTA.Report" "RUTA.SemanticModel" | Out-File "$env:USERPROFILE\Downloads\MAZ_dsr_historial.txt" -Encoding utf8
 
-If git fetch origin now fails with "Permission denied" or asks for credentials it doesn't accept, that confirms this account can't use the repo, and you'll need to switch to PA814637. Send me the screenshot if that happens.
+Attach MAZ_dsr_latest.zip and MAZ_dsr_historial.txt from Downloads. The history will show whether any of the new commits on main touched the DSR.
