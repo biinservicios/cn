@@ -1,71 +1,33 @@
-es que necesito los movimiento de enero a noviembre de unas cuenta pero el sap se me cae por mucha informacion
- 
- 
-S411501AT0
-S411501ATI
-S411501CT0
-S411501FT0
-S411102HT0
-S411102ET0
-S411101QT0
-S411101ST0
-S8219100T0
-S432101ST0
-S411102JT0
-S411103JT0
-S411102ZT0
-S411514AT0
-S411514AT0
-S411514AT0
-S431109ZT0
-S411911AT0
-S411901QT0
-S411902HT0
-S411903GT0
-S411904ET0
-S411911CT0
-S411911ET0
-S411911FT0
-S411901ST0
-S411901ZT0
-S431101AT0
-S431101CT0
-S431102HT0
-S431101FT0
-S431101QT0
-S4311100T0
-S432101AT0
-S431104ET0
-S431119HT0
-S431109ST0
-S431109QT0
-S438102AT0
-S432101CT0
-S432101FT0
-S432101AT1
-S432101CT1
-S432102HT0
-S4321019T1
-S432101FT1
-S432102ET0
-S432101QT0
-S432101ZT0
-S431119ET0
-S431101ZT0
-S437101AT0
-S437101CT0
-S437101FT0
-S8231100T0
-S6171010T0
-S438104AT0
-S6241200TP
-S7537400TP
- 
- 
-si se puede, pero toma mucho tiempo, porue hace un excel por mes. que necesitas exactamante de estas cuentas_ para ver si te ayudo mas rapido
- 
-el movimiento con su cuenta e indicadores de impuesto  mas que todo
- 
-ok dejame trabajarlo y te lo envio
- 
-vale gracias irvin 
+I'll write it as one script that goes straight to those accounts and reuses the SAP connection from the ITBMS report. First I'll check how the ITBMS reads those tables and how many lines to expect.
+
+The script is ready: run_movimientos_cuentas.py. It downloads only your customer's 57 accounts from SAP, straight for January to November, without running the ITBMS report. I tested it here against simulated SAP data, not your real SAP, so run one month first.
+
+How to run it
+
+Copy the file to D:\Finanzas_Reportes - Copy, next to run_itbms.py. It uses the same sap_config.ini.
+Wait until no other report is running, because they compete for memory.
+Test with November:
+powershell
+cd "D:\Finanzas_Reportes - Copy"
+python run_movimientos_cuentas.py --meses 11
+Check that S411501AT0 with indicator C5 shows -18,903,996.40 in the Resumen sheet. That's the figure in your November ITBMS run, so it should match unless something was posted later.
+Then run the full range:
+powershell
+python run_movimientos_cuentas.py --meses 1-11
+
+If it gets cut off, run the same command with --continuar at the end. It keeps the accounts it already downloaded.
+
+What he gets (in the output folder)
+
+Resumen: each account by tax indicator, with one column per month and a total. This may be all he needs.
+One sheet per month: every movement with account, tax indicator, date, document, reference, amount and text.
+Control: compares each account with the SAP ledger, if your user has access to those tables. Any difference shows in red.
+
+Above 800,000 lines, it saves the summary and the detail as separate files so Excel can open them. Sales show as negative (credits), as in SAP.
+
+Check with him
+
+Company: I set it to DC00. In November, 48 of the 57 accounts had movements there, and only 2 did in NP00. For NP00, add --sociedad NP00.
+Repeated account: he listed S411514AT0 three times, and I included it once. Ask if he meant another one, such as S411514AT1 (Ingresos Fintech), which had movements only in NP00 in November.
+
+Send me the November file or any error, and I'll check it before you run all 11 months.
