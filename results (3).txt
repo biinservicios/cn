@@ -10,6 +10,9 @@ The last line should print nothing. Don't run git add -A again, or they could co
 
 The LF will be replaced by CRLF warning is only about line endings, so you can ignore it.
 
+git rm -r --cached -f "BrewDat Prod MAZ Panama/Command Center/pbi_pa_comercial_dsr.SemanticModel/DAXQueries"
+git rm --cached -f "BrewDat Prod MAZ Panama/Command Center/pbi_pa_comercial_dsr.SemanticModel/.pbi/editorSettings.json"
+
 2. Commit and push
 
 powershell
@@ -29,3 +32,9 @@ Mes Reporte was saved on "Mes actual".
 If you need to change something, save it, copy the files again, remove those same extras, then commit and push to the same branch. The PR updates by itself.
 
 Send me the "Mes anterior" screenshot and I'll check it before you publish.
+
+
+
+
+
+
