@@ -1,32 +1,42 @@
-DEFINE
-    MEASURE 'Medidas'[Meta Mes] =
-        VAR r = [Fecha Ref]
-        VAR Ini = DATE ( YEAR ( r ), MONTH ( r ), 1 )
-        RETURN
-            CALCULATE ( [Cuota], Calendario[Fecha] >= Ini, Calendario[Fecha] <= r )
+3. Check before committing
 
-    MEASURE 'Medidas'[Total acumulado de Hls en Calendar Day] =
-        VAR D = MAX ( Calendario[Fecha] )
-        VAR Ini = DATE ( YEAR ( D ), MONTH ( D ), 1 )
-        RETURN
-            CALCULATE (
-                [Hls],
-                FILTER ( ALL ( Calendario[Fecha] ), Calendario[Fecha] >= Ini && Calendario[Fecha] <= D )
-            )
+powershell
+cd "C:\MAZ_wt_dsr_mes_anterior"
+git branch --show-current
+(Get-ChildItem -Recurse -Filter "Medidas.tmdl" | Where-Object FullName -like "*pbi_pa_comercial_dsr.SemanticModel*" | Select-String -SimpleMatch "Calendario[Fecha] >= Ini").Count
+git add -A
+git status
+git diff --cached --name-only | Select-String "cache.abf|localSettings|DAXQueries|\.platform"
+The branch should be pbi/dsr-filtro-mes-anterior.
+The count should be 3. If it's 0, today's fix isn't in those files.
+git status should list only pbi_pa_comercial_dsr files.
+The last line should print nothing.
 
-    MEASURE 'Medidas'[Total acumulado de HlsLY en Calendar Day] =
-        VAR D = MAX ( Calendario[Fecha] )
-        VAR Ini = DATE ( YEAR ( D ), MONTH ( D ), 1 )
-        RETURN
-            CALCULATE (
-                [Hls LY],
-                FILTER ( ALL ( Calendario[Fecha] ), Calendario[Fecha] >= Ini && Calendario[Fecha] <= D )
-            )
+If anything is different, stop and paste the output here.
 
-EVALUATE
-ROW (
-    "Fecha Ref", [Fecha Ref],
-    "Meta Mes", [Meta Mes],
-    "Acum Hls 31-dic", CALCULATE ( [Total acumulado de Hls en Calendar Day], Calendario[Fecha] = DATE ( 2026, 12, 31 ) ),
-    "Acum Hls LY 31-dic", CALCULATE ( [Total acumulado de HlsLY en Calendar Day], Calendario[Fecha] = DATE ( 2026, 12, 31 ) )
-)
+4. Commit and push
+
+powershell
+git commit -m "pbi_pa_comercial_dsr: filtro Mes Reporte (mes actual / mes anterior); meta y acumulados del mes corregidos"
+git push -u origin pbi/dsr-filtro-mes-anterior
+
+5. Create the PR
+
+In Azure DevOps, go to Repos > Pull requests > New pull request, from pbi/dsr-filtro-mes-anterior into main.
+
+Title:
+
+pbi_pa_comercial_dsr: filtro para ver el mes anterior
+
+Description:
+
+- Nuevo filtro "Mes Reporte" en las 4 páginas: Mes actual (por defecto) y Mes anterior.
+- Mes anterior muestra el mes cerrado completo.
+- El modelo carga dos meses de ventas, pedidos y calendario en lugar de uno.
+- La meta del mes y los acumulados ahora empiezan el día 1 del mes seleccionado.
+- Mes actual validado contra el reporte publicado el 31-dic-2026.
+- Mismo nombre de reporte y modelo; reemplaza la versión actual.
+
+Before it's merged, check "Mes anterior". We've only validated "Mes actual". You can create the PR as a draft now and publish it after you check November: about 159,786 HL, a target of about 149,200 and a YTD of about 1,657,104.
+
+One correction: I said "Mes anterior" would become December starting tomorrow. The report month follows yesterday's date, so tomorrow still shows December as "Mes actual". It changes on January 2, so check it again that day.
