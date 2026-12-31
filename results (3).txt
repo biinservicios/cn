@@ -1,12 +1,18 @@
-cd /d "C:\MAZ_Command Center PA"
+git config --global --add safe.directory "C:/MAZ_Command Center PA"
+
+Then the same steps as before, in PowerShell form:
+
 git fetch origin
 git worktree prune
 git worktree add "C:\MAZ_wt_dsr_mes_anterior" -b pbi/dsr-filtro-mes-anterior origin/main
 
-git worktree add "C:\MAZ_wt_dsr_mes_anterior" pbi/dsr-filtro-mes-anterior
+Find the DSR folders:
 
-git ls-tree -r -d --name-only origin/main | findstr /i "comercial_dsr"
+git ls-tree -r -d --name-only origin/main | Select-String -Pattern "comercial_dsr"
 
+Export the zip and the history, replacing RUTA with the path from the previous command (without the .Report / .SemanticModel ending):
 
-git archive --format=zip -o "%USERPROFILE%\Downloads\MAZ_dsr_latest.zip" origin/main "RUTA.Report" "RUTA.SemanticModel"
-git log origin/main --date=short --pretty=format:"%h %ad %an %s" -20 -- "RUTA.Report" "RUTA.SemanticModel" > "%USERPROFILE%\Downloads\MAZ_dsr_historial.txt"
+git archive --format=zip -o "$env:USERPROFILE\Downloads\MAZ_dsr_latest.zip" origin/main "RUTA.Report" "RUTA.SemanticModel"
+git log origin/main --date=short --pretty=format:"%h %ad %an %s" -20 -- "RUTA.Report" "RUTA.SemanticModel" | Out-File "$env:USERPROFILE\Downloads\MAZ_dsr_historial.txt" -Encoding utf8
+
+If git fetch origin now fails with "Permission denied" or asks for credentials it doesn't accept, that confirms this account can't use the repo, and you'll need to switch to PA814637. Send me the screenshot if that happens.
