@@ -1,2 +1,23 @@
-cd "D:\Finanzas_Reportes - Copy"
-python run_movimientos_cuentas.py --meses 11
+Meta Mes =
+VAR r = [Fecha Ref]
+VAR Ini = DATE ( YEAR ( r ), MONTH ( r ), 1 )
+RETURN
+    CALCULATE ( [Cuota], Calendario[Fecha] >= Ini, Calendario[Fecha] <= r )
+dax
+Total acumulado de Hls en Calendar Day =
+VAR D = MAX ( Calendario[Fecha] )
+VAR Ini = DATE ( YEAR ( D ), MONTH ( D ), 1 )
+RETURN
+    CALCULATE (
+        [Hls],
+        FILTER ( ALL ( Calendario[Fecha] ), Calendario[Fecha] >= Ini && Calendario[Fecha] <= D )
+    )
+dax
+Total acumulado de HlsLY en Calendar Day =
+VAR D = MAX ( Calendario[Fecha] )
+VAR Ini = DATE ( YEAR ( D ), MONTH ( D ), 1 )
+RETURN
+    CALCULATE (
+        [Hls LY],
+        FILTER ( ALL ( Calendario[Fecha] ), Calendario[Fecha] >= Ini && Calendario[Fecha] <= D )
+    )
