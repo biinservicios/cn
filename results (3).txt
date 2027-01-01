@@ -1,37 +1,11 @@
-1. Remove them
-
-powershell
-cd "C:\MAZ_wt_dsr_mes_anterior"
-git rm -r -f "BrewDat Prod MAZ Panama/Command Center/pbi_pa_comercial_dsr.SemanticModel/DAXQueries"
-git rm -f "BrewDat Prod MAZ Panama/Command Center/pbi_pa_comercial_dsr.SemanticModel/.pbi/editorSettings.json"
-git diff --cached --name-only | Select-String "\.pbi/|cache.abf|localSettings|DAXQueries|\.platform"
-
-The last line should print nothing. Don't run git add -A again, or they could come back.
-
-The LF will be replaced by CRLF warning is only about line endings, so you can ignore it.
-
-git rm -r --cached -f "BrewDat Prod MAZ Panama/Command Center/pbi_pa_comercial_dsr.SemanticModel/DAXQueries"
-git rm --cached -f "BrewDat Prod MAZ Panama/Command Center/pbi_pa_comercial_dsr.SemanticModel/.pbi/editorSettings.json"
-
-2. Commit and push
-
-powershell
-git commit -m "pbi_pa_comercial_dsr: filtro Mes Reporte (mes actual / mes anterior); meta y acumulados del mes corregidos"
-git push -u origin pbi/dsr-filtro-mes-anterior
-
-3. Create the PR
-
-In Azure DevOps, go to Repos > Pull requests > New pull request, from pbi/dsr-filtro-mes-anterior into main, with the title and description from before. Create it as a draft for now.
-
-4. Before you publish the PR, check these in Power BI
-
-"Mes anterior" (November): about 159,786 HL, a target of about 149,200 and a YTD of about 1,657,104. I still haven't seen this one.
-Regiones opens at Región, not Ruta. I can't tell that from the file list.
-Mes Reporte was saved on "Mes actual".
-
-If you need to change something, save it, copy the files again, remove those same extras, then commit and push to the same branch. The PR updates by itself.
-
-Send me the "Mes anterior" screenshot and I'll check it before you publish.
+SELECT CAST(budat AS DATE) AS dia, COUNT(*) AS lineas
+FROM brewdat_uc_delta_maz_prod.slv_maz_finance_sap_pr3.copecac_glpca
+WHERE __partition_column = '202701'
+  AND rbukrs = 'DC00'
+  AND budat >= '2027-01-01'
+  AND racct LIKE 'S4115%'
+GROUP BY 1
+ORDER BY 1;
 
 
 
